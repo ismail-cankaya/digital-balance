@@ -1,0 +1,7 @@
+# Üretilen dosyalar depoya girer: git bağımlılığında yeniden üretilmez. Değişince `flutter gen-l10n`.
+arb-dir: lib/l10n
+template-arb-file: balance_tr.arb
+output-dir: lib/src/l10n
+output-localization-file: balance_localizations.dart
+output-class: BalanceLocalizations
+nullable-getter: false

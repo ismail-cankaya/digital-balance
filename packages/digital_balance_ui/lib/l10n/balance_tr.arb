@@ -1,0 +1,893 @@
+{
+  "@@locale": "tr",
+  "cancel": "İptal",
+  "retry": "Tekrar dene",
+  "back": "Vazgeç",
+  "filesOk": "Tamam",
+  "elevationPasswordLabel": "Windows parolası",
+  "settingSaveFailed": "Ayar kaydedilemedi: {error}",
+  "@settingSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "automationEveryDay": "Her gün",
+  "automationWeekdays": "Hafta içi",
+  "elevationAccountLabel": "Yönetici hesabının adı",
+  "balanceHint": "Oturum açık ve kilitsizken geçen süre sayılır. 5 dakika dokunulmaz ve ses çalmazsa sayaç durur.",
+  "balanceUnsupported": "Bu bilgisayarda dijital denge kullanılamıyor.",
+  "balanceMinutes": "{m} dk",
+  "@balanceMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceHours": "{h} sa",
+  "@balanceHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceHoursMinutes": "{h} sa {m} dk",
+  "@balanceHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceUsedToday": "Bugün kullanılan",
+  "balanceCurrent": "Şu an ekranda",
+  "balanceLimitValue": "Günlük sınır: {time}",
+  "@balanceLimitValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceLeft": "{time} kaldı",
+  "@balanceLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceOver": "Süre doldu",
+  "balanceSkipped": "Bugün uygulanmıyor",
+  "balanceActionWarn": "Yalnız uyar",
+  "balanceActionLock": "Kilitle",
+  "balanceActionLabel": "Süre dolunca",
+  "balanceChange": "Değiştir",
+  "balanceAdd": "Sınır koy",
+  "balanceNoLimit": "Günlük sınır yok",
+  "balanceAdminAccount": "Bu bir yönetici hesabı",
+  "balanceNoOtherAdmin": "Önce sınır konmayacak başka bir Windows yönetici hesabı gerekir",
+  "balanceSkipToday": "Bugün uygulama",
+  "balanceSkipHint": "Sınır yarın kendiliğinden geri gelir",
+  "balanceRemoveTitle": "Sınırı kaldır",
+  "balanceRemove": "Kaldır",
+  "balanceRemoveConfirm": "{name} hesabının günlük sınırı kaldırılsın mı?",
+  "@balanceRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceClockBehind": "Bilgisayarın saati geri alınmış",
+  "balanceClockBehindHint": "Sayaç {day} gününde bekliyor. Saat doğruysa günü düzeltin; sayılan süre kaybolmaz.",
+  "@balanceClockBehindHint": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAlign": "Düzelt",
+  "balanceDialogTitle": "{name}: günlük sınır",
+  "@balanceDialogTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceHoursLabel": "Saat",
+  "balanceMinutesLabel": "Dakika",
+  "balanceAdminWarning": "Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Sınırın işe yaraması için hesabını standart hesaba çevirin.",
+  "balanceElevationNote": "Sınır varken Yönetici Modu yalnız bir Windows yönetici hesabının parolasıyla açılır: {admins}. Parolasını bildiğinizden emin olun.",
+  "@balanceElevationNote": {
+    "placeholders": {
+      "admins": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceSave": "Kaydet",
+  "balanceTrayLeft": "Kalan süre: {time}",
+  "@balanceTrayLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceTrayOver": "Bugünkü süre doldu",
+  "balanceTraySkipped": "Süre sınırı bugün uygulanmıyor",
+  "balanceAppsOf": "{name}: uygulamalar",
+  "@balanceAppsOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceUnderMinute": "1 dk'dan az",
+  "balanceMoreApps": "{n} uygulama daha",
+  "@balanceMoreApps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceAddApp": "Uygulamaya sınır koy",
+  "balanceAppHint": "Süre yalnız uygulama öndeyken sayılır",
+  "balancePickApp": "Uygulama seç",
+  "balancePick": "Seç",
+  "balanceSearchApp": "Uygulama ara",
+  "balanceNoApps": "Uygulama bulunamadı",
+  "balanceAppLockHint": "Ekran yalnız bu uygulama öndeyken kilitlenir. Kilidi açan kişinin uygulamayı kapatmak için 60 saniyesi olur.",
+  "balanceApplyAgain": "Bugün yeniden uygula",
+  "balanceAppRemoveConfirm": "{name} hesabındaki {app} sınırı kaldırılsın mı?",
+  "@balanceAppRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceActionDim": "Karart",
+  "balanceActionSleep": "Uyut",
+  "balanceDimHint": "Bütün ekranlar kararır. Programlar kapanmaz; bilgisayar oradan kapatılabilir ya da hesap değiştirilebilir.",
+  "balanceAppDimHint": "Ekran yalnız bu uygulama öndeyken kararır. Başka uygulamaya geçilince açılır.",
+  "balanceSleepHint": "Bilgisayar uyur. Uyandırılırsa 60 saniye sonra yeniden uyur.",
+  "balanceAsking": "{name} ek süre istiyor",
+  "@balanceAsking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAskingApp": "{name}, {app} için ek süre istiyor",
+  "@balanceAskingApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAnswer": "Yanıtla",
+  "balanceGive": "{n} dakika ver",
+  "@balanceGive": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceDeny": "Reddet",
+  "balanceExtra": "bugün {time} ek süre",
+  "@balanceExtra": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAskMore": "Ek süre iste",
+  "balanceAskShort": "İste",
+  "balanceAskMoreHint": "İstek yöneticinin telefonuna gider",
+  "balanceAskSent": "Ek süre istendi",
+  "balanceAskSentHint": "Yanıt gelince bu bilgisayarda yazacak.",
+  "balanceAskOffer": "Ek süre istenince bu telefona haber verilsin mi?",
+  "balanceNow": "Şu an geçerli",
+  "balanceNowNone": "Sınır uygulanmıyor",
+  "balanceNowExempt": "{name} sınıra sayılmıyor",
+  "@balanceNowExempt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceNowDayOff": "Bugün sınır uygulanmıyor",
+  "balanceNowSkipped": "Sınır bugünlük durduruldu",
+  "balanceNowLimit": "Günlük sınır: {state}",
+  "@balanceNowLimit": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceNowAppLimit": "{name} sınırı: {state}",
+  "@balanceNowAppLimit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceHoursClosed": "Kullanım saati dışında, başlangıç {time}",
+  "@balanceHoursClosed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceHoursOpen": "Kullanım saati bitişi {time}",
+  "@balanceHoursOpen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceNotCounted": "Sınıra sayılmıyor",
+  "balanceOffDays": "Sınırın uygulanmadığı günler",
+  "balanceOffDaysValue": "{days} uygulanmaz",
+  "@balanceOffDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceHoursTitle": "Kullanım saatleri",
+  "balanceNoHours": "Kullanım saati yok",
+  "balanceHoursHint": "Bilgisayar yalnız seçtiğiniz saatlerde kullanılır",
+  "balanceHoursDialog": "{name}: kullanım saatleri",
+  "@balanceHoursDialog": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceHoursNote": "Seçilen günlerde bilgisayar yalnız bu saatlerde kullanılır. Seçilmeyen gün serbesttir. Günlük sınır bu saatlerin içinde de geçerlidir.",
+  "balanceHoursActionLabel": "Saat dolunca",
+  "balanceHoursRemove": "Saatleri kaldır",
+  "balanceHoursRemoveConfirm": "{name} için kullanım saatleri kaldırılsın mı?",
+  "@balanceHoursRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceFrom": "Başlangıç",
+  "balanceTo": "Bitiş",
+  "balanceOvernight": "Bitiş ertesi gündür.",
+  "balanceWindowSame": "Başlangıç ve bitiş aynı olamaz.",
+  "balanceWindowNoDay": "En az bir gün seçin.",
+  "balanceWindowAdd": "Saat aralığı ekle",
+  "balanceWindowRemove": "Saat aralığını sil",
+  "balanceExemptAdd": "Sınıra sayılmayan uygulama",
+  "balanceExemptHint": "Bu uygulama öndeyken süre sayılmaz, sınır uygulanmaz",
+  "balanceExemptRemove": "Çıkar",
+  "balanceShared": "Ortak hesap",
+  "balanceSharedHint": "Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır",
+  "balanceSharedParent": "Süre dolunca ekran kararır, ebeveyn parolasıyla açılır",
+  "balanceSharedAccount": "Süre dolunca ekran kararır, {account} hesabının Windows parolasıyla açılır",
+  "@balanceSharedAccount": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceShareTitle": "{name}: ortak hesap",
+  "@balanceShareTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceShareBody": "Süre dolunca bütün ekranlar kararır ve parola sorulur. Parolayı yazınca ne kadar açık kalacağını seçersiniz. Parolayı bildiğinizden emin olmak için bir kez girin; saklanmaz.",
+  "balanceShareTurnOn": "Aç",
+  "balanceShareFirst": "Önce ortak hesap yapın",
+  "balanceShareFirstBody": "{name} bu bilgisayarın tek yönetici hesabı. Sınır dolunca kilidi açacak başka hesap olmadığından sınır konamıyor.\n\nHesabı ortak yaparsanız süre dolunca ekran kararır ve parola sorar. Parolayı siz yazar, devam edersiniz.",
+  "@balanceShareFirstBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceShareMake": "Ortak hesap yap",
+  "balanceNowParent": "Ebeveyn kullanıyor, süre sayılmıyor",
+  "balanceParentTitle": "Ebeveyn parolası",
+  "balanceParentNone": "Ebeveyn parolası yok",
+  "balanceParentNoneHint": "Koyarsanız kararan ekran Windows parolası yerine bu parolayla açılır",
+  "balanceParentNoneAccount": "Kararan ekranı {account} hesabının Windows parolası açar. Ayrı bir parola koyabilirsiniz",
+  "@balanceParentNoneAccount": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceParentIsSet": "Ebeveyn parolası açık",
+  "balanceParentIsSetHint": "Kararan ekranı yalnız bu parola açar",
+  "balanceParentSet": "Koy",
+  "balanceParentRemove": "Ebeveyn parolasını kaldır",
+  "balanceParentRemoveHint": "Ekranı yeniden Windows parolası açar",
+  "balanceParentRemote": "Unutulursa yalnız telefondan sıfırlansın",
+  "balanceParentRemoteHint": "Windows parolasını öğrenen biri bu bilgisayardan ebeveyn parolasını değiştiremez. Telefonu da kaybederseniz parola sıfırlanamaz.",
+  "balanceParentRemoteOn": "Sıfırlamayı telefonla sınırla",
+  "balanceParentRemoteOff": "Bilgisayardan sıfırlamaya izin ver",
+  "balanceParentSetTitle": "Ebeveyn parolası koy",
+  "balanceParentChangeTitle": "Ebeveyn parolasını değiştir",
+  "balanceParentCurrent": "Şu anki ebeveyn parolası",
+  "balanceParentNew": "Yeni ebeveyn parolası",
+  "balanceParentRepeat": "Yeni parola, yeniden",
+  "balanceParentShort": "En az 4 karakter yazın",
+  "balanceParentDiffer": "İki parola aynı değil",
+  "balanceParentForgot": "Parolayı unuttum",
+  "balanceParentForgotBody": "Bir Windows yönetici hesabıyla sıfırlanır. Eşleşmiş telefonlara haber verilir.",
+  "balanceParentForgotRemote": "Unuttuysanız eşleşmiş telefondan sıfırlayın.",
+  "balanceParentProof": "Bir Windows yönetici hesabının adını ve parolasını girin. Parola saklanmaz.",
+  "balanceSharedAdminWarning": "Çocuk bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.",
+  "balanceChildOnly": "Benim sürem sayılmasın",
+  "balanceChildOnlyHint": "Süre yalnız \"Şimdi çocuk kullanıyor\" açıkken işler. Bilgisayarı çocuğa verirken açmayı unutursanız sınırlar uygulanmaz",
+  "balanceChild": "Şimdi çocuk kullanıyor",
+  "balanceChildOnHint": "Süre işliyor. Kapatmak parola ister",
+  "balanceChildOffHint": "Süre işlemiyor, sınırlar uygulanmıyor. Açınca bu bilgisayardaki Yönetici Modu da kapanır",
+  "balanceDaysSame": "Her gün aynı",
+  "balanceDaysWeek": "Hafta içi ve hafta sonu",
+  "balanceDaysEach": "Her güne ayrı",
+  "balanceDaysSchool": "Hafta içi",
+  "balanceDaysWeekend": "Hafta sonu",
+  "balanceDayFree": "Sınır yok",
+  "balanceDaysNone": "En az bir güne süre verin",
+  "balanceSchoolNight": "Okul gecesi düzenini doldur",
+  "balanceSchoolNightHint": "Pazardan perşembeye 20:30'da, cuma ve cumartesi 22:00'de biter. Saatleri sonra değiştirebilirsiniz",
+  "balanceHolidays": "Tatiller",
+  "balanceHolidayAdd": "Tatil ekle",
+  "balanceHolidayPick": "Tatilin ilk ve son günü",
+  "balanceHolidayHint": "Tatil günlerinde cumartesinin süresi ve saatleri geçer. Tatilden önceki gün cuma, okuldan önceki son gün pazar gibi sayılır. Bütün hesaplara uygulanır",
+  "balanceHolidayLong": "Bir tatil en çok {days} gün olabilir",
+  "@balanceHolidayLong": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceHolidayOverlap": "Bu günler başka bir tatille çakışıyor",
+  "balanceKids": "Çocuklar",
+  "balanceKidsHint": "Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler",
+  "balanceKidAdd": "Çocuk ekle",
+  "balanceKidAddShort": "Ekle",
+  "balanceKidEdit": "Adı ve yaşı",
+  "balanceKidName": "Çocuğun adı",
+  "balanceKidAge": "Yaş aralığı (isteğe bağlı)",
+  "balanceKidNoAge": "Yaş aralığı seçilmedi",
+  "balanceKidAgeValue": "{age} yaş",
+  "@balanceKidAgeValue": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceKidWho": "Kim kullanıyor?",
+  "balanceKidOf": "{account} hesabını kullanan çocuk",
+  "@balanceKidOf": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceKidNone": "Çocuk değil",
+  "balanceKidUser": "Hesabı kullanan çocuk",
+  "balanceKidUserHint": "{name}. Süre onun profiline yazılır ve onun sınırları uygulanır",
+  "@balanceKidUserHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceKidUserNone": "Seçilmedi. Hesabın kendi sınırları uygulanır",
+  "balanceKidLimitNote": "Sınır, bu çocuğun seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır",
+  "balanceKidRemoveTitle": "Profili sil",
+  "balanceKidRemove": "Sil",
+  "balanceKidRemoveConfirm": "{name} profili silinsin mi?",
+  "@balanceKidRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceKidRemoveBody": "Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu çocuğun sınırları artık uygulanmaz",
+  "balancePreset": "Önerilen ayarlar",
+  "balancePresetHint": "Yaşına göre süre ve saat; sonra değiştirebilirsiniz",
+  "balancePresetShow": "Göster",
+  "balancePresetApply": "Uygula",
+  "balancePresetTitle": "{age} yaş için öneri",
+  "@balancePresetTitle": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "balancePresetSchool": "Hafta içi günde {time}",
+  "@balancePresetSchool": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balancePresetFree": "Hafta sonu günde {time}",
+  "@balancePresetFree": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "balancePresetNote": "Bu bir başlangıç önerisidir, resmî kural değildir. Şimdiki günlük süre ve kullanım saatleri bunlarla değişir; uygulama sınırları kalır.",
+  "childTitle": "Sürem ve kurallarım",
+  "childNobody": "Bilgisayarda oturum açık değil",
+  "childNoLimit": "Süre sınırı yok",
+  "childUsed": "Bugün {time} kullanıldı",
+  "@childUsed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "childRules": "Kurallar",
+  "childComputer": "Bilgisayarın süresi",
+  "childToday": "Bugün kullanılanlar",
+  "childThen": "Süre dolunca: {what}",
+  "@childThen": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "childThenWarn": "yalnız uyarı çıkar",
+  "childThenLock": "ekran kilitlenir",
+  "childThenDim": "ekran kararır",
+  "childThenSleep": "bilgisayar uyur",
+  "childWhyHours": "Şimdi kullanım saati değil. Ekran bu yüzden kararabilir ya da kilitlenebilir.",
+  "childWhyLimit": "Bugünkü süre bitti. Ekran bu yüzden kararabilir ya da kilitlenebilir. Yarın yeniden başlar.",
+  "childWhyApp": "{app} için bugünkü süre bitti. Başka uygulamalar açık kalır.",
+  "@childWhyApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "childSeen": "Ne görülüyor?",
+  "childSeenApps": "Hangi uygulama ne kadar açık kaldı",
+  "childSeenAppsHint": "Uygulamanın adı ve süresi bu bilgisayarda 90 gün tutulur. Ebeveyn telefonundan gün gün ve haftalık özet olarak görebilir. İnternetteki bir sunucuya gönderilmez",
+  "childSeenLog": "Süre ve kural değişiklikleri",
+  "childSeenLogHint": "Sürenin dolması, ek süre isteği ve değişen kurallar 180 gün tutulur",
+  "childSeenPhone": "Eşleşmiş telefonun yapabildikleri",
+  "childSeenPhoneHint": "Bilgisayarın ekranını, açık pencerelerini ve dosyalarını açabilir. Ekran izlenirken üstte bir yazı çıkar; ebeveyn ayardan gizlemeye izin verdiyse çıkmayabilir. Ekranı videoya da kaydedebilir; kaydederken yazı her zaman çıkar",
+  "childUnseen": "Dijital dengenin kaydetmedikleri",
+  "childUnseenHint": "Mesajların, yazdıkların, pencere başlıkları ve girdiğin sayfalar",
+  "balancePrivate": "Öteki hesaplar",
+  "balancePrivateHint": "Kullanımları ve kuralları yalnız Yönetici Modu açıkken görünür",
+  "balancePrivateShow": "Göster",
+  "protectTitle": "Koruma",
+  "protectCount": "{count} açık kapı var",
+  "@protectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "protectHint": "Süre sınırı çocuğun bilgisayarı bozmadan aşamayacağı kadar sağlamdır, kırılmaz değildir. Aşağıdaki adımları siz uygularsınız; uygulama Windows ayarlarını değiştirmez.",
+  "protectDoors": "Açık kapılar",
+  "protectNoDoors": "Bilinen açık kapı yok",
+  "protectNoDoorsHint": "Hesaplar ve Windows izin ayarı denetlendi",
+  "protectDoorAdmin": "{account} hesabı Windows yöneticisi",
+  "@protectDoorAdmin": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "protectDoorAdminHint": "Bu hesabı kullanan çocuk hizmeti durdurabilir. Hesabı standart yapın",
+  "protectDoorUac": "Windows izni şifre sormuyor",
+  "protectDoorUacHint": "Yönetici penceresinde \"Evet\" demek yetiyor. Aşağıdaki adımla şifre sordurabilirsiniz",
+  "protectDoorUnlimited": "{account} hesabında sınır yok",
+  "@protectDoorUnlimited": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "protectDoorUnlimitedHint": "Çocuk bu hesabı açabiliyorsa sınır uygulanmaz. Sınır koyun ya da hesabın parolasını paylaşmayın",
+  "protectSteps": "Daha sağlam yapmak için",
+  "protectAccount": "Çocuğa ayrı standart hesap (en sağlamı)",
+  "protectAccountSteps": "1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi hesabınızda güçlü bir parola olsun; çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun ya da çocuğun profilini seçin.",
+  "protectUac": "Windows izni şifre sorsun",
+  "protectUacSteps": "Ortak hesapta önemlidir. Hesabınızın parolası yoksa önce parola koyun; yoksa bu adım işe yaramaz.\n1. Başlat'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.",
+  "protectPhone": "Çocuğun telefonunu eşleştirmeyin",
+  "protectPhoneSteps": "Eşleşmiş telefon bu bilgisayarın herkesin kullanımını görür ve uzaktan yönetir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar'dan kaldırın. Kendi telefonunuzda ekran kilidi olsun.",
+  "protectSafe": "Güvenli Mod ve başka sistemle açma",
+  "protectSafeSteps": "Güvenli Mod'da ya da USB'den açılan başka bir sistemde sınır büyük olasılıkla çalışmaz; denenmedi ve bildirimi de gelmez. Çocuk buraya Windows'un kurtarma menüsünden ulaşabilir.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi (ya da BitLocker) açık olsun ve kurtarma anahtarını kendinize saklayın.\n2. Bilgisayarın BIOS/UEFI ayarına parola koymak USB'den açmayı zorlaştırır. Parolayı unutmayın; kurtarması zordur.",
+  "protectAlerts": "Hizmet 3 dakikadan uzun kapalı kalırsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir. Bilgisayarın kapalı ya da uykuda olduğu süre sayılmaz.",
+  "quickTitle": "Telefondan hızlı işlemler",
+  "quickFinger": "Parmak iziyle onayla",
+  "quickFingerHint": "Ara ver, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın",
+  "quickPause": "Ara ver",
+  "quickPauseShort": "Ara ver",
+  "quickPauseHint": "Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter",
+  "quickPaused": "Ara verildi",
+  "quickPausedHint": "Ekran kararık, süre işlemiyor",
+  "quickResume": "Devam et",
+  "quickGive": "Süre ver",
+  "quickGiveShort": "Süre ver",
+  "quickGiveHint": "İstek beklemeden bugüne ek süre",
+  "quickPauseTitle": "{name}: ara ver",
+  "@quickPauseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quickResumeTitle": "{name}: devam et",
+  "@quickResumeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quickGiveTitle": "{name}: süre ver",
+  "@quickGiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quickConfirm": "Onayla",
+  "quickUsePassword": "Şifre kullan",
+  "balanceNowPaused": "Ara verildi, süre sayılmıyor",
+  "gateTitle": "İzinli ve engelli uygulamalar",
+  "gateHint": "{name} hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.",
+  "@gateHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gateAllOpen": "Bütün uygulamalar açık",
+  "gateOnlyAllowed": "Yalnız izinliler açık ({n})",
+  "@gateOnlyAllowed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gateBlockedCount": "{n} engelli",
+  "@gateBlockedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gateAllowOnly": "Yalnız izin verdiklerim açılır",
+  "gateAllowOnlyHint": "Listede olmayan uygulama açılmaz. Masaüstü, Dosya Gezgini, Ayarlar ve Windows'un kendi araçları açık kalır",
+  "gateAllowed": "İzinli",
+  "gateBlocked": "Engelli",
+  "gateAddAllowed": "Uygulamaya izin ver",
+  "gateAddAllowedHint": "Süre sınırı yine geçerlidir",
+  "gateAddBlocked": "Uygulama engelle",
+  "gateAddBlockedHint": "Süre kalsa da açılmaz",
+  "gateToday": "Bugün kullanılan, listede olmayanlar",
+  "gateAllow": "İzin ver",
+  "gateBlock": "Engelle",
+  "balanceNowBlocked": "{app} bu hesapta kapalı",
+  "@balanceNowBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "childGateAllow": "Yalnız bu uygulamalar açılır",
+  "childGateNone": "Henüz izin verilen uygulama yok",
+  "childGateBlock": "Kapalı uygulamalar",
+  "gateOpen": "Bütün uygulamalar açılır",
+  "gateOpenHint": "Yalnız engelledikleriniz kapalıdır",
+  "gateNew": "Yeni uygulama izin ister",
+  "gateNewHint": "Şu an yüklü olanlar açılır. Sonradan gelen uygulama siz izin verince açılır; çocuk kararan ekrandan izin ister, istek telefonunuza gelir",
+  "gateSuggested": "Bu yaş için önerilir",
+  "gateNewAsks": "Yeni uygulama izin ister",
+  "gateAsking": "{name}, {app} için izin istiyor",
+  "@gateAsking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "gateAskingHint": "İzin verirseniz açılır, vermezseniz engellilere girer",
+  "gateDeny": "Engelle",
+  "childGateNew": "Yeni bir uygulama ebeveynin izin verince açılır",
+  "childGateAsked": "İzin istendi, yanıt bekleniyor",
+  "categoryTitle": "Uygulama kategorileri",
+  "categoryNavHint": "Oyun, video, sohbet, ders",
+  "categoryHint": "Kategoriye konan süre, o kategorideki bütün uygulamalarda ortaktır. Kategoriler tahmin edilir; yanlışsa uygulamaya dokunup düzeltin. Bütün hesaplar için geçerlidir. Tarayıcıda açılan oyun ve videolar tarayıcının süresine sayılır.",
+  "categoryGame": "Oyunlar",
+  "categoryVideo": "Video",
+  "categoryChat": "Sohbet",
+  "categoryStudy": "Ders",
+  "categoryNone": "Kategorisiz",
+  "categoryAuto": "Kendiliğinden seçilsin",
+  "categoryManual": "Elle seçildi",
+  "categoryAdd": "Başka bir uygulama",
+  "categoryLimit": "Kategoriye sınır koy",
+  "categoryLimitHint": "Örneğin bütün oyunlara ortak süre",
+  "categoryShared": "Ortak süre",
+  "homeworkTitle": "Ödev saati",
+  "homeworkHint": "Seçtiğiniz saatlerde yalnız ders uygulamaları açılır",
+  "homeworkDialog": "{name}: ödev saati",
+  "@homeworkDialog": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeworkNote": "Bu saatlerde yalnız kategorisi Ders olan uygulamalar, Dosya Gezgini ve Ayarlar açılır; kalanı kararır. Ödev için tarayıcı gerekiyorsa Uygulama kategorileri sayfasında tarayıcıyı Ders yapın.",
+  "homeworkRemove": "Ödev saatini kaldır",
+  "homeworkOn": "Şu an ödev saati, bitiş {when}",
+  "@homeworkOn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "childHomework": "Bu saatlerde yalnız ders uygulamaları açılır",
+  "balanceNowHomework": "Ödev saati: {app} kapalı",
+  "@balanceNowHomework": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "weekNav": "Haftalık özet",
+  "weekTitle": "{name}: haftalık özet",
+  "@weekTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weekOlder": "Önceki hafta",
+  "weekNewer": "Sonraki hafta",
+  "weekTotal": "Toplam",
+  "weekAverage": "Günde ortalama",
+  "weekPrevious": "Önceki yedi gün",
+  "weekExtra": "Verilen ek süre",
+  "weekOff": "Kayıt eksik: hizmet {time} kapalıydı",
+  "@weekOff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekOffHint": "Bilgisayar açıkken Uzaktan Kontrol hizmeti çalışmadı. O sıradaki kullanım bu özette yok",
+  "weekDays": "Günler",
+  "weekDayExtra": "{time} ek süre",
+  "@weekDayExtra": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekDayOff": "{time} kayıt yok",
+  "@weekDayOff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weekCategories": "Kategoriler",
+  "weekApps": "En çok kullanılanlar",
+  "breaksTitle": "Mola ve göz dinlendirme",
+  "breaksHint": "Uzun süre ekran başında kalınca hatırlatma ya da zorunlu mola",
+  "breaksSet": "Ayarla",
+  "breaksDialog": "{name}: mola",
+  "@breaksDialog": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "breaksEyes": "Göz dinlendirme hatırlatması",
+  "breaksEyesHint": "20 dakikada bir, 20 saniye uzağa bakmayı hatırlatır",
+  "breaksEvery": "Kaç dakikada bir mola?",
+  "breaksNone": "Mola yok",
+  "breaksMinutes": "{count} dk",
+  "@breaksMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "breaksLength": "Mola ne kadar sürsün?",
+  "breaksForce": "Zorunlu mola",
+  "breaksForceHint": "Mola boyunca ekran kararır; bir dakika önce haber verilir. Ebeveyn şifresi molayı bitirir. Kapalıysa yalnız hatırlatılır",
+  "breaksForced": "{every} dakikada bir {length} dk zorunlu mola",
+  "@breaksForced": {
+    "placeholders": {
+      "every": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "breaksReminder": "{every} dakikada bir {length} dk mola hatırlatması",
+  "@breaksReminder": {
+    "placeholders": {
+      "every": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "breaksEyesOn": "göz dinlendirme",
+  "balanceNowRest": "Mola sürüyor",
+  "taskTitle": "Görevler",
+  "taskHint": "Görev bitince kazanılan süre. Çocuk bilgisayarda “Bitirdim” der; süre siz onaylayınca o günün sınırına eklenir.",
+  "taskCount": "{count} görev",
+  "@taskCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskDaily": "Her gün",
+  "taskDailyHint": "Kapalıysa görev onaylanınca silinir",
+  "taskBonus": "{count} dk kazandırır",
+  "@taskBonus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskBonusFor": "{app} için {count} dk kazandırır",
+  "@taskBonusFor": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskWaiting": "Onay bekliyor",
+  "taskDone": "Bugün onaylandı",
+  "taskDenied": "Onaylanmadı",
+  "taskAdd": "Görev ekle",
+  "taskAddShort": "Ekle",
+  "taskEdit": "Görevi değiştir",
+  "taskName": "Görev",
+  "taskMinutes": "Ne kadar süre kazandırsın?",
+  "taskWhere": "Süre nereye eklensin?",
+  "taskNoLimit": "Önce günlük süre koyun; kazanılan süre ona eklenir",
+  "taskApproveTitle": "Yapıldı",
+  "taskApprove": "Onayla",
+  "taskNotYet": "Henüz yapılmadı",
+  "taskRemove": "Görevi sil",
+  "taskRemoveConfirm": "{name} silinsin mi?",
+  "@taskRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskAsking": "{account} görevini bitirdi: {name}",
+  "@taskAsking": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "taskApproveGive": "Onayla, {count} dk ver",
+  "@taskApproveGive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "taskFinished": "Bitirdim",
+  "allBalanceTitle": "Bütün bilgisayarlarda bugün",
+  "allBalanceTotal": "Bugün toplam",
+  "allBalanceOn": "{count} bilgisayarda",
+  "@allBalanceOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allBalanceMissing": "Bilgisayarların bazılarından bilgi alınamadı; toplam eksik olabilir.",
+  "allBalanceSeparate": "Aynı adlı hesaplar toplanır. Her bilgisayarın sınırı ayrıdır: birinde süre dolunca ötekinde işlemeye devam eder. Toplamı sınırlamak için süreyi bilgisayarlar arasında bölün.",
+  "allBalanceNoReach": "Ulaşılamadı",
+  "allBalanceLoading": "Bağlanılıyor…",
+  "allBalanceNone": "Sınırı olan hesap yok",
+  "allBalanceNoneHint": "Süre koymak için dokunun"
+}

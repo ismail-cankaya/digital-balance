@@ -1,0 +1,2374 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'balance_localizations_en.dart';
+import 'balance_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of BalanceLocalizations
+/// returned by `BalanceLocalizations.of(context)`.
+///
+/// Applications need to include `BalanceLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/balance_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: BalanceLocalizations.localizationsDelegates,
+///   supportedLocales: BalanceLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the BalanceLocalizations.supportedLocales
+/// property.
+abstract class BalanceLocalizations {
+  BalanceLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static BalanceLocalizations of(BuildContext context) {
+    return Localizations.of<BalanceLocalizations>(
+      context,
+      BalanceLocalizations,
+    )!;
+  }
+
+  static const LocalizationsDelegate<BalanceLocalizations> delegate =
+      _BalanceLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('tr'),
+  ];
+
+  /// No description provided for @cancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal'**
+  String get cancel;
+
+  /// No description provided for @retry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get retry;
+
+  /// No description provided for @back.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get back;
+
+  /// No description provided for @filesOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get filesOk;
+
+  /// No description provided for @elevationPasswordLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows parolası'**
+  String get elevationPasswordLabel;
+
+  /// No description provided for @settingSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayar kaydedilemedi: {error}'**
+  String settingSaveFailed(String error);
+
+  /// No description provided for @automationEveryDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün'**
+  String get automationEveryDay;
+
+  /// No description provided for @automationWeekdays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta içi'**
+  String get automationWeekdays;
+
+  /// No description provided for @elevationAccountLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici hesabının adı'**
+  String get elevationAccountLabel;
+
+  /// No description provided for @balanceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum açık ve kilitsizken geçen süre sayılır. 5 dakika dokunulmaz ve ses çalmazsa sayaç durur.'**
+  String get balanceHint;
+
+  /// No description provided for @balanceUnsupported.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bilgisayarda dijital denge kullanılamıyor.'**
+  String get balanceUnsupported;
+
+  /// No description provided for @balanceMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{m} dk'**
+  String balanceMinutes(int m);
+
+  /// No description provided for @balanceHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'{h} sa'**
+  String balanceHours(int h);
+
+  /// No description provided for @balanceHoursMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{h} sa {m} dk'**
+  String balanceHoursMinutes(int h, int m);
+
+  /// No description provided for @balanceUsedToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün kullanılan'**
+  String get balanceUsedToday;
+
+  /// No description provided for @balanceCurrent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an ekranda'**
+  String get balanceCurrent;
+
+  /// No description provided for @balanceLimitValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük sınır: {time}'**
+  String balanceLimitValue(String time);
+
+  /// No description provided for @balanceLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} kaldı'**
+  String balanceLeft(String time);
+
+  /// No description provided for @balanceOver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre doldu'**
+  String get balanceOver;
+
+  /// No description provided for @balanceSkipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün uygulanmıyor'**
+  String get balanceSkipped;
+
+  /// No description provided for @balanceActionWarn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız uyar'**
+  String get balanceActionWarn;
+
+  /// No description provided for @balanceActionLock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitle'**
+  String get balanceActionLock;
+
+  /// No description provided for @balanceActionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca'**
+  String get balanceActionLabel;
+
+  /// No description provided for @balanceChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştir'**
+  String get balanceChange;
+
+  /// No description provided for @balanceAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır koy'**
+  String get balanceAdd;
+
+  /// No description provided for @balanceNoLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük sınır yok'**
+  String get balanceNoLimit;
+
+  /// No description provided for @balanceAdminAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir yönetici hesabı'**
+  String get balanceAdminAccount;
+
+  /// No description provided for @balanceNoOtherAdmin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce sınır konmayacak başka bir Windows yönetici hesabı gerekir'**
+  String get balanceNoOtherAdmin;
+
+  /// No description provided for @balanceSkipToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün uygulama'**
+  String get balanceSkipToday;
+
+  /// No description provided for @balanceSkipHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır yarın kendiliğinden geri gelir'**
+  String get balanceSkipHint;
+
+  /// No description provided for @balanceRemoveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırı kaldır'**
+  String get balanceRemoveTitle;
+
+  /// No description provided for @balanceRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get balanceRemove;
+
+  /// No description provided for @balanceRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hesabının günlük sınırı kaldırılsın mı?'**
+  String balanceRemoveConfirm(String name);
+
+  /// No description provided for @balanceClockBehind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayarın saati geri alınmış'**
+  String get balanceClockBehind;
+
+  /// No description provided for @balanceClockBehindHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayaç {day} gününde bekliyor. Saat doğruysa günü düzeltin; sayılan süre kaybolmaz.'**
+  String balanceClockBehindHint(String day);
+
+  /// No description provided for @balanceAlign.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzelt'**
+  String get balanceAlign;
+
+  /// No description provided for @balanceDialogTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: günlük sınır'**
+  String balanceDialogTitle(String name);
+
+  /// No description provided for @balanceHoursLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat'**
+  String get balanceHoursLabel;
+
+  /// No description provided for @balanceMinutesLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dakika'**
+  String get balanceMinutesLabel;
+
+  /// No description provided for @balanceAdminWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Sınırın işe yaraması için hesabını standart hesaba çevirin.'**
+  String get balanceAdminWarning;
+
+  /// No description provided for @balanceElevationNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır varken Yönetici Modu yalnız bir Windows yönetici hesabının parolasıyla açılır: {admins}. Parolasını bildiğinizden emin olun.'**
+  String balanceElevationNote(String admins);
+
+  /// No description provided for @balanceSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get balanceSave;
+
+  /// No description provided for @balanceTrayLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan süre: {time}'**
+  String balanceTrayLeft(String time);
+
+  /// No description provided for @balanceTrayOver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü süre doldu'**
+  String get balanceTrayOver;
+
+  /// No description provided for @balanceTraySkipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı bugün uygulanmıyor'**
+  String get balanceTraySkipped;
+
+  /// No description provided for @balanceAppsOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: uygulamalar'**
+  String balanceAppsOf(String name);
+
+  /// No description provided for @balanceUnderMinute.
+  ///
+  /// In tr, this message translates to:
+  /// **'1 dk\'dan az'**
+  String get balanceUnderMinute;
+
+  /// No description provided for @balanceMoreApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} uygulama daha'**
+  String balanceMoreApps(int n);
+
+  /// No description provided for @balanceAddApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamaya sınır koy'**
+  String get balanceAddApp;
+
+  /// No description provided for @balanceAppHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre yalnız uygulama öndeyken sayılır'**
+  String get balanceAppHint;
+
+  /// No description provided for @balancePickApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama seç'**
+  String get balancePickApp;
+
+  /// No description provided for @balancePick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seç'**
+  String get balancePick;
+
+  /// No description provided for @balanceSearchApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama ara'**
+  String get balanceSearchApp;
+
+  /// No description provided for @balanceNoApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama bulunamadı'**
+  String get balanceNoApps;
+
+  /// No description provided for @balanceAppLockHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran yalnız bu uygulama öndeyken kilitlenir. Kilidi açan kişinin uygulamayı kapatmak için 60 saniyesi olur.'**
+  String get balanceAppLockHint;
+
+  /// No description provided for @balanceApplyAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün yeniden uygula'**
+  String get balanceApplyAgain;
+
+  /// No description provided for @balanceAppRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hesabındaki {app} sınırı kaldırılsın mı?'**
+  String balanceAppRemoveConfirm(String name, String app);
+
+  /// No description provided for @balanceActionDim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karart'**
+  String get balanceActionDim;
+
+  /// No description provided for @balanceActionSleep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyut'**
+  String get balanceActionSleep;
+
+  /// No description provided for @balanceDimHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün ekranlar kararır. Programlar kapanmaz; bilgisayar oradan kapatılabilir ya da hesap değiştirilebilir.'**
+  String get balanceDimHint;
+
+  /// No description provided for @balanceAppDimHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran yalnız bu uygulama öndeyken kararır. Başka uygulamaya geçilince açılır.'**
+  String get balanceAppDimHint;
+
+  /// No description provided for @balanceSleepHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayar uyur. Uyandırılırsa 60 saniye sonra yeniden uyur.'**
+  String get balanceSleepHint;
+
+  /// No description provided for @balanceAsking.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} ek süre istiyor'**
+  String balanceAsking(String name);
+
+  /// No description provided for @balanceAskingApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}, {app} için ek süre istiyor'**
+  String balanceAskingApp(String name, String app);
+
+  /// No description provided for @balanceAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıtla'**
+  String get balanceAnswer;
+
+  /// No description provided for @balanceGive.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} dakika ver'**
+  String balanceGive(int n);
+
+  /// No description provided for @balanceDeny.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get balanceDeny;
+
+  /// No description provided for @balanceExtra.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün {time} ek süre'**
+  String balanceExtra(String time);
+
+  /// No description provided for @balanceAskMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek süre iste'**
+  String get balanceAskMore;
+
+  /// No description provided for @balanceAskShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'İste'**
+  String get balanceAskShort;
+
+  /// No description provided for @balanceAskMoreHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek yöneticinin telefonuna gider'**
+  String get balanceAskMoreHint;
+
+  /// No description provided for @balanceAskSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek süre istendi'**
+  String get balanceAskSent;
+
+  /// No description provided for @balanceAskSentHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıt gelince bu bilgisayarda yazacak.'**
+  String get balanceAskSentHint;
+
+  /// No description provided for @balanceAskOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ek süre istenince bu telefona haber verilsin mi?'**
+  String get balanceAskOffer;
+
+  /// No description provided for @balanceNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an geçerli'**
+  String get balanceNow;
+
+  /// No description provided for @balanceNowNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır uygulanmıyor'**
+  String get balanceNowNone;
+
+  /// No description provided for @balanceNowExempt.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sınıra sayılmıyor'**
+  String balanceNowExempt(String name);
+
+  /// No description provided for @balanceNowDayOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sınır uygulanmıyor'**
+  String get balanceNowDayOff;
+
+  /// No description provided for @balanceNowSkipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır bugünlük durduruldu'**
+  String get balanceNowSkipped;
+
+  /// No description provided for @balanceNowLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük sınır: {state}'**
+  String balanceNowLimit(String state);
+
+  /// No description provided for @balanceNowAppLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} sınırı: {state}'**
+  String balanceNowAppLimit(String name, String state);
+
+  /// No description provided for @balanceHoursClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım saati dışında, başlangıç {time}'**
+  String balanceHoursClosed(String time);
+
+  /// No description provided for @balanceHoursOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım saati bitişi {time}'**
+  String balanceHoursOpen(String time);
+
+  /// No description provided for @balanceNotCounted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıra sayılmıyor'**
+  String get balanceNotCounted;
+
+  /// No description provided for @balanceOffDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırın uygulanmadığı günler'**
+  String get balanceOffDays;
+
+  /// No description provided for @balanceOffDaysValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} uygulanmaz'**
+  String balanceOffDaysValue(String days);
+
+  /// No description provided for @balanceHoursTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım saatleri'**
+  String get balanceHoursTitle;
+
+  /// No description provided for @balanceNoHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım saati yok'**
+  String get balanceNoHours;
+
+  /// No description provided for @balanceHoursHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayar yalnız seçtiğiniz saatlerde kullanılır'**
+  String get balanceHoursHint;
+
+  /// No description provided for @balanceHoursDialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: kullanım saatleri'**
+  String balanceHoursDialog(String name);
+
+  /// No description provided for @balanceHoursNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilen günlerde bilgisayar yalnız bu saatlerde kullanılır. Seçilmeyen gün serbesttir. Günlük sınır bu saatlerin içinde de geçerlidir.'**
+  String get balanceHoursNote;
+
+  /// No description provided for @balanceHoursActionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat dolunca'**
+  String get balanceHoursActionLabel;
+
+  /// No description provided for @balanceHoursRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatleri kaldır'**
+  String get balanceHoursRemove;
+
+  /// No description provided for @balanceHoursRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için kullanım saatleri kaldırılsın mı?'**
+  String balanceHoursRemoveConfirm(String name);
+
+  /// No description provided for @balanceFrom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get balanceFrom;
+
+  /// No description provided for @balanceTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get balanceTo;
+
+  /// No description provided for @balanceOvernight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş ertesi gündür.'**
+  String get balanceOvernight;
+
+  /// No description provided for @balanceWindowSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç ve bitiş aynı olamaz.'**
+  String get balanceWindowSame;
+
+  /// No description provided for @balanceWindowNoDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir gün seçin.'**
+  String get balanceWindowNoDay;
+
+  /// No description provided for @balanceWindowAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat aralığı ekle'**
+  String get balanceWindowAdd;
+
+  /// No description provided for @balanceWindowRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat aralığını sil'**
+  String get balanceWindowRemove;
+
+  /// No description provided for @balanceExemptAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıra sayılmayan uygulama'**
+  String get balanceExemptAdd;
+
+  /// No description provided for @balanceExemptHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu uygulama öndeyken süre sayılmaz, sınır uygulanmaz'**
+  String get balanceExemptHint;
+
+  /// No description provided for @balanceExemptRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkar'**
+  String get balanceExemptRemove;
+
+  /// No description provided for @balanceShared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak hesap'**
+  String get balanceShared;
+
+  /// No description provided for @balanceSharedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır'**
+  String get balanceSharedHint;
+
+  /// No description provided for @balanceSharedParent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca ekran kararır, ebeveyn parolasıyla açılır'**
+  String get balanceSharedParent;
+
+  /// No description provided for @balanceSharedAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca ekran kararır, {account} hesabının Windows parolasıyla açılır'**
+  String balanceSharedAccount(String account);
+
+  /// No description provided for @balanceShareTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: ortak hesap'**
+  String balanceShareTitle(String name);
+
+  /// No description provided for @balanceShareBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca bütün ekranlar kararır ve parola sorulur. Parolayı yazınca ne kadar açık kalacağını seçersiniz. Parolayı bildiğinizden emin olmak için bir kez girin; saklanmaz.'**
+  String get balanceShareBody;
+
+  /// No description provided for @balanceShareTurnOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aç'**
+  String get balanceShareTurnOn;
+
+  /// No description provided for @balanceShareFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce ortak hesap yapın'**
+  String get balanceShareFirst;
+
+  /// No description provided for @balanceShareFirstBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} bu bilgisayarın tek yönetici hesabı. Sınır dolunca kilidi açacak başka hesap olmadığından sınır konamıyor.\n\nHesabı ortak yaparsanız süre dolunca ekran kararır ve parola sorar. Parolayı siz yazar, devam edersiniz.'**
+  String balanceShareFirstBody(String name);
+
+  /// No description provided for @balanceShareMake.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak hesap yap'**
+  String get balanceShareMake;
+
+  /// No description provided for @balanceNowParent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn kullanıyor, süre sayılmıyor'**
+  String get balanceNowParent;
+
+  /// No description provided for @balanceParentTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolası'**
+  String get balanceParentTitle;
+
+  /// No description provided for @balanceParentNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolası yok'**
+  String get balanceParentNone;
+
+  /// No description provided for @balanceParentNoneHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyarsanız kararan ekran Windows parolası yerine bu parolayla açılır'**
+  String get balanceParentNoneHint;
+
+  /// No description provided for @balanceParentNoneAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kararan ekranı {account} hesabının Windows parolası açar. Ayrı bir parola koyabilirsiniz'**
+  String balanceParentNoneAccount(String account);
+
+  /// No description provided for @balanceParentIsSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolası açık'**
+  String get balanceParentIsSet;
+
+  /// No description provided for @balanceParentIsSetHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kararan ekranı yalnız bu parola açar'**
+  String get balanceParentIsSetHint;
+
+  /// No description provided for @balanceParentSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koy'**
+  String get balanceParentSet;
+
+  /// No description provided for @balanceParentRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolasını kaldır'**
+  String get balanceParentRemove;
+
+  /// No description provided for @balanceParentRemoveHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekranı yeniden Windows parolası açar'**
+  String get balanceParentRemoveHint;
+
+  /// No description provided for @balanceParentRemote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Unutulursa yalnız telefondan sıfırlansın'**
+  String get balanceParentRemote;
+
+  /// No description provided for @balanceParentRemoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows parolasını öğrenen biri bu bilgisayardan ebeveyn parolasını değiştiremez. Telefonu da kaybederseniz parola sıfırlanamaz.'**
+  String get balanceParentRemoteHint;
+
+  /// No description provided for @balanceParentRemoteOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırlamayı telefonla sınırla'**
+  String get balanceParentRemoteOn;
+
+  /// No description provided for @balanceParentRemoteOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayardan sıfırlamaya izin ver'**
+  String get balanceParentRemoteOff;
+
+  /// No description provided for @balanceParentSetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolası koy'**
+  String get balanceParentSetTitle;
+
+  /// No description provided for @balanceParentChangeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolasını değiştir'**
+  String get balanceParentChangeTitle;
+
+  /// No description provided for @balanceParentCurrent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anki ebeveyn parolası'**
+  String get balanceParentCurrent;
+
+  /// No description provided for @balanceParentNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ebeveyn parolası'**
+  String get balanceParentNew;
+
+  /// No description provided for @balanceParentRepeat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni parola, yeniden'**
+  String get balanceParentRepeat;
+
+  /// No description provided for @balanceParentShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 4 karakter yazın'**
+  String get balanceParentShort;
+
+  /// No description provided for @balanceParentDiffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki parola aynı değil'**
+  String get balanceParentDiffer;
+
+  /// No description provided for @balanceParentForgot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parolayı unuttum'**
+  String get balanceParentForgot;
+
+  /// No description provided for @balanceParentForgotBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir Windows yönetici hesabıyla sıfırlanır. Eşleşmiş telefonlara haber verilir.'**
+  String get balanceParentForgotBody;
+
+  /// No description provided for @balanceParentForgotRemote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Unuttuysanız eşleşmiş telefondan sıfırlayın.'**
+  String get balanceParentForgotRemote;
+
+  /// No description provided for @balanceParentProof.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir Windows yönetici hesabının adını ve parolasını girin. Parola saklanmaz.'**
+  String get balanceParentProof;
+
+  /// No description provided for @balanceSharedAdminWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.'**
+  String get balanceSharedAdminWarning;
+
+  /// No description provided for @balanceChildOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Benim sürem sayılmasın'**
+  String get balanceChildOnly;
+
+  /// No description provided for @balanceChildOnlyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre yalnız \"Şimdi çocuk kullanıyor\" açıkken işler. Bilgisayarı çocuğa verirken açmayı unutursanız sınırlar uygulanmaz'**
+  String get balanceChildOnlyHint;
+
+  /// No description provided for @balanceChild.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi çocuk kullanıyor'**
+  String get balanceChild;
+
+  /// No description provided for @balanceChildOnHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre işliyor. Kapatmak parola ister'**
+  String get balanceChildOnHint;
+
+  /// No description provided for @balanceChildOffHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre işlemiyor, sınırlar uygulanmıyor. Açınca bu bilgisayardaki Yönetici Modu da kapanır'**
+  String get balanceChildOffHint;
+
+  /// No description provided for @balanceDaysSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün aynı'**
+  String get balanceDaysSame;
+
+  /// No description provided for @balanceDaysWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta içi ve hafta sonu'**
+  String get balanceDaysWeek;
+
+  /// No description provided for @balanceDaysEach.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her güne ayrı'**
+  String get balanceDaysEach;
+
+  /// No description provided for @balanceDaysSchool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta içi'**
+  String get balanceDaysSchool;
+
+  /// No description provided for @balanceDaysWeekend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu'**
+  String get balanceDaysWeekend;
+
+  /// No description provided for @balanceDayFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır yok'**
+  String get balanceDayFree;
+
+  /// No description provided for @balanceDaysNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir güne süre verin'**
+  String get balanceDaysNone;
+
+  /// No description provided for @balanceSchoolNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okul gecesi düzenini doldur'**
+  String get balanceSchoolNight;
+
+  /// No description provided for @balanceSchoolNightHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pazardan perşembeye 20:30\'da, cuma ve cumartesi 22:00\'de biter. Saatleri sonra değiştirebilirsiniz'**
+  String get balanceSchoolNightHint;
+
+  /// No description provided for @balanceHolidays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tatiller'**
+  String get balanceHolidays;
+
+  /// No description provided for @balanceHolidayAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tatil ekle'**
+  String get balanceHolidayAdd;
+
+  /// No description provided for @balanceHolidayPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tatilin ilk ve son günü'**
+  String get balanceHolidayPick;
+
+  /// No description provided for @balanceHolidayHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tatil günlerinde cumartesinin süresi ve saatleri geçer. Tatilden önceki gün cuma, okuldan önceki son gün pazar gibi sayılır. Bütün hesaplara uygulanır'**
+  String get balanceHolidayHint;
+
+  /// No description provided for @balanceHolidayLong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir tatil en çok {days} gün olabilir'**
+  String balanceHolidayLong(int days);
+
+  /// No description provided for @balanceHolidayOverlap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu günler başka bir tatille çakışıyor'**
+  String get balanceHolidayOverlap;
+
+  /// No description provided for @balanceKids.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuklar'**
+  String get balanceKids;
+
+  /// No description provided for @balanceKidsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler'**
+  String get balanceKidsHint;
+
+  /// No description provided for @balanceKidAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk ekle'**
+  String get balanceKidAdd;
+
+  /// No description provided for @balanceKidAddShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get balanceKidAddShort;
+
+  /// No description provided for @balanceKidEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adı ve yaşı'**
+  String get balanceKidEdit;
+
+  /// No description provided for @balanceKidName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğun adı'**
+  String get balanceKidName;
+
+  /// No description provided for @balanceKidAge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş aralığı (isteğe bağlı)'**
+  String get balanceKidAge;
+
+  /// No description provided for @balanceKidNoAge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş aralığı seçilmedi'**
+  String get balanceKidNoAge;
+
+  /// No description provided for @balanceKidAgeValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{age} yaş'**
+  String balanceKidAgeValue(String age);
+
+  /// No description provided for @balanceKidWho.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kim kullanıyor?'**
+  String get balanceKidWho;
+
+  /// No description provided for @balanceKidOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{account} hesabını kullanan çocuk'**
+  String balanceKidOf(String account);
+
+  /// No description provided for @balanceKidNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk değil'**
+  String get balanceKidNone;
+
+  /// No description provided for @balanceKidUser.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabı kullanan çocuk'**
+  String get balanceKidUser;
+
+  /// No description provided for @balanceKidUserHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}. Süre onun profiline yazılır ve onun sınırları uygulanır'**
+  String balanceKidUserHint(String name);
+
+  /// No description provided for @balanceKidUserNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilmedi. Hesabın kendi sınırları uygulanır'**
+  String get balanceKidUserNone;
+
+  /// No description provided for @balanceKidLimitNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır, bu çocuğun seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır'**
+  String get balanceKidLimitNote;
+
+  /// No description provided for @balanceKidRemoveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profili sil'**
+  String get balanceKidRemoveTitle;
+
+  /// No description provided for @balanceKidRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get balanceKidRemove;
+
+  /// No description provided for @balanceKidRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} profili silinsin mi?'**
+  String balanceKidRemoveConfirm(String name);
+
+  /// No description provided for @balanceKidRemoveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu çocuğun sınırları artık uygulanmaz'**
+  String get balanceKidRemoveBody;
+
+  /// No description provided for @balancePreset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilen ayarlar'**
+  String get balancePreset;
+
+  /// No description provided for @balancePresetHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaşına göre süre ve saat; sonra değiştirebilirsiniz'**
+  String get balancePresetHint;
+
+  /// No description provided for @balancePresetShow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göster'**
+  String get balancePresetShow;
+
+  /// No description provided for @balancePresetApply.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygula'**
+  String get balancePresetApply;
+
+  /// No description provided for @balancePresetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{age} yaş için öneri'**
+  String balancePresetTitle(String age);
+
+  /// No description provided for @balancePresetSchool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta içi günde {time}'**
+  String balancePresetSchool(String time);
+
+  /// No description provided for @balancePresetFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu günde {time}'**
+  String balancePresetFree(String time);
+
+  /// No description provided for @balancePresetNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bir başlangıç önerisidir, resmî kural değildir. Şimdiki günlük süre ve kullanım saatleri bunlarla değişir; uygulama sınırları kalır.'**
+  String get balancePresetNote;
+
+  /// No description provided for @childTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürem ve kurallarım'**
+  String get childTitle;
+
+  /// No description provided for @childNobody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayarda oturum açık değil'**
+  String get childNobody;
+
+  /// No description provided for @childNoLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı yok'**
+  String get childNoLimit;
+
+  /// No description provided for @childUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {time} kullanıldı'**
+  String childUsed(String time);
+
+  /// No description provided for @childRules.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurallar'**
+  String get childRules;
+
+  /// No description provided for @childComputer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayarın süresi'**
+  String get childComputer;
+
+  /// No description provided for @childToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün kullanılanlar'**
+  String get childToday;
+
+  /// No description provided for @childThen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca: {what}'**
+  String childThen(String what);
+
+  /// No description provided for @childThenWarn.
+  ///
+  /// In tr, this message translates to:
+  /// **'yalnız uyarı çıkar'**
+  String get childThenWarn;
+
+  /// No description provided for @childThenLock.
+  ///
+  /// In tr, this message translates to:
+  /// **'ekran kilitlenir'**
+  String get childThenLock;
+
+  /// No description provided for @childThenDim.
+  ///
+  /// In tr, this message translates to:
+  /// **'ekran kararır'**
+  String get childThenDim;
+
+  /// No description provided for @childThenSleep.
+  ///
+  /// In tr, this message translates to:
+  /// **'bilgisayar uyur'**
+  String get childThenSleep;
+
+  /// No description provided for @childWhyHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi kullanım saati değil. Ekran bu yüzden kararabilir ya da kilitlenebilir.'**
+  String get childWhyHours;
+
+  /// No description provided for @childWhyLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü süre bitti. Ekran bu yüzden kararabilir ya da kilitlenebilir. Yarın yeniden başlar.'**
+  String get childWhyLimit;
+
+  /// No description provided for @childWhyApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'{app} için bugünkü süre bitti. Başka uygulamalar açık kalır.'**
+  String childWhyApp(String app);
+
+  /// No description provided for @childSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne görülüyor?'**
+  String get childSeen;
+
+  /// No description provided for @childSeenApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi uygulama ne kadar açık kaldı'**
+  String get childSeenApps;
+
+  /// No description provided for @childSeenAppsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamanın adı ve süresi bu bilgisayarda 90 gün tutulur. Ebeveyn telefonundan gün gün ve haftalık özet olarak görebilir. İnternetteki bir sunucuya gönderilmez'**
+  String get childSeenAppsHint;
+
+  /// No description provided for @childSeenLog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre ve kural değişiklikleri'**
+  String get childSeenLog;
+
+  /// No description provided for @childSeenLogHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürenin dolması, ek süre isteği ve değişen kurallar 180 gün tutulur'**
+  String get childSeenLogHint;
+
+  /// No description provided for @childSeenPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşmiş telefonun yapabildikleri'**
+  String get childSeenPhone;
+
+  /// No description provided for @childSeenPhoneHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayarın ekranını, açık pencerelerini ve dosyalarını açabilir. Ekran izlenirken üstte bir yazı çıkar; ebeveyn ayardan gizlemeye izin verdiyse çıkmayabilir. Ekranı videoya da kaydedebilir; kaydederken yazı her zaman çıkar'**
+  String get childSeenPhoneHint;
+
+  /// No description provided for @childUnseen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital dengenin kaydetmedikleri'**
+  String get childUnseen;
+
+  /// No description provided for @childUnseenHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajların, yazdıkların, pencere başlıkları ve girdiğin sayfalar'**
+  String get childUnseenHint;
+
+  /// No description provided for @balancePrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öteki hesaplar'**
+  String get balancePrivate;
+
+  /// No description provided for @balancePrivateHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanımları ve kuralları yalnız Yönetici Modu açıkken görünür'**
+  String get balancePrivateHint;
+
+  /// No description provided for @balancePrivateShow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göster'**
+  String get balancePrivateShow;
+
+  /// No description provided for @protectTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koruma'**
+  String get protectTitle;
+
+  /// No description provided for @protectCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} açık kapı var'**
+  String protectCount(int count);
+
+  /// No description provided for @protectHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı çocuğun bilgisayarı bozmadan aşamayacağı kadar sağlamdır, kırılmaz değildir. Aşağıdaki adımları siz uygularsınız; uygulama Windows ayarlarını değiştirmez.'**
+  String get protectHint;
+
+  /// No description provided for @protectDoors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık kapılar'**
+  String get protectDoors;
+
+  /// No description provided for @protectNoDoors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilinen açık kapı yok'**
+  String get protectNoDoors;
+
+  /// No description provided for @protectNoDoorsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesaplar ve Windows izin ayarı denetlendi'**
+  String get protectNoDoorsHint;
+
+  /// No description provided for @protectDoorAdmin.
+  ///
+  /// In tr, this message translates to:
+  /// **'{account} hesabı Windows yöneticisi'**
+  String protectDoorAdmin(String account);
+
+  /// No description provided for @protectDoorAdminHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabı kullanan çocuk hizmeti durdurabilir. Hesabı standart yapın'**
+  String get protectDoorAdminHint;
+
+  /// No description provided for @protectDoorUac.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows izni şifre sormuyor'**
+  String get protectDoorUac;
+
+  /// No description provided for @protectDoorUacHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici penceresinde \"Evet\" demek yetiyor. Aşağıdaki adımla şifre sordurabilirsiniz'**
+  String get protectDoorUacHint;
+
+  /// No description provided for @protectDoorUnlimited.
+  ///
+  /// In tr, this message translates to:
+  /// **'{account} hesabında sınır yok'**
+  String protectDoorUnlimited(String account);
+
+  /// No description provided for @protectDoorUnlimitedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk bu hesabı açabiliyorsa sınır uygulanmaz. Sınır koyun ya da hesabın parolasını paylaşmayın'**
+  String get protectDoorUnlimitedHint;
+
+  /// No description provided for @protectSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha sağlam yapmak için'**
+  String get protectSteps;
+
+  /// No description provided for @protectAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğa ayrı standart hesap (en sağlamı)'**
+  String get protectAccount;
+
+  /// No description provided for @protectAccountSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi hesabınızda güçlü bir parola olsun; çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun ya da çocuğun profilini seçin.'**
+  String get protectAccountSteps;
+
+  /// No description provided for @protectUac.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows izni şifre sorsun'**
+  String get protectUac;
+
+  /// No description provided for @protectUacSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak hesapta önemlidir. Hesabınızın parolası yoksa önce parola koyun; yoksa bu adım işe yaramaz.\n1. Başlat\'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.'**
+  String get protectUacSteps;
+
+  /// No description provided for @protectPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğun telefonunu eşleştirmeyin'**
+  String get protectPhone;
+
+  /// No description provided for @protectPhoneSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşmiş telefon bu bilgisayarın herkesin kullanımını görür ve uzaktan yönetir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar\'dan kaldırın. Kendi telefonunuzda ekran kilidi olsun.'**
+  String get protectPhoneSteps;
+
+  /// No description provided for @protectSafe.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenli Mod ve başka sistemle açma'**
+  String get protectSafe;
+
+  /// No description provided for @protectSafeSteps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenli Mod\'da ya da USB\'den açılan başka bir sistemde sınır büyük olasılıkla çalışmaz; denenmedi ve bildirimi de gelmez. Çocuk buraya Windows\'un kurtarma menüsünden ulaşabilir.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi (ya da BitLocker) açık olsun ve kurtarma anahtarını kendinize saklayın.\n2. Bilgisayarın BIOS/UEFI ayarına parola koymak USB\'den açmayı zorlaştırır. Parolayı unutmayın; kurtarması zordur.'**
+  String get protectSafeSteps;
+
+  /// No description provided for @protectAlerts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hizmet 3 dakikadan uzun kapalı kalırsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir. Bilgisayarın kapalı ya da uykuda olduğu süre sayılmaz.'**
+  String get protectAlerts;
+
+  /// No description provided for @quickTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefondan hızlı işlemler'**
+  String get quickTitle;
+
+  /// No description provided for @quickFinger.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parmak iziyle onayla'**
+  String get quickFinger;
+
+  /// No description provided for @quickFingerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara ver, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın'**
+  String get quickFingerHint;
+
+  /// No description provided for @quickPause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara ver'**
+  String get quickPause;
+
+  /// No description provided for @quickPauseShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara ver'**
+  String get quickPauseShort;
+
+  /// No description provided for @quickPauseHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter'**
+  String get quickPauseHint;
+
+  /// No description provided for @quickPaused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara verildi'**
+  String get quickPaused;
+
+  /// No description provided for @quickPausedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran kararık, süre işlemiyor'**
+  String get quickPausedHint;
+
+  /// No description provided for @quickResume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get quickResume;
+
+  /// No description provided for @quickGive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre ver'**
+  String get quickGive;
+
+  /// No description provided for @quickGiveShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre ver'**
+  String get quickGiveShort;
+
+  /// No description provided for @quickGiveHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek beklemeden bugüne ek süre'**
+  String get quickGiveHint;
+
+  /// No description provided for @quickPauseTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: ara ver'**
+  String quickPauseTitle(String name);
+
+  /// No description provided for @quickResumeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: devam et'**
+  String quickResumeTitle(String name);
+
+  /// No description provided for @quickGiveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: süre ver'**
+  String quickGiveTitle(String name);
+
+  /// No description provided for @quickConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get quickConfirm;
+
+  /// No description provided for @quickUsePassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre kullan'**
+  String get quickUsePassword;
+
+  /// No description provided for @balanceNowPaused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara verildi, süre sayılmıyor'**
+  String get balanceNowPaused;
+
+  /// No description provided for @gateTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzinli ve engelli uygulamalar'**
+  String get gateTitle;
+
+  /// No description provided for @gateHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.'**
+  String gateHint(String name);
+
+  /// No description provided for @gateAllOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün uygulamalar açık'**
+  String get gateAllOpen;
+
+  /// No description provided for @gateOnlyAllowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız izinliler açık ({n})'**
+  String gateOnlyAllowed(int n);
+
+  /// No description provided for @gateBlockedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} engelli'**
+  String gateBlockedCount(int n);
+
+  /// No description provided for @gateAllowOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız izin verdiklerim açılır'**
+  String get gateAllowOnly;
+
+  /// No description provided for @gateAllowOnlyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listede olmayan uygulama açılmaz. Masaüstü, Dosya Gezgini, Ayarlar ve Windows\'un kendi araçları açık kalır'**
+  String get gateAllowOnlyHint;
+
+  /// No description provided for @gateAllowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzinli'**
+  String get gateAllowed;
+
+  /// No description provided for @gateBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelli'**
+  String get gateBlocked;
+
+  /// No description provided for @gateAddAllowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamaya izin ver'**
+  String get gateAddAllowed;
+
+  /// No description provided for @gateAddAllowedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı yine geçerlidir'**
+  String get gateAddAllowedHint;
+
+  /// No description provided for @gateAddBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama engelle'**
+  String get gateAddBlocked;
+
+  /// No description provided for @gateAddBlockedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre kalsa da açılmaz'**
+  String get gateAddBlockedHint;
+
+  /// No description provided for @gateToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün kullanılan, listede olmayanlar'**
+  String get gateToday;
+
+  /// No description provided for @gateAllow.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin ver'**
+  String get gateAllow;
+
+  /// No description provided for @gateBlock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelle'**
+  String get gateBlock;
+
+  /// No description provided for @balanceNowBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'{app} bu hesapta kapalı'**
+  String balanceNowBlocked(String app);
+
+  /// No description provided for @childGateAllow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız bu uygulamalar açılır'**
+  String get childGateAllow;
+
+  /// No description provided for @childGateNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz izin verilen uygulama yok'**
+  String get childGateNone;
+
+  /// No description provided for @childGateBlock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı uygulamalar'**
+  String get childGateBlock;
+
+  /// No description provided for @gateOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün uygulamalar açılır'**
+  String get gateOpen;
+
+  /// No description provided for @gateOpenHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız engelledikleriniz kapalıdır'**
+  String get gateOpenHint;
+
+  /// No description provided for @gateNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni uygulama izin ister'**
+  String get gateNew;
+
+  /// No description provided for @gateNewHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an yüklü olanlar açılır. Sonradan gelen uygulama siz izin verince açılır; çocuk kararan ekrandan izin ister, istek telefonunuza gelir'**
+  String get gateNewHint;
+
+  /// No description provided for @gateSuggested.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yaş için önerilir'**
+  String get gateSuggested;
+
+  /// No description provided for @gateNewAsks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni uygulama izin ister'**
+  String get gateNewAsks;
+
+  /// No description provided for @gateAsking.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}, {app} için izin istiyor'**
+  String gateAsking(String name, String app);
+
+  /// No description provided for @gateAskingHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin verirseniz açılır, vermezseniz engellilere girer'**
+  String get gateAskingHint;
+
+  /// No description provided for @gateDeny.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelle'**
+  String get gateDeny;
+
+  /// No description provided for @childGateNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni bir uygulama ebeveynin izin verince açılır'**
+  String get childGateNew;
+
+  /// No description provided for @childGateAsked.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin istendi, yanıt bekleniyor'**
+  String get childGateAsked;
+
+  /// No description provided for @categoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama kategorileri'**
+  String get categoryTitle;
+
+  /// No description provided for @categoryNavHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun, video, sohbet, ders'**
+  String get categoryNavHint;
+
+  /// No description provided for @categoryHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategoriye konan süre, o kategorideki bütün uygulamalarda ortaktır. Kategoriler tahmin edilir; yanlışsa uygulamaya dokunup düzeltin. Bütün hesaplar için geçerlidir. Tarayıcıda açılan oyun ve videolar tarayıcının süresine sayılır.'**
+  String get categoryHint;
+
+  /// No description provided for @categoryGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunlar'**
+  String get categoryGame;
+
+  /// No description provided for @categoryVideo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Video'**
+  String get categoryVideo;
+
+  /// No description provided for @categoryChat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet'**
+  String get categoryChat;
+
+  /// No description provided for @categoryStudy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders'**
+  String get categoryStudy;
+
+  /// No description provided for @categoryNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategorisiz'**
+  String get categoryNone;
+
+  /// No description provided for @categoryAuto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendiliğinden seçilsin'**
+  String get categoryAuto;
+
+  /// No description provided for @categoryManual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elle seçildi'**
+  String get categoryManual;
+
+  /// No description provided for @categoryAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir uygulama'**
+  String get categoryAdd;
+
+  /// No description provided for @categoryLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategoriye sınır koy'**
+  String get categoryLimit;
+
+  /// No description provided for @categoryLimitHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örneğin bütün oyunlara ortak süre'**
+  String get categoryLimitHint;
+
+  /// No description provided for @categoryShared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak süre'**
+  String get categoryShared;
+
+  /// No description provided for @homeworkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev saati'**
+  String get homeworkTitle;
+
+  /// No description provided for @homeworkHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçtiğiniz saatlerde yalnız ders uygulamaları açılır'**
+  String get homeworkHint;
+
+  /// No description provided for @homeworkDialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: ödev saati'**
+  String homeworkDialog(String name);
+
+  /// No description provided for @homeworkNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu saatlerde yalnız kategorisi Ders olan uygulamalar, Dosya Gezgini ve Ayarlar açılır; kalanı kararır. Ödev için tarayıcı gerekiyorsa Uygulama kategorileri sayfasında tarayıcıyı Ders yapın.'**
+  String get homeworkNote;
+
+  /// No description provided for @homeworkRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev saatini kaldır'**
+  String get homeworkRemove;
+
+  /// No description provided for @homeworkOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an ödev saati, bitiş {when}'**
+  String homeworkOn(String when);
+
+  /// No description provided for @childHomework.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu saatlerde yalnız ders uygulamaları açılır'**
+  String get childHomework;
+
+  /// No description provided for @balanceNowHomework.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev saati: {app} kapalı'**
+  String balanceNowHomework(String app);
+
+  /// No description provided for @weekNav.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık özet'**
+  String get weekNav;
+
+  /// No description provided for @weekTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: haftalık özet'**
+  String weekTitle(String name);
+
+  /// No description provided for @weekOlder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki hafta'**
+  String get weekOlder;
+
+  /// No description provided for @weekNewer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki hafta'**
+  String get weekNewer;
+
+  /// No description provided for @weekTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam'**
+  String get weekTotal;
+
+  /// No description provided for @weekAverage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günde ortalama'**
+  String get weekAverage;
+
+  /// No description provided for @weekPrevious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki yedi gün'**
+  String get weekPrevious;
+
+  /// No description provided for @weekExtra.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verilen ek süre'**
+  String get weekExtra;
+
+  /// No description provided for @weekOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt eksik: hizmet {time} kapalıydı'**
+  String weekOff(String time);
+
+  /// No description provided for @weekOffHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayar açıkken Uzaktan Kontrol hizmeti çalışmadı. O sıradaki kullanım bu özette yok'**
+  String get weekOffHint;
+
+  /// No description provided for @weekDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günler'**
+  String get weekDays;
+
+  /// No description provided for @weekDayExtra.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} ek süre'**
+  String weekDayExtra(String time);
+
+  /// No description provided for @weekDayOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} kayıt yok'**
+  String weekDayOff(String time);
+
+  /// No description provided for @weekCategories.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategoriler'**
+  String get weekCategories;
+
+  /// No description provided for @weekApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok kullanılanlar'**
+  String get weekApps;
+
+  /// No description provided for @breaksTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola ve göz dinlendirme'**
+  String get breaksTitle;
+
+  /// No description provided for @breaksHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzun süre ekran başında kalınca hatırlatma ya da zorunlu mola'**
+  String get breaksHint;
+
+  /// No description provided for @breaksSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarla'**
+  String get breaksSet;
+
+  /// No description provided for @breaksDialog.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: mola'**
+  String breaksDialog(String name);
+
+  /// No description provided for @breaksEyes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göz dinlendirme hatırlatması'**
+  String get breaksEyes;
+
+  /// No description provided for @breaksEyesHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'20 dakikada bir, 20 saniye uzağa bakmayı hatırlatır'**
+  String get breaksEyesHint;
+
+  /// No description provided for @breaksEvery.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç dakikada bir mola?'**
+  String get breaksEvery;
+
+  /// No description provided for @breaksNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola yok'**
+  String get breaksNone;
+
+  /// No description provided for @breaksMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk'**
+  String breaksMinutes(int count);
+
+  /// No description provided for @breaksLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola ne kadar sürsün?'**
+  String get breaksLength;
+
+  /// No description provided for @breaksForce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorunlu mola'**
+  String get breaksForce;
+
+  /// No description provided for @breaksForceHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola boyunca ekran kararır; bir dakika önce haber verilir. Ebeveyn şifresi molayı bitirir. Kapalıysa yalnız hatırlatılır'**
+  String get breaksForceHint;
+
+  /// No description provided for @breaksForced.
+  ///
+  /// In tr, this message translates to:
+  /// **'{every} dakikada bir {length} dk zorunlu mola'**
+  String breaksForced(int every, int length);
+
+  /// No description provided for @breaksReminder.
+  ///
+  /// In tr, this message translates to:
+  /// **'{every} dakikada bir {length} dk mola hatırlatması'**
+  String breaksReminder(int every, int length);
+
+  /// No description provided for @breaksEyesOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'göz dinlendirme'**
+  String get breaksEyesOn;
+
+  /// No description provided for @balanceNowRest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola sürüyor'**
+  String get balanceNowRest;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevler'**
+  String get taskTitle;
+
+  /// No description provided for @taskHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev bitince kazanılan süre. Çocuk bilgisayarda “Bitirdim” der; süre siz onaylayınca o günün sınırına eklenir.'**
+  String get taskHint;
+
+  /// No description provided for @taskCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} görev'**
+  String taskCount(int count);
+
+  /// No description provided for @taskDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her gün'**
+  String get taskDaily;
+
+  /// No description provided for @taskDailyHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalıysa görev onaylanınca silinir'**
+  String get taskDailyHint;
+
+  /// No description provided for @taskBonus.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk kazandırır'**
+  String taskBonus(int count);
+
+  /// No description provided for @taskBonusFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{app} için {count} dk kazandırır'**
+  String taskBonusFor(String app, int count);
+
+  /// No description provided for @taskWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onay bekliyor'**
+  String get taskWaiting;
+
+  /// No description provided for @taskDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün onaylandı'**
+  String get taskDone;
+
+  /// No description provided for @taskDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onaylanmadı'**
+  String get taskDenied;
+
+  /// No description provided for @taskAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev ekle'**
+  String get taskAdd;
+
+  /// No description provided for @taskAddShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get taskAddShort;
+
+  /// No description provided for @taskEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi değiştir'**
+  String get taskEdit;
+
+  /// No description provided for @taskName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev'**
+  String get taskName;
+
+  /// No description provided for @taskMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne kadar süre kazandırsın?'**
+  String get taskMinutes;
+
+  /// No description provided for @taskWhere.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre nereye eklensin?'**
+  String get taskWhere;
+
+  /// No description provided for @taskNoLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce günlük süre koyun; kazanılan süre ona eklenir'**
+  String get taskNoLimit;
+
+  /// No description provided for @taskApproveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapıldı'**
+  String get taskApproveTitle;
+
+  /// No description provided for @taskApprove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get taskApprove;
+
+  /// No description provided for @taskNotYet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz yapılmadı'**
+  String get taskNotYet;
+
+  /// No description provided for @taskRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi sil'**
+  String get taskRemove;
+
+  /// No description provided for @taskRemoveConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} silinsin mi?'**
+  String taskRemoveConfirm(String name);
+
+  /// No description provided for @taskAsking.
+  ///
+  /// In tr, this message translates to:
+  /// **'{account} görevini bitirdi: {name}'**
+  String taskAsking(String account, String name);
+
+  /// No description provided for @taskApproveGive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla, {count} dk ver'**
+  String taskApproveGive(int count);
+
+  /// No description provided for @taskFinished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitirdim'**
+  String get taskFinished;
+
+  /// No description provided for @allBalanceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün bilgisayarlarda bugün'**
+  String get allBalanceTitle;
+
+  /// No description provided for @allBalanceTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün toplam'**
+  String get allBalanceTotal;
+
+  /// No description provided for @allBalanceOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} bilgisayarda'**
+  String allBalanceOn(int count);
+
+  /// No description provided for @allBalanceMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayarların bazılarından bilgi alınamadı; toplam eksik olabilir.'**
+  String get allBalanceMissing;
+
+  /// No description provided for @allBalanceSeparate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aynı adlı hesaplar toplanır. Her bilgisayarın sınırı ayrıdır: birinde süre dolunca ötekinde işlemeye devam eder. Toplamı sınırlamak için süreyi bilgisayarlar arasında bölün.'**
+  String get allBalanceSeparate;
+
+  /// No description provided for @allBalanceNoReach.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ulaşılamadı'**
+  String get allBalanceNoReach;
+
+  /// No description provided for @allBalanceLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlanılıyor…'**
+  String get allBalanceLoading;
+
+  /// No description provided for @allBalanceNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırı olan hesap yok'**
+  String get allBalanceNone;
+
+  /// No description provided for @allBalanceNoneHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre koymak için dokunun'**
+  String get allBalanceNoneHint;
+}
+
+class _BalanceLocalizationsDelegate
+    extends LocalizationsDelegate<BalanceLocalizations> {
+  const _BalanceLocalizationsDelegate();
+
+  @override
+  Future<BalanceLocalizations> load(Locale locale) {
+    return SynchronousFuture<BalanceLocalizations>(
+      lookupBalanceLocalizations(locale),
+    );
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_BalanceLocalizationsDelegate old) => false;
+}
+
+BalanceLocalizations lookupBalanceLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return BalanceLocalizationsEn();
+    case 'tr':
+      return BalanceLocalizationsTr();
+  }
+
+  throw FlutterError(
+    'BalanceLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

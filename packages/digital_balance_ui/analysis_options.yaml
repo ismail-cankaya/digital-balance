@@ -1,0 +1,7 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    # flutter gen-l10n üretir; elle düzenlenmez.
+    - lib/src/l10n/**
