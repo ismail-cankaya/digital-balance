@@ -1,0 +1,23 @@
+# Derleme çıktıları
+/dist/
+*.exe
+build/
+.gradle/
+.cxx/
+.dart_tool/
+.flutter-plugins-dependencies
+/packages/*/pubspec.lock
+.idea/
+*.iml
+local.properties
+
+# İmza ve gizli dosyalar hiçbir zaman depoya girmez
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+
+# Motorun çalışma verisi
+/data/
