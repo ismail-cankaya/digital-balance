@@ -8,6 +8,7 @@ import '../state.dart';
 import '../text.dart';
 import '../widgets.dart';
 import 'categories.dart';
+import 'frame.dart';
 
 /// Haftalık özet.
 class WeekPage extends ConsumerStatefulWidget {
@@ -16,8 +17,10 @@ class WeekPage extends ConsumerStatefulWidget {
     required this.host,
     required this.sid,
     required this.name,
+    this.bar,
   });
   final BalanceHost host;
+  final BalanceBar? bar;
   final String sid, name;
 
   @override
@@ -58,62 +61,53 @@ class _WeekPageState extends ConsumerState<WeekPage> {
     final l10n = balanceL10n(context);
     final w = _week;
     final loc = MaterialLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.weekTitle(widget.name))),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+    return BalanceFrame(
+      title: l10n.weekTitle(widget.name),
+      host: widget.host,
+      bar: widget.bar,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
-            alignment: AlignmentDirectional.topStart,
-            child: SizedBox(
-              width: 760,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.chevron_left),
-                        tooltip: l10n.weekOlder,
-                        onPressed: _back >= (w?.weeksBack ?? 0)
-                            ? null
-                            : () => _load(_back + 1),
-                      ),
-                      Expanded(
-                        child: Text(
-                          w == null || w.days.isEmpty
-                              ? ''
-                              : '${loc.formatShortMonthDay(w.days.first.day)} – ${loc.formatShortMonthDay(w.days.last.day)}',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.chevron_right),
-                        tooltip: l10n.weekNewer,
-                        onPressed: _back == 0 ? null : () => _load(_back - 1),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  if (_error case final e?)
-                    SettingsGroup(
-                      children: [
-                        ActionRow(
-                          title: widget.host.errorText(l10n.localeName, e),
-                          label: l10n.retry,
-                          onPressed: () => _load(_back),
-                        ),
-                      ],
-                    )
-                  else if (w == null)
-                    const LinearProgressIndicator()
-                  else
-                    ..._body(l10n, w),
-                ],
+          Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.chevron_left),
+                tooltip: l10n.weekOlder,
+                onPressed: _back >= (w?.weeksBack ?? 0)
+                    ? null
+                    : () => _load(_back + 1),
               ),
-            ),
+              Expanded(
+                child: Text(
+                  w == null || w.days.isEmpty
+                      ? ''
+                      : '${loc.formatShortMonthDay(w.days.first.day)} – ${loc.formatShortMonthDay(w.days.last.day)}',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.chevron_right),
+                tooltip: l10n.weekNewer,
+                onPressed: _back == 0 ? null : () => _load(_back - 1),
+              ),
+            ],
           ),
+          const SizedBox(height: 12),
+          if (_error case final e?)
+            SettingsGroup(
+              children: [
+                ActionRow(
+                  title: widget.host.errorText(l10n.localeName, e),
+                  label: l10n.retry,
+                  onPressed: () => _load(_back),
+                ),
+              ],
+            )
+          else if (w == null)
+            const LinearProgressIndicator()
+          else
+            ..._body(l10n, w),
         ],
       ),
     );

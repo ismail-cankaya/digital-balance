@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
-import '../state.dart';
 import '../text.dart';
 import '../widgets.dart';
+import 'frame.dart';
 
 /// Yaş aralığına göre önerilen süre ve saatler; başlangıç içindir, ebeveyn değiştirir.
 class KidPreset {
@@ -160,47 +160,34 @@ Future<String?> showKidPicker(
   ),
 );
 
-/// Çocuk ekleme satırı.
-class KidAddGroup extends ConsumerStatefulWidget {
-  const KidAddGroup({super.key, required this.host});
+/// Çocuk ekler; eklenen profil listede görünür.
+class KidAddRow extends ConsumerStatefulWidget {
+  const KidAddRow({super.key, required this.host, this.narrow = false});
   final BalanceHost host;
 
+  /// Bilgisayardaki dar kişi listesinde açıklama yazılmaz.
+  final bool narrow;
+
   @override
-  ConsumerState<KidAddGroup> createState() => _KidAddGroupState();
+  ConsumerState<KidAddRow> createState() => _KidAddRowState();
 }
 
-class _KidAddGroupState extends ConsumerState<KidAddGroup> {
-  bool _busy = false;
+class _KidAddRowState extends ConsumerState<KidAddRow>
+    with BalanceChanges<KidAddRow> {
+  @override
+  BalanceHost get host => widget.host;
 
   Future<void> _add() async {
     final v = await showKidDialog(context);
     if (v == null || !mounted) return;
-    setState(() => _busy = true);
-    final n = ref.read(balanceProvider(widget.host).notifier);
-    await saveSetting(
-      context,
-      widget.host,
-      () => widget.host.admin(
-        context,
-        () => n.change((api) => api.kid(null, v.name, v.age)),
-      ),
-    );
-    if (mounted) setState(() => _busy = false);
+    await change((api) => api.kid(null, v.name, v.age), person: v.name);
   }
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = balanceL10n(context);
-    return SettingsGroup(
-      title: l10n.balanceKids,
-      children: [
-        ActionRow(
-          title: l10n.balanceKidAdd,
-          subtitle: l10n.balanceKidsHint,
-          label: l10n.balanceKidAddShort,
-          onPressed: _busy ? null : _add,
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NavRow(
+    icon: Icons.person_add_alt,
+    title: balanceL10n(context).balanceKidAdd,
+    subtitle: widget.narrow ? null : balanceL10n(context).balanceKidsHint,
+    onTap: busy ? null : _add,
+  );
 }

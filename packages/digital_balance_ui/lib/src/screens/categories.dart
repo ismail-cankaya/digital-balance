@@ -7,6 +7,7 @@ import '../model.dart';
 import '../state.dart';
 import '../widgets.dart';
 import 'app_picker.dart';
+import 'frame.dart';
 
 String balanceCategoryName(BalanceLocalizations l10n, BalanceCategory? c) =>
     switch (c) {
@@ -40,15 +41,18 @@ Future<BalanceApp?> pickBalanceCategory(BuildContext context) =>
 
 /// Uygulamaların kategorileri: bugün kullanılanlar ve elle seçilenler.
 class CategoriesPage extends ConsumerStatefulWidget {
-  const CategoriesPage({super.key, required this.host});
+  const CategoriesPage({super.key, required this.host, this.bar});
   final BalanceHost host;
+  final BalanceBar? bar;
 
   @override
   ConsumerState<CategoriesPage> createState() => _CategoriesPageState();
 }
 
-class _CategoriesPageState extends ConsumerState<CategoriesPage> {
-  bool _busy = false;
+class _CategoriesPageState extends ConsumerState<CategoriesPage>
+    with BalanceChanges<CategoriesPage> {
+  @override
+  BalanceHost get host => widget.host;
 
   Future<void> _pick(BalanceApp app, {required bool manual}) async {
     final l10n = balanceL10n(context);
@@ -74,15 +78,7 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage> {
         ],
       ),
     );
-    if (f == null || !mounted || _busy) return;
-    setState(() => _busy = true);
-    final n = ref.read(balanceProvider(widget.host).notifier);
-    await saveSetting(
-      context,
-      widget.host,
-      () => widget.host.admin(context, () => n.change(f)),
-    );
-    if (mounted) setState(() => _busy = false);
+    if (f != null && mounted) await change(f);
   }
 
   @override
@@ -97,66 +93,49 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage> {
         for (final x in a.apps ?? const <BalanceApp>[]) x.id: x,
       ...manual,
     }.values.toList()..sort((a, b) => compareTurkish(a.name, b.name));
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.categoryTitle)),
-      body: widget.host.activity(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-          children: [
-            Align(
-              alignment: AlignmentDirectional.topStart,
-              child: SizedBox(
-                width: 760,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-                      child: Text(l10n.categoryHint),
-                    ),
-                    SettingsGroup(
-                      children: [
-                        for (final x in apps)
-                          NavRow(
-                            title: x.name,
-                            subtitle: manual.containsKey(x.id)
-                                ? l10n.categoryManual
-                                : null,
-                            value: balanceCategoryName(l10n, x.category),
-                            onTap: _busy
-                                ? null
-                                : () => _pick(
-                                    x,
-                                    manual: manual.containsKey(x.id),
-                                  ),
-                          ),
-                        ActionRow(
-                          title: l10n.categoryAdd,
-                          label: l10n.balancePick,
-                          onPressed: _busy
-                              ? null
-                              : () async {
-                                  final app = await pickBalanceApp(
-                                    context,
-                                    ref,
-                                    widget.host,
-                                  );
-                                  if (app != null && mounted) {
-                                    await _pick(
-                                      app,
-                                      manual: manual.containsKey(app.id),
-                                    );
-                                  }
-                                },
-                        ),
-                      ],
-                    ),
-                  ],
+    return BalanceFrame(
+      title: l10n.categoryTitle,
+      host: widget.host,
+      bar: widget.bar,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+            child: Text(l10n.categoryHint),
+          ),
+          SettingsGroup(
+            children: [
+              for (final x in apps)
+                NavRow(
+                  title: x.name,
+                  subtitle: manual.containsKey(x.id)
+                      ? l10n.categoryManual
+                      : null,
+                  value: balanceCategoryName(l10n, x.category),
+                  onTap: busy
+                      ? null
+                      : () => _pick(x, manual: manual.containsKey(x.id)),
                 ),
+              ActionRow(
+                title: l10n.categoryAdd,
+                label: l10n.balancePick,
+                onPressed: busy
+                    ? null
+                    : () async {
+                        final app = await pickBalanceApp(
+                          context,
+                          ref,
+                          widget.host,
+                        );
+                        if (app != null && mounted) {
+                          await _pick(app, manual: manual.containsKey(app.id));
+                        }
+                      },
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

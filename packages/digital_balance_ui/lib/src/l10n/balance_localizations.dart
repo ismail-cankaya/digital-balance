@@ -182,12 +182,6 @@ abstract class BalanceLocalizations {
   /// **'{h} sa {m} dk'**
   String balanceHoursMinutes(int h, int m);
 
-  /// No description provided for @balanceUsedToday.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün kullanılan'**
-  String get balanceUsedToday;
-
   /// No description provided for @balanceCurrent.
   ///
   /// In tr, this message translates to:
@@ -368,12 +362,6 @@ abstract class BalanceLocalizations {
   /// **'Süre sınırı bugün uygulanmıyor'**
   String get balanceTraySkipped;
 
-  /// No description provided for @balanceAppsOf.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name}: uygulamalar'**
-  String balanceAppsOf(String name);
-
   /// No description provided for @balanceUnderMinute.
   ///
   /// In tr, this message translates to:
@@ -481,12 +469,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'{name}, {app} için ek süre istiyor'**
   String balanceAskingApp(String name, String app);
-
-  /// No description provided for @balanceAnswer.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yanıtla'**
-  String get balanceAnswer;
 
   /// No description provided for @balanceGive.
   ///
@@ -1058,12 +1040,6 @@ abstract class BalanceLocalizations {
   /// **'Bu günler başka bir tatille çakışıyor'**
   String get balanceHolidayOverlap;
 
-  /// No description provided for @balanceKids.
-  ///
-  /// In tr, this message translates to:
-  /// **'Çocuklar'**
-  String get balanceKids;
-
   /// No description provided for @balanceKidsHint.
   ///
   /// In tr, this message translates to:
@@ -1075,12 +1051,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Çocuk ekle'**
   String get balanceKidAdd;
-
-  /// No description provided for @balanceKidAddShort.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ekle'**
-  String get balanceKidAddShort;
 
   /// No description provided for @balanceKidEdit.
   ///
@@ -1538,12 +1508,6 @@ abstract class BalanceLocalizations {
   /// **'Ara ver, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın'**
   String get quickFingerHint;
 
-  /// No description provided for @quickPause.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ara ver'**
-  String get quickPause;
-
   /// No description provided for @quickPauseShort.
   ///
   /// In tr, this message translates to:
@@ -1574,23 +1538,11 @@ abstract class BalanceLocalizations {
   /// **'Devam et'**
   String get quickResume;
 
-  /// No description provided for @quickGive.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süre ver'**
-  String get quickGive;
-
   /// No description provided for @quickGiveShort.
   ///
   /// In tr, this message translates to:
   /// **'Süre ver'**
   String get quickGiveShort;
-
-  /// No description provided for @quickGiveHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'İstek beklemeden bugüne ek süre'**
-  String get quickGiveHint;
 
   /// No description provided for @quickPauseTitle.
   ///
@@ -1628,35 +1580,11 @@ abstract class BalanceLocalizations {
   /// **'Ara verildi, süre sayılmıyor'**
   String get balanceNowPaused;
 
-  /// No description provided for @gateTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'İzinli ve engelli uygulamalar'**
-  String get gateTitle;
-
   /// No description provided for @gateHint.
   ///
   /// In tr, this message translates to:
   /// **'{name} hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.'**
   String gateHint(String name);
-
-  /// No description provided for @gateAllOpen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bütün uygulamalar açık'**
-  String get gateAllOpen;
-
-  /// No description provided for @gateOnlyAllowed.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yalnız izinliler açık ({n})'**
-  String gateOnlyAllowed(int n);
-
-  /// No description provided for @gateBlockedCount.
-  ///
-  /// In tr, this message translates to:
-  /// **'{n} engelli'**
-  String gateBlockedCount(int n);
 
   /// No description provided for @gateAllowOnly.
   ///
@@ -2659,6 +2587,372 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.'**
   String get phoneChildError;
+
+  /// No description provided for @personEveryone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkes'**
+  String get personEveryone;
+
+  /// No description provided for @personPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimin süresi?'**
+  String get personPick;
+
+  /// No description provided for @personPickHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device} üzerindeki kişiler'**
+  String personPickHint(String device);
+
+  /// No description provided for @personList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişiler'**
+  String get personList;
+
+  /// No description provided for @personSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bilgisayarın özeti'**
+  String get personSummary;
+
+  /// No description provided for @personGone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kişi artık yok'**
+  String get personGone;
+
+  /// No description provided for @personUsedBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabı {name} kullanıyor'**
+  String personUsedBy(String name);
+
+  /// No description provided for @personUsedByHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre ve kurallar onun sayfasında'**
+  String get personUsedByHint;
+
+  /// No description provided for @personPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetici Modu kapalı'**
+  String get personPrivate;
+
+  /// No description provided for @tabSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özet'**
+  String get tabSummary;
+
+  /// No description provided for @tabTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre ve saatler'**
+  String get tabTime;
+
+  /// No description provided for @tabTimeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük sınır, saatler, molalar'**
+  String get tabTimeHint;
+
+  /// No description provided for @tabApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamalar'**
+  String get tabApps;
+
+  /// No description provided for @tabAppsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırlar ve izinler'**
+  String get tabAppsHint;
+
+  /// No description provided for @tabTasksWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} onay bekliyor'**
+  String tabTasksWaiting(int count);
+
+  /// No description provided for @tabProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil'**
+  String get tabProfile;
+
+  /// No description provided for @tabProfileHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows hesabı, ortak hesap'**
+  String get tabProfileHint;
+
+  /// No description provided for @todayEveryone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün, herkes'**
+  String get todayEveryone;
+
+  /// No description provided for @todayLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün kalan süre'**
+  String get todayLeft;
+
+  /// No description provided for @todayPlain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get todayPlain;
+
+  /// No description provided for @todayUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{used} kullanıldı'**
+  String todayUsed(String used);
+
+  /// No description provided for @todayUsedOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{used} kullanıldı, günlük sınır {limit}'**
+  String todayUsedOf(String used, String limit);
+
+  /// No description provided for @last7.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 gün'**
+  String get last7;
+
+  /// No description provided for @last7Unit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat olarak'**
+  String get last7Unit;
+
+  /// No description provided for @last7Open.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık ayrıntılar'**
+  String get last7Open;
+
+  /// No description provided for @topToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün en çok kullanılanlar'**
+  String get topToday;
+
+  /// No description provided for @generalTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel ayarlar'**
+  String get generalTitle;
+
+  /// No description provided for @generalOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device}: genel ayarlar'**
+  String generalOf(String device);
+
+  /// No description provided for @timeGroup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük süre'**
+  String get timeGroup;
+
+  /// No description provided for @hoursGroup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatler ve molalar'**
+  String get hoursGroup;
+
+  /// No description provided for @perDayTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlere göre süre'**
+  String get perDayTitle;
+
+  /// No description provided for @appsLimited.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresi sınırlı olanlar'**
+  String get appsLimited;
+
+  /// No description provided for @appsToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün kullanılanlar: sınır koymak için dokunun'**
+  String get appsToday;
+
+  /// No description provided for @appsExempt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreye sayılmayanlar'**
+  String get appsExempt;
+
+  /// No description provided for @appsGate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi uygulamalar açılır?'**
+  String get appsGate;
+
+  /// No description provided for @earnedToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün kazanılan süre'**
+  String get earnedToday;
+
+  /// No description provided for @earnedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onaylanan görevlerden'**
+  String get earnedHint;
+
+  /// No description provided for @profilePerson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi'**
+  String get profilePerson;
+
+  /// No description provided for @profileAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Windows hesabı'**
+  String get profileAccount;
+
+  /// No description provided for @linkedAccounts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullandığı Windows hesabı'**
+  String get linkedAccounts;
+
+  /// No description provided for @linkedNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilmedi'**
+  String get linkedNone;
+
+  /// No description provided for @linkedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın kendi Profil sayfasından bağlanır'**
+  String get linkedHint;
+
+  /// No description provided for @giveWhere.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device} üzerinde, yalnız bugün için'**
+  String giveWhere(String device);
+
+  /// No description provided for @giveCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel süre'**
+  String get giveCustom;
+
+  /// No description provided for @giveCustomHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün, saat ve dakikayı siz seçin'**
+  String get giveCustomHint;
+
+  /// No description provided for @giveDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün'**
+  String get giveDays;
+
+  /// No description provided for @giveTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} ver'**
+  String giveTime(String time);
+
+  /// No description provided for @giveNothing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce süre seçin'**
+  String get giveNothing;
+
+  /// No description provided for @giveMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{what}: artır'**
+  String giveMore(String what);
+
+  /// No description provided for @giveLess.
+  ///
+  /// In tr, this message translates to:
+  /// **'{what}: azalt'**
+  String giveLess(String what);
+
+  /// No description provided for @giveDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'{n} gün'**
+  String giveDay(int n);
+
+  /// No description provided for @askGive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ver'**
+  String get askGive;
+
+  /// No description provided for @doneAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'{where}: {what}'**
+  String doneAt(String where, String what);
+
+  /// No description provided for @doneSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'kaydedildi'**
+  String get doneSaved;
+
+  /// No description provided for @doneGiven.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} verildi'**
+  String doneGiven(String time);
+
+  /// No description provided for @donePaused.
+  ///
+  /// In tr, this message translates to:
+  /// **'ara verildi'**
+  String get donePaused;
+
+  /// No description provided for @doneResumed.
+  ///
+  /// In tr, this message translates to:
+  /// **'devam ediyor'**
+  String get doneResumed;
+
+  /// No description provided for @doneDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'istek reddedildi'**
+  String get doneDenied;
+
+  /// No description provided for @doneAllowed.
+  ///
+  /// In tr, this message translates to:
+  /// **'izin verildi'**
+  String get doneAllowed;
+
+  /// No description provided for @doneBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'engellendi'**
+  String get doneBlocked;
+
+  /// No description provided for @doneRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'kaldırıldı'**
+  String get doneRemoved;
 }
 
 class _BalanceLocalizationsDelegate

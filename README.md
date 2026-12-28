@@ -4,7 +4,7 @@ Bir bilgisayarda hesap, çocuk ve uygulama başına kullanım süresini sayar ve
 
 **[Kullanım kılavuzu](docs/user-guide.md)**
 
-> 1.0.0, uzaktan kontrol 6.4.3'teki hâlin ayrı depoya taşınmışıdır; tasarım ve davranış değişmedi. Gerçek cihazda henüz denenmedi: [elle denenecekler](docs/manual-tests.md).
+> 1.1.0 ekranları yeniler ([eski yer, yeni yer](docs/screens-1.1.md)) ve bir güne kadar her dakika ek süre verir. 1.0.0, uzaktan kontrol 6.4.3'teki hâlin ayrı depoya taşınmışıdır; tasarım ve davranış değişmedi. Gerçek cihazda henüz denenmedi: [elle denenecekler](docs/manual-tests.md).
 
 ## Depoda ne var
 

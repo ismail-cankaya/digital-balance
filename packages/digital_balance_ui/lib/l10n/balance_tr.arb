@@ -45,7 +45,6 @@
       }
     }
   },
-  "balanceUsedToday": "Bugün kullanılan",
   "balanceCurrent": "Şu an ekranda",
   "balanceLimitValue": "Günlük sınır: {time}",
   "@balanceLimitValue": {
@@ -125,14 +124,6 @@
   },
   "balanceTrayOver": "Bugünkü süre doldu",
   "balanceTraySkipped": "Süre sınırı bugün uygulanmıyor",
-  "balanceAppsOf": "{name}: uygulamalar",
-  "@balanceAppsOf": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "balanceUnderMinute": "1 dk'dan az",
   "balanceMoreApps": "{n} uygulama daha",
   "@balanceMoreApps": {
@@ -185,7 +176,6 @@
       }
     }
   },
-  "balanceAnswer": "Yanıtla",
   "balanceGive": "{n} dakika ver",
   "@balanceGive": {
     "placeholders": {
@@ -389,10 +379,8 @@
     }
   },
   "balanceHolidayOverlap": "Bu günler başka bir tatille çakışıyor",
-  "balanceKids": "Çocuklar",
   "balanceKidsHint": "Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler",
   "balanceKidAdd": "Çocuk ekle",
-  "balanceKidAddShort": "Ekle",
   "balanceKidEdit": "Adı ve yaşı",
   "balanceKidName": "Çocuğun adı",
   "balanceKidAge": "Yaş aralığı (isteğe bağlı)",
@@ -560,15 +548,12 @@
   "quickTitle": "Telefondan hızlı işlemler",
   "quickFinger": "Parmak iziyle onayla",
   "quickFingerHint": "Ara ver, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın",
-  "quickPause": "Ara ver",
   "quickPauseShort": "Ara ver",
   "quickPauseHint": "Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter",
   "quickPaused": "Ara verildi",
   "quickPausedHint": "Ekran kararık, süre işlemiyor",
   "quickResume": "Devam et",
-  "quickGive": "Süre ver",
   "quickGiveShort": "Süre ver",
-  "quickGiveHint": "İstek beklemeden bugüne ek süre",
   "quickPauseTitle": "{name}: ara ver",
   "@quickPauseTitle": {
     "placeholders": {
@@ -596,29 +581,11 @@
   "quickConfirm": "Onayla",
   "quickUsePassword": "Şifre kullan",
   "balanceNowPaused": "Ara verildi, süre sayılmıyor",
-  "gateTitle": "İzinli ve engelli uygulamalar",
   "gateHint": "{name} hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.",
   "@gateHint": {
     "placeholders": {
       "name": {
         "type": "String"
-      }
-    }
-  },
-  "gateAllOpen": "Bütün uygulamalar açık",
-  "gateOnlyAllowed": "Yalnız izinliler açık ({n})",
-  "@gateOnlyAllowed": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "gateBlockedCount": "{n} engelli",
-  "@gateBlockedCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
       }
     }
   },
@@ -899,18 +866,42 @@
   "setupInstallTitle": "Dijital denge kurulsun mu?",
   "setupUpdateTitle": "Dijital denge güncellensin mi?",
   "setupInstallBody": "Sürüm {version} GitHub'dan indirilir, doğrulanır ve kurulur. Windows yönetici onayı sorar.",
-  "@setupInstallBody": {"placeholders": {"version": {"type": "String"}}},
+  "@setupInstallBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "setupInstallEffect": "Kurmak yeni sınır koymaz; önceden konmuş sınırlar varsa yeniden uygulanır.",
   "setupUpdateKeeps": "Sınırlar ve süreler kalır.",
   "setupInstall": "Kur",
   "setupUpdate": "Güncelle",
   "setupInstalling": "Kuruluyor…",
   "setupDownloading": "İndiriliyor: %{percent}",
-  "@setupDownloading": {"placeholders": {"percent": {"type": "int"}}},
+  "@setupDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "setupNewVersion": "Yeni sürüm var: {version}",
-  "@setupNewVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@setupNewVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "setupOldVersion": "Kurulu sürüm {version}. Güncellerken sınırlar kalır.",
-  "@setupOldVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@setupOldVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "setupRemove": "Dijital dengeyi bu bilgisayardan kaldır",
   "setupRemoveHint": "Uygulama kurulu kalır",
   "setupRemoveTitle": "Dijital denge kaldırılsın mı?",
@@ -932,7 +923,13 @@
   "phoneChildNeedApps": "En az bir uygulama seçin",
   "phoneChildApps": "İzinli uygulamalar",
   "phoneChildAppsCount": "{count, plural, =0{Seçilmedi} other{{count} uygulama}}",
-  "@phoneChildAppsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@phoneChildAppsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "phoneChildTime": "Süre",
   "phoneChildTimeHint": "Yalnız ekran açıkken işler; bitince uygulamalar kapanır",
   "phoneChildNoLimit": "Sınırsız",
@@ -948,5 +945,163 @@
   "phoneChildLimits": "Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol'ün erişilebilirlik iznini kapatın. Bu yolu bilen bir çocuk da kullanabilir; mod kesin bir kilit değildir.",
   "phoneChildGrant": "Ver",
   "phoneChildSearch": "Uygulama veya pencere ara",
-  "phoneChildError": "Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın."
+  "phoneChildError": "Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.",
+  "personEveryone": "Herkes",
+  "personPick": "Kimin süresi?",
+  "personPickHint": "{device} üzerindeki kişiler",
+  "@personPickHint": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "personList": "Kişiler",
+  "personSummary": "Bu bilgisayarın özeti",
+  "personGone": "Bu kişi artık yok",
+  "personUsedBy": "Bu hesabı {name} kullanıyor",
+  "@personUsedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personUsedByHint": "Süre ve kurallar onun sayfasında",
+  "personPrivate": "Yönetici Modu kapalı",
+  "tabSummary": "Özet",
+  "tabTime": "Süre ve saatler",
+  "tabTimeHint": "Günlük sınır, saatler, molalar",
+  "tabApps": "Uygulamalar",
+  "tabAppsHint": "Sınırlar ve izinler",
+  "tabTasksWaiting": "{count} onay bekliyor",
+  "@tabTasksWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabProfile": "Profil",
+  "tabProfileHint": "Windows hesabı, ortak hesap",
+  "todayEveryone": "Bugün, herkes",
+  "todayLeft": "Bugün kalan süre",
+  "todayPlain": "Bugün",
+  "todayUsed": "{used} kullanıldı",
+  "@todayUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "todayUsedOf": "{used} kullanıldı, günlük sınır {limit}",
+  "@todayUsedOf": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "last7": "Son 7 gün",
+  "last7Unit": "Saat olarak",
+  "last7Open": "Haftalık ayrıntılar",
+  "topToday": "Bugün en çok kullanılanlar",
+  "generalTitle": "Genel ayarlar",
+  "generalOf": "{device}: genel ayarlar",
+  "@generalOf": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "timeGroup": "Günlük süre",
+  "hoursGroup": "Saatler ve molalar",
+  "perDayTitle": "Günlere göre süre",
+  "appsLimited": "Süresi sınırlı olanlar",
+  "appsToday": "Bugün kullanılanlar: sınır koymak için dokunun",
+  "appsExempt": "Süreye sayılmayanlar",
+  "appsGate": "Hangi uygulamalar açılır?",
+  "earnedToday": "Bugün kazanılan süre",
+  "earnedHint": "Onaylanan görevlerden",
+  "profilePerson": "Kişi",
+  "profileAccount": "Windows hesabı",
+  "linkedAccounts": "Kullandığı Windows hesabı",
+  "linkedNone": "Seçilmedi",
+  "linkedHint": "Hesabın kendi Profil sayfasından bağlanır",
+  "giveWhere": "{device} üzerinde, yalnız bugün için",
+  "@giveWhere": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "giveCustom": "Özel süre",
+  "giveCustomHint": "Gün, saat ve dakikayı siz seçin",
+  "giveDays": "Gün",
+  "giveTime": "{time} ver",
+  "@giveTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "giveNothing": "Önce süre seçin",
+  "giveMore": "{what}: artır",
+  "@giveMore": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "giveLess": "{what}: azalt",
+  "@giveLess": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "giveDay": "{n} gün",
+  "@giveDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "askGive": "Ver",
+  "doneAt": "{where}: {what}",
+  "@doneAt": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "doneSaved": "kaydedildi",
+  "doneGiven": "{time} verildi",
+  "@doneGiven": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "donePaused": "ara verildi",
+  "doneResumed": "devam ediyor",
+  "doneDenied": "istek reddedildi",
+  "doneAllowed": "izin verildi",
+  "doneBlocked": "engellendi",
+  "doneRemoved": "kaldırıldı"
 }

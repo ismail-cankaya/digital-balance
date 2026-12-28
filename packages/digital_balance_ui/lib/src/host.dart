@@ -17,6 +17,9 @@ abstract class BalanceHost implements ErrorTexts {
   /// Bu bilgisayarın kendisi.
   bool get local;
 
+  /// Bilgisayarın kullanıcıya görünen adı; değişikliğin nereye gittiği bununla yazılır.
+  String name(BuildContext context) => '';
+
   /// Motora giden yol; null: bilgisayar desteklemiyor. [ref] ile izlenenler değişince yeniden sorulur.
   Future<BalanceApi?> api(Ref ref);
 

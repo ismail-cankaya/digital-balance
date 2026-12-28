@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
-import '../state.dart';
 import '../widgets.dart';
+import 'frame.dart';
 
 /// Tatiller; bilgisayardaki bütün hesaplara ortaktır.
 class HolidayGroup extends ConsumerStatefulWidget {
@@ -18,22 +18,13 @@ class HolidayGroup extends ConsumerStatefulWidget {
   ConsumerState<HolidayGroup> createState() => _HolidayGroupState();
 }
 
-class _HolidayGroupState extends ConsumerState<HolidayGroup> {
-  bool _busy = false;
+class _HolidayGroupState extends ConsumerState<HolidayGroup>
+    with BalanceChanges<HolidayGroup> {
+  @override
+  BalanceHost get host => widget.host;
 
-  Future<void> _save(List<BalanceHoliday> list) async {
-    setState(() => _busy = true);
-    final n = ref.read(balanceProvider(widget.host).notifier);
-    await saveSetting(
-      context,
-      widget.host,
-      () => widget.host.admin(
-        context,
-        () => n.change((api) => api.holidays(list)),
-      ),
-    );
-    if (mounted) setState(() => _busy = false);
-  }
+  Future<void> _save(List<BalanceHoliday> list) =>
+      change((api) => api.holidays(list));
 
   Future<void> _add() async {
     final l10n = balanceL10n(context);
@@ -64,7 +55,6 @@ class _HolidayGroupState extends ConsumerState<HolidayGroup> {
     final l10n = balanceL10n(context);
     final f = DateFormat('d MMMM', l10n.localeName);
     return SettingsGroup(
-      title: l10n.balanceHolidays,
       children: [
         for (final h in widget.holidays)
           ActionRow(
@@ -73,7 +63,7 @@ class _HolidayGroupState extends ConsumerState<HolidayGroup> {
                 : '${f.format(h.first)} – ${f.format(h.last)}',
             label: l10n.balanceRemove,
             danger: true,
-            onPressed: _busy
+            onPressed: busy
                 ? null
                 : () => _save([
                     for (final x in widget.holidays)
@@ -84,7 +74,7 @@ class _HolidayGroupState extends ConsumerState<HolidayGroup> {
           title: l10n.balanceHolidayAdd,
           subtitle: l10n.balanceHolidayHint,
           label: l10n.balancePick,
-          onPressed: _busy ? null : _add,
+          onPressed: busy ? null : _add,
         ),
       ],
     );

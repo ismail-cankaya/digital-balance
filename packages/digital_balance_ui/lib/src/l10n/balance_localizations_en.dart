@@ -62,9 +62,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   }
 
   @override
-  String get balanceUsedToday => 'Used today';
-
-  @override
   String get balanceCurrent => 'On screen now';
 
   @override
@@ -171,11 +168,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceTraySkipped => 'The time limit isn\'t applied today';
 
   @override
-  String balanceAppsOf(String name) {
-    return '$name: apps';
-  }
-
-  @override
   String get balanceUnderMinute => 'less than 1 min';
 
   @override
@@ -240,9 +232,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String balanceAskingApp(String name, String app) {
     return '$name is asking for more time for $app';
   }
-
-  @override
-  String get balanceAnswer => 'Answer';
 
   @override
   String balanceGive(int n) {
@@ -581,17 +570,11 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceHolidayOverlap => 'These days overlap with another holiday';
 
   @override
-  String get balanceKids => 'Children';
-
-  @override
   String get balanceKidsHint =>
       'Each child\'s time, limits and usage are kept separately. They can use the same Windows account';
 
   @override
   String get balanceKidAdd => 'Add child';
-
-  @override
-  String get balanceKidAddShort => 'Add';
 
   @override
   String get balanceKidEdit => 'Name and age';
@@ -879,9 +862,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
       'For pause, resume and give time, this phone\'s fingerprint or screen lock is asked for instead of the password. Don\'t turn this on if your child\'s fingerprint is registered on this phone';
 
   @override
-  String get quickPause => 'Pause';
-
-  @override
   String get quickPauseShort => 'Pause';
 
   @override
@@ -898,14 +878,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get quickResume => 'Resume';
 
   @override
-  String get quickGive => 'Give time';
-
-  @override
   String get quickGiveShort => 'Give time';
-
-  @override
-  String get quickGiveHint =>
-      'Extra time for today without waiting for a request';
 
   @override
   String quickPauseTitle(String name) {
@@ -932,24 +905,8 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceNowPaused => 'Paused, time isn\'t counted';
 
   @override
-  String get gateTitle => 'Allowed and blocked apps';
-
-  @override
   String gateHint(String name) {
     return 'When a closed app comes to the front in $name, the screen goes black; it comes back when another app is opened. Websites aren\'t affected.';
-  }
-
-  @override
-  String get gateAllOpen => 'All apps are open';
-
-  @override
-  String gateOnlyAllowed(int n) {
-    return 'Only allowed apps are open ($n)';
-  }
-
-  @override
-  String gateBlockedCount(int n) {
-    return '$n blocked';
   }
 
   @override
@@ -1544,4 +1501,213 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   @override
   String get phoneChildError =>
       'Something went wrong. Try again; if it keeps happening, restart the app.';
+
+  @override
+  String get personEveryone => 'Everyone';
+
+  @override
+  String get personPick => 'Whose time?';
+
+  @override
+  String personPickHint(String device) {
+    return 'People on $device';
+  }
+
+  @override
+  String get personList => 'People';
+
+  @override
+  String get personSummary => 'Summary of this computer';
+
+  @override
+  String get personGone => 'This person is no longer here';
+
+  @override
+  String personUsedBy(String name) {
+    return '$name uses this account';
+  }
+
+  @override
+  String get personUsedByHint => 'Time and rules are on their page';
+
+  @override
+  String get personPrivate => 'Admin Mode is off';
+
+  @override
+  String get tabSummary => 'Summary';
+
+  @override
+  String get tabTime => 'Time and hours';
+
+  @override
+  String get tabTimeHint => 'Daily limit, hours, breaks';
+
+  @override
+  String get tabApps => 'Apps';
+
+  @override
+  String get tabAppsHint => 'Limits and permissions';
+
+  @override
+  String tabTasksWaiting(int count) {
+    return '$count waiting for approval';
+  }
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get tabProfileHint => 'Windows account, shared account';
+
+  @override
+  String get todayEveryone => 'Today, everyone';
+
+  @override
+  String get todayLeft => 'Time left today';
+
+  @override
+  String get todayPlain => 'Today';
+
+  @override
+  String todayUsed(String used) {
+    return '$used used';
+  }
+
+  @override
+  String todayUsedOf(String used, String limit) {
+    return '$used used, daily limit $limit';
+  }
+
+  @override
+  String get last7 => 'Last 7 days';
+
+  @override
+  String get last7Unit => 'In hours';
+
+  @override
+  String get last7Open => 'Weekly details';
+
+  @override
+  String get topToday => 'Most used today';
+
+  @override
+  String get generalTitle => 'General settings';
+
+  @override
+  String generalOf(String device) {
+    return '$device: general settings';
+  }
+
+  @override
+  String get timeGroup => 'Daily time';
+
+  @override
+  String get hoursGroup => 'Hours and breaks';
+
+  @override
+  String get perDayTitle => 'Time by day';
+
+  @override
+  String get appsLimited => 'Limited apps';
+
+  @override
+  String get appsToday => 'Used today: tap to set a limit';
+
+  @override
+  String get appsExempt => 'Not counted';
+
+  @override
+  String get appsGate => 'Which apps can open?';
+
+  @override
+  String get earnedToday => 'Time earned today';
+
+  @override
+  String get earnedHint => 'From approved tasks';
+
+  @override
+  String get profilePerson => 'Person';
+
+  @override
+  String get profileAccount => 'Windows account';
+
+  @override
+  String get linkedAccounts => 'Windows account in use';
+
+  @override
+  String get linkedNone => 'Not selected';
+
+  @override
+  String get linkedHint => 'Linked from the Profile page of that account';
+
+  @override
+  String giveWhere(String device) {
+    return 'On $device, for today only';
+  }
+
+  @override
+  String get giveCustom => 'Custom time';
+
+  @override
+  String get giveCustomHint => 'Choose the days, hours and minutes';
+
+  @override
+  String get giveDays => 'Days';
+
+  @override
+  String giveTime(String time) {
+    return 'Give $time';
+  }
+
+  @override
+  String get giveNothing => 'Choose a time first';
+
+  @override
+  String giveMore(String what) {
+    return '$what: more';
+  }
+
+  @override
+  String giveLess(String what) {
+    return '$what: less';
+  }
+
+  @override
+  String giveDay(int n) {
+    return '$n day';
+  }
+
+  @override
+  String get askGive => 'Give';
+
+  @override
+  String doneAt(String where, String what) {
+    return '$where: $what';
+  }
+
+  @override
+  String get doneSaved => 'saved';
+
+  @override
+  String doneGiven(String time) {
+    return '$time given';
+  }
+
+  @override
+  String get donePaused => 'paused';
+
+  @override
+  String get doneResumed => 'resumed';
+
+  @override
+  String get doneDenied => 'request denied';
+
+  @override
+  String get doneAllowed => 'allowed';
+
+  @override
+  String get doneBlocked => 'blocked';
+
+  @override
+  String get doneRemoved => 'removed';
 }

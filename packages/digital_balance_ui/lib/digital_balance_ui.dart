@@ -9,6 +9,8 @@ export 'src/screens/all_computers.dart';
 export 'src/screens/balance_page.dart';
 export 'src/screens/child_mode.dart';
 export 'src/screens/child_page.dart';
+export 'src/screens/frame.dart'
+    show BalanceBar, BalancePersonPick, showBalanceSheet;
 export 'src/screens/parent_password.dart' show ParentPasswordGroup;
 export 'src/state.dart';
 export 'src/text.dart';

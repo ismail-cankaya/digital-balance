@@ -853,6 +853,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.quickKey,
     this.categorized,
     this.hasWeek = false,
+    this.giveMax = 60,
     this.engine,
   });
 
@@ -861,6 +862,9 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
 
   /// Bilgisayar haftalık özet verebiliyor.
   final bool hasWeek;
+
+  /// Bir kerede verilebilecek en uzun ek süre, dakika. 1.1 öncesi motor yalnız 15, 30 ve 60 alır.
+  final int giveMax;
 
   /// Kategorisi elle seçilen uygulamalar; kategorisi null olan: hiçbiri. null: 5.6.10 öncesi
   /// bilgisayar, kategori yok.
@@ -899,6 +903,10 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
         _ => null,
       },
       hasWeek: m['week'] == true,
+      giveMax: switch (m['giveMax']) {
+        final int n when n >= 60 => n,
+        _ => 60,
+      },
       engine: switch (m['engine']) {
         {'state': final String state} && final Map<Object?, Object?> e =>
           BalanceEngine(state, limits: e['limits'] == true),
@@ -935,7 +943,7 @@ class BalanceQuick {
   const BalanceQuick.pause(String sid, bool on)
     : this._(on ? 'pause' : 'resume', sid, 0);
 
-  /// Bilgisayarın süresine [minutes] (15, 30, 60) ekler; kapalıysa kullanım saatine de.
+  /// Bilgisayarın süresine [minutes] (en çok [BalanceList.giveMax]) ekler; kapalıysa kullanım saatine de.
   const BalanceQuick.give(String sid, int minutes)
     : this._('give', sid, minutes);
   final String op, sid;

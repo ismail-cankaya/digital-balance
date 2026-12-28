@@ -96,9 +96,11 @@ class ParentPasswordGroup extends ConsumerWidget {
     required this.host,
     required this.parent,
     required this.admin,
+    this.titled = true,
   });
   final BalanceHost host;
   final BalanceParent parent;
+  final bool titled;
 
   /// Hesap kutusuna önceden yazılan Windows yöneticisi; bilinmiyorsa boş.
   final String admin;
@@ -166,7 +168,7 @@ class ParentPasswordGroup extends ConsumerWidget {
     final l10n = balanceL10n(context);
     void open(_Task t) => _open(context, ref, t);
     return SettingsGroup(
-      title: l10n.balanceParentTitle,
+      title: titled ? l10n.balanceParentTitle : null,
       children: [
         if (!parent.set)
           ActionRow(

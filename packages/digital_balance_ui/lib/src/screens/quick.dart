@@ -6,12 +6,14 @@ import '../l10n.dart';
 import '../model.dart';
 import '../state.dart';
 import '../widgets.dart';
+import 'frame.dart';
+import 'give_time.dart';
 import 'parent_password.dart';
 
 /// Bir hesabın telefondan hızlı işlemleri: ara ver, devam et, süre ver. Yönetici
 /// Modu açık olsa da her işlem parmak izi ya da şifre ister.
-class QuickRows extends ConsumerStatefulWidget {
-  const QuickRows({
+class QuickButtons extends ConsumerStatefulWidget {
+  const QuickButtons({
     super.key,
     required this.host,
     required this.account,
@@ -29,27 +31,35 @@ class QuickRows extends ConsumerStatefulWidget {
       list.quickKey != null && (a.limited || a.kid || a.shared);
 
   @override
-  ConsumerState<QuickRows> createState() => _QuickRowsState();
+  ConsumerState<QuickButtons> createState() => _QuickButtonsState();
 }
 
-class _QuickRowsState extends ConsumerState<QuickRows> {
+class _QuickButtonsState extends ConsumerState<QuickButtons> {
   bool _busy = false;
 
-  Future<void> _run(BalanceQuick q, String title) async {
+  Future<void> _run(BalanceQuick q, String title, String done) async {
     setState(() => _busy = true);
+    var sent = false;
     await saveSetting(context, widget.host, () async {
-      if (await _approve(q, title) || !mounted) return;
+      if (sent = await _approve(q, title)) return;
+      if (!mounted) return;
       await showProofDialog(
         context,
         host: widget.host,
         title: title,
         windows: !(widget.list.parent?.set ?? false),
         admin: widget.admin,
-        submit: (proof, account) =>
-            _send((api) => api.quick(q, account: account, password: proof)),
+        submit: (proof, account) async {
+          await _send((api) => api.quick(q, account: account, password: proof));
+          sent = true;
+        },
       );
     });
-    if (mounted) setState(() => _busy = false);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (sent) {
+      balanceDone(context, widget.host, done, person: widget.account.shortName);
+    }
   }
 
   Future<void> _send(Future<BalanceList> Function(BalanceApi api) f) =>
@@ -89,21 +99,18 @@ class _QuickRowsState extends ConsumerState<QuickRows> {
     final l10n = balanceL10n(context);
     final a = widget.account;
     final title = l10n.quickGiveTitle(a.shortName);
-    final minutes = await showDialog<int>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(title),
-        children: [
-          for (final m in const [15, 30, 60])
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(context).pop(m),
-              child: Text(l10n.balanceGive(m)),
-            ),
-        ],
-      ),
+    final minutes = await showGiveTime(
+      context,
+      title: title,
+      subtitle: l10n.giveWhere(widget.host.name(context)),
+      max: widget.list.giveMax,
     );
     if (minutes != null && mounted) {
-      await _run(BalanceQuick.give(a.sid, minutes), title);
+      await _run(
+        BalanceQuick.give(a.sid, minutes),
+        title,
+        l10n.doneGiven(giveTimeText(l10n, minutes)),
+      );
     }
   }
 
@@ -112,27 +119,43 @@ class _QuickRowsState extends ConsumerState<QuickRows> {
     final l10n = balanceL10n(context);
     final a = widget.account;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ActionRow(
-          title: a.paused ? l10n.quickPaused : l10n.quickPause,
-          subtitle: a.paused ? l10n.quickPausedHint : l10n.quickPauseHint,
-          label: a.paused ? l10n.quickResume : l10n.quickPauseShort,
-          onPressed: _busy
-              ? null
-              : () => _run(
-                  BalanceQuick.pause(a.sid, !a.paused),
-                  a.paused
-                      ? l10n.quickResumeTitle(a.shortName)
-                      : l10n.quickPauseTitle(a.shortName),
+        Row(
+          children: [
+            if (a.limit != null || (a.hours?.over ?? false)) ...[
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _busy ? null : _give,
+                  icon: const Icon(Icons.add, size: 18),
+                  label: Text(l10n.quickGiveShort),
                 ),
+              ),
+              const SizedBox(width: 10),
+            ],
+            Expanded(
+              child: SoftButton(
+                icon: a.paused ? Icons.play_arrow : Icons.pause,
+                label: a.paused ? l10n.quickResume : l10n.quickPauseShort,
+                onPressed: _busy
+                    ? null
+                    : () => _run(
+                        BalanceQuick.pause(a.sid, !a.paused),
+                        a.paused
+                            ? l10n.quickResumeTitle(a.shortName)
+                            : l10n.quickPauseTitle(a.shortName),
+                        a.paused ? l10n.doneResumed : l10n.donePaused,
+                      ),
+              ),
+            ),
+          ],
         ),
-        if (a.limit != null || (a.hours?.over ?? false))
-          ActionRow(
-            title: l10n.quickGive,
-            subtitle: l10n.quickGiveHint,
-            label: l10n.quickGiveShort,
-            onPressed: _busy ? null : _give,
-          ),
+        const SizedBox(height: 8),
+        Text(
+          a.paused ? l10n.quickPausedHint : l10n.quickPauseHint,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       ],
     );
   }

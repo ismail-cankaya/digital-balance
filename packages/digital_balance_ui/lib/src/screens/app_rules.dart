@@ -4,48 +4,46 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
-import '../state.dart';
 import '../text.dart';
 import '../widgets.dart';
 import 'app_picker.dart';
+import 'frame.dart';
 
-/// Hesapta hangi uygulamaların açılabildiğinin tek satırlık özeti.
-String balanceGateText(BalanceLocalizations l10n, BalanceGate g) => [
-  if (g.allowOnly) l10n.gateOnlyAllowed(g.allowed.length),
-  if (g.blocked.isNotEmpty) l10n.gateBlockedCount(g.blocked.length),
-  if (g.mode == BalanceGateMode.approve) l10n.gateNewAsks,
-  if (g.mode == BalanceGateMode.open && g.blocked.isEmpty) l10n.gateAllOpen,
-].join(' · ');
-
-/// İzinli ve engelli uygulamalar.
-class AppRulesPage extends ConsumerStatefulWidget {
-  const AppRulesPage({super.key, required this.host, required this.sid});
+/// Hangi uygulamaların açıldığı: izinli ve engelli uygulamalar.
+class AppRulesBody extends ConsumerStatefulWidget {
+  const AppRulesBody({
+    super.key,
+    required this.host,
+    required this.account,
+    required this.gate,
+    required this.ready,
+  });
   final BalanceHost host;
-  final String sid;
+  final BalanceAccount account;
+  final BalanceGate gate;
+
+  /// Hesaba kural konabiliyor; konamıyorsa nedenini gösterir ve false döner.
+  final Future<bool> Function() ready;
 
   @override
-  ConsumerState<AppRulesPage> createState() => _AppRulesPageState();
+  ConsumerState<AppRulesBody> createState() => _AppRulesBodyState();
 }
 
-class _AppRulesPageState extends ConsumerState<AppRulesPage> {
-  bool _busy = false;
+class _AppRulesBodyState extends ConsumerState<AppRulesBody>
+    with BalanceChanges<AppRulesBody> {
+  @override
+  BalanceHost get host => widget.host;
 
   Future<void> _change(Future<BalanceList> Function(BalanceApi api) f) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    final n = ref.read(balanceProvider(widget.host).notifier);
-    await saveSetting(
-      context,
-      widget.host,
-      () => widget.host.admin(context, () => n.change(f)),
-    );
-    if (mounted) setState(() => _busy = false);
+    if (!await widget.ready() || !mounted) return;
+    await change(f, person: widget.account.shortName);
   }
 
   Future<void> _set(BalanceApp app, BalanceAppRule? rule) =>
-      _change((api) => api.gateApp(widget.sid, app.id, rule));
+      _change((api) => api.gateApp(widget.account.sid, app.id, rule));
 
   Future<void> _add(BalanceAppRule rule) async {
+    if (!await widget.ready() || !mounted) return;
     final app = await pickBalanceApp(context, ref, widget.host);
     if (app != null && mounted) await _set(app, rule);
   }
@@ -58,34 +56,11 @@ class _AppRulesPageState extends ConsumerState<AppRulesPage> {
   };
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = balanceL10n(context);
-    final a = ref
-        .watch(balanceProvider(widget.host))
-        .value
-        ?.where((a) => a.sid == widget.sid)
-        .firstOrNull;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.gateTitle)),
-      body: switch (a?.gate) {
-        final g? => widget.host.activity(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-            children: [
-              Align(
-                alignment: AlignmentDirectional.topStart,
-                child: SizedBox(width: 760, child: _body(l10n, a!, g)),
-              ),
-            ],
-          ),
-        ),
-        null => const SizedBox.shrink(),
-      },
-    );
-  }
+  Widget build(BuildContext context) =>
+      _body(balanceL10n(context), widget.account, widget.gate);
 
   Widget _body(BalanceLocalizations l10n, BalanceAccount a, BalanceGate g) {
-    VoidCallback? when(VoidCallback f) => _busy ? null : f;
+    VoidCallback? when(VoidCallback f) => busy ? null : f;
     final listed = {for (final x in g.apps) x.app.id};
     final others = [
       for (final x in a.apps ?? const <BalanceApp>[])
@@ -115,11 +90,8 @@ class _AppRulesPageState extends ConsumerState<AppRulesPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-          child: Text(l10n.gateHint(a.shortName)),
-        ),
         SettingsGroup(
+          title: l10n.appsGate,
           children: [
             for (final (mode, title, hint) in [
               (BalanceGateMode.open, l10n.gateOpen, l10n.gateOpenHint),
@@ -138,11 +110,15 @@ class _AppRulesPageState extends ConsumerState<AppRulesPage> {
                   if (mode == _suggested(a.age)) l10n.gateSuggested,
                 ].join('\n'),
                 selected: g.mode == mode,
-                onTap: _busy || g.mode == mode
+                onTap: busy || g.mode == mode
                     ? null
                     : () => _change((api) => api.gate(a.sid, mode)),
               ),
           ],
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 20),
+          child: Text(l10n.gateHint(a.shortName)),
         ),
         if (g.allowOnly || g.allowed.isNotEmpty)
           group(BalanceAppRule.allow, g.allowed),

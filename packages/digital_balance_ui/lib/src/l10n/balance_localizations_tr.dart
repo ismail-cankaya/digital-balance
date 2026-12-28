@@ -62,9 +62,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   }
 
   @override
-  String get balanceUsedToday => 'Bugün kullanılan';
-
-  @override
   String get balanceCurrent => 'Şu an ekranda';
 
   @override
@@ -171,11 +168,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceTraySkipped => 'Süre sınırı bugün uygulanmıyor';
 
   @override
-  String balanceAppsOf(String name) {
-    return '$name: uygulamalar';
-  }
-
-  @override
   String get balanceUnderMinute => '1 dk\'dan az';
 
   @override
@@ -240,9 +232,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String balanceAskingApp(String name, String app) {
     return '$name, $app için ek süre istiyor';
   }
-
-  @override
-  String get balanceAnswer => 'Yanıtla';
 
   @override
   String balanceGive(int n) {
@@ -577,17 +566,11 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceHolidayOverlap => 'Bu günler başka bir tatille çakışıyor';
 
   @override
-  String get balanceKids => 'Çocuklar';
-
-  @override
   String get balanceKidsHint =>
       'Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler';
 
   @override
   String get balanceKidAdd => 'Çocuk ekle';
-
-  @override
-  String get balanceKidAddShort => 'Ekle';
 
   @override
   String get balanceKidEdit => 'Adı ve yaşı';
@@ -866,9 +849,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
       'Ara ver, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın';
 
   @override
-  String get quickPause => 'Ara ver';
-
-  @override
   String get quickPauseShort => 'Ara ver';
 
   @override
@@ -885,13 +865,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get quickResume => 'Devam et';
 
   @override
-  String get quickGive => 'Süre ver';
-
-  @override
   String get quickGiveShort => 'Süre ver';
-
-  @override
-  String get quickGiveHint => 'İstek beklemeden bugüne ek süre';
 
   @override
   String quickPauseTitle(String name) {
@@ -918,24 +892,8 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceNowPaused => 'Ara verildi, süre sayılmıyor';
 
   @override
-  String get gateTitle => 'İzinli ve engelli uygulamalar';
-
-  @override
   String gateHint(String name) {
     return '$name hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.';
-  }
-
-  @override
-  String get gateAllOpen => 'Bütün uygulamalar açık';
-
-  @override
-  String gateOnlyAllowed(int n) {
-    return 'Yalnız izinliler açık ($n)';
-  }
-
-  @override
-  String gateBlockedCount(int n) {
-    return '$n engelli';
   }
 
   @override
@@ -1522,4 +1480,213 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   @override
   String get phoneChildError =>
       'Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.';
+
+  @override
+  String get personEveryone => 'Herkes';
+
+  @override
+  String get personPick => 'Kimin süresi?';
+
+  @override
+  String personPickHint(String device) {
+    return '$device üzerindeki kişiler';
+  }
+
+  @override
+  String get personList => 'Kişiler';
+
+  @override
+  String get personSummary => 'Bu bilgisayarın özeti';
+
+  @override
+  String get personGone => 'Bu kişi artık yok';
+
+  @override
+  String personUsedBy(String name) {
+    return 'Bu hesabı $name kullanıyor';
+  }
+
+  @override
+  String get personUsedByHint => 'Süre ve kurallar onun sayfasında';
+
+  @override
+  String get personPrivate => 'Yönetici Modu kapalı';
+
+  @override
+  String get tabSummary => 'Özet';
+
+  @override
+  String get tabTime => 'Süre ve saatler';
+
+  @override
+  String get tabTimeHint => 'Günlük sınır, saatler, molalar';
+
+  @override
+  String get tabApps => 'Uygulamalar';
+
+  @override
+  String get tabAppsHint => 'Sınırlar ve izinler';
+
+  @override
+  String tabTasksWaiting(int count) {
+    return '$count onay bekliyor';
+  }
+
+  @override
+  String get tabProfile => 'Profil';
+
+  @override
+  String get tabProfileHint => 'Windows hesabı, ortak hesap';
+
+  @override
+  String get todayEveryone => 'Bugün, herkes';
+
+  @override
+  String get todayLeft => 'Bugün kalan süre';
+
+  @override
+  String get todayPlain => 'Bugün';
+
+  @override
+  String todayUsed(String used) {
+    return '$used kullanıldı';
+  }
+
+  @override
+  String todayUsedOf(String used, String limit) {
+    return '$used kullanıldı, günlük sınır $limit';
+  }
+
+  @override
+  String get last7 => 'Son 7 gün';
+
+  @override
+  String get last7Unit => 'Saat olarak';
+
+  @override
+  String get last7Open => 'Haftalık ayrıntılar';
+
+  @override
+  String get topToday => 'Bugün en çok kullanılanlar';
+
+  @override
+  String get generalTitle => 'Genel ayarlar';
+
+  @override
+  String generalOf(String device) {
+    return '$device: genel ayarlar';
+  }
+
+  @override
+  String get timeGroup => 'Günlük süre';
+
+  @override
+  String get hoursGroup => 'Saatler ve molalar';
+
+  @override
+  String get perDayTitle => 'Günlere göre süre';
+
+  @override
+  String get appsLimited => 'Süresi sınırlı olanlar';
+
+  @override
+  String get appsToday => 'Bugün kullanılanlar: sınır koymak için dokunun';
+
+  @override
+  String get appsExempt => 'Süreye sayılmayanlar';
+
+  @override
+  String get appsGate => 'Hangi uygulamalar açılır?';
+
+  @override
+  String get earnedToday => 'Bugün kazanılan süre';
+
+  @override
+  String get earnedHint => 'Onaylanan görevlerden';
+
+  @override
+  String get profilePerson => 'Kişi';
+
+  @override
+  String get profileAccount => 'Windows hesabı';
+
+  @override
+  String get linkedAccounts => 'Kullandığı Windows hesabı';
+
+  @override
+  String get linkedNone => 'Seçilmedi';
+
+  @override
+  String get linkedHint => 'Hesabın kendi Profil sayfasından bağlanır';
+
+  @override
+  String giveWhere(String device) {
+    return '$device üzerinde, yalnız bugün için';
+  }
+
+  @override
+  String get giveCustom => 'Özel süre';
+
+  @override
+  String get giveCustomHint => 'Gün, saat ve dakikayı siz seçin';
+
+  @override
+  String get giveDays => 'Gün';
+
+  @override
+  String giveTime(String time) {
+    return '$time ver';
+  }
+
+  @override
+  String get giveNothing => 'Önce süre seçin';
+
+  @override
+  String giveMore(String what) {
+    return '$what: artır';
+  }
+
+  @override
+  String giveLess(String what) {
+    return '$what: azalt';
+  }
+
+  @override
+  String giveDay(int n) {
+    return '$n gün';
+  }
+
+  @override
+  String get askGive => 'Ver';
+
+  @override
+  String doneAt(String where, String what) {
+    return '$where: $what';
+  }
+
+  @override
+  String get doneSaved => 'kaydedildi';
+
+  @override
+  String doneGiven(String time) {
+    return '$time verildi';
+  }
+
+  @override
+  String get donePaused => 'ara verildi';
+
+  @override
+  String get doneResumed => 'devam ediyor';
+
+  @override
+  String get doneDenied => 'istek reddedildi';
+
+  @override
+  String get doneAllowed => 'izin verildi';
+
+  @override
+  String get doneBlocked => 'engellendi';
+
+  @override
+  String get doneRemoved => 'kaldırıldı';
 }

@@ -87,9 +87,7 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           home: Scaffold(
-            body: SingleChildScrollView(
-              child: BalanceView(host: _Host(link), installer: installer),
-            ),
+            body: BalanceView(host: _Host(link), installer: installer),
           ),
         ),
       ),
@@ -140,6 +138,8 @@ void main() {
     installer.wait!.complete();
     await t.pumpAndSettle();
     expect(find.text(l10n.setupAbsent), findsNothing);
+    await t.tap(find.text(l10n.generalTitle));
+    await t.pumpAndSettle();
     expect(find.text(l10n.setupRemove), findsOneWidget);
     await close(t);
   });
@@ -151,6 +151,8 @@ void main() {
       ..now = const BalanceSetup(wanted: '1.0.0', installed: '1.0.0')
       ..removes = false;
     await pump(t, link, installer);
+    await t.tap(find.text(l10n.generalTitle));
+    await t.pumpAndSettle();
     Future<void> remove() async {
       // Ebeveyn parolasının da "Kaldır" düğmesi var; bu satır en alttadır.
       await t.tap(find.text(l10n.setupRemoveYes).last);

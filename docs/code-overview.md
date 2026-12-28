@@ -20,7 +20,7 @@ Sınama: `sh scripts/test.sh`. Derleme: `sh scripts/release.sh`.
 | `internal/session`, `ipc`, `protocol` | Yardımcı süreçleri başlatma ve onlarla konuşma |
 | `internal/apps`, `winlist` | Uygulamayı tanıma |
 | `internal/power`, `secdir`, `db`, `lang`, `logging`, `authz` | Uyku; klasör izinleri; SQLite; ekrandaki dil; günlük; parola yanıtları |
-| `packages/digital_balance_ui` | `model.dart` yanıtlar ve istekler; `host.dart` uygulamadan istenenler; `setup.dart` kurma kartı; `state.dart` riverpod; `screens/` sayfalar |
+| `packages/digital_balance_ui` | `model.dart` yanıtlar ve istekler; `host.dart` uygulamadan istenenler; `setup.dart` kurma kartı; `state.dart` riverpod; `screens/`: `balance_page.dart` Herkes ve kişi listesi, `person_page.dart` kişinin başlıkları, `general_page.dart` genel ayarlar, `requests.dart` istekler, `give_time.dart` süre penceresi, `week_chart.dart` grafik, `frame.dart` ortak sayfa ve değişiklik iletisi |
 | `packages/digital_balance_phone` | `ChildMode` kararlar (Android'siz, sınanır); `ChildModeHost` erişilebilirlik olayları; `ChildCover` örtü; `ExitActivity` parmak iziyle çıkış; `ChildModeApp` uygulamadan istenenler |
 
 `model.dart` içindeki "5.6.10 öncesi bilgisayar" gibi sürümler uzaktan kontrolündür: telefon, motoru kendi içinde taşıyan eski bilgisayarları da yönetir.
@@ -31,4 +31,5 @@ Bilinen sınırlar: Windows yöneticisi olan kişi hizmeti durdurabilir. `sessio
 
 | Sürüm | Değişiklik |
 |---|---|
+| 1.1.0 | Ekranlar cihaz → kişi → başlık düzeninde ([yer tablosu](screens-1.1.md)); ek süre bir güne kadar her dakika (`giveMax`) |
 | 1.0.0 | Uzaktan kontrol 6.4.3'ten ayrıldı |

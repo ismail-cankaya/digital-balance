@@ -4,8 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
-import '../state.dart';
+import '../text.dart';
 import '../widgets.dart';
+import 'frame.dart';
 
 /// Süresi görevle artabilen sınırlar: bilgisayarın günlük süresi, uygulamalar ve kategoriler.
 List<BalanceRule> balanceTaskLimits(BalanceAccount a) => [
@@ -34,30 +35,26 @@ String balanceTaskText(
   ].nonNulls.join(' · ');
 }
 
-/// Görevler ve kazanılan süre.
-class TasksPage extends ConsumerStatefulWidget {
-  const TasksPage({super.key, required this.host, required this.sid});
+/// Görevler ve bugün kazanılan süre.
+class TasksBody extends ConsumerStatefulWidget {
+  const TasksBody({super.key, required this.host, required this.account});
   final BalanceHost host;
-  final String sid;
+  final BalanceAccount account;
 
   @override
-  ConsumerState<TasksPage> createState() => _TasksPageState();
+  ConsumerState<TasksBody> createState() => _TasksBodyState();
 }
 
-class _TasksPageState extends ConsumerState<TasksPage> {
-  bool _busy = false;
+class _TasksBodyState extends ConsumerState<TasksBody>
+    with BalanceChanges<TasksBody> {
+  @override
+  BalanceHost get host => widget.host;
+  String get _sid => widget.account.sid;
 
-  Future<void> _change(Future<BalanceList> Function(BalanceApi api) f) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    final n = ref.read(balanceProvider(widget.host).notifier);
-    await saveSetting(
-      context,
-      widget.host,
-      () => widget.host.admin(context, () => n.change(f)),
-    );
-    if (mounted) setState(() => _busy = false);
-  }
+  Future<void> _change(
+    Future<BalanceList> Function(BalanceApi api) f, {
+    String? done,
+  }) => change(f, person: widget.account.shortName, done: done);
 
   Future<void> _edit(BalanceAccount a, [BalanceTask? task]) async {
     final t = await showDialog<BalanceTask>(
@@ -65,7 +62,7 @@ class _TasksPageState extends ConsumerState<TasksPage> {
       builder: (_) => _TaskDialog(limits: balanceTaskLimits(a), task: task),
     );
     if (t != null && mounted) {
-      await _change((api) => api.taskSave(widget.sid, t));
+      await _change((api) => api.taskSave(_sid, t));
     }
   }
 
@@ -77,46 +74,26 @@ class _TasksPageState extends ConsumerState<TasksPage> {
       confirmLabel: l10n.balanceRemove,
       cancelLabel: l10n.back,
     );
-    if (ok && mounted) await _change((api) => api.taskRemove(widget.sid, t.id));
+    if (ok && mounted) {
+      await _change(
+        (api) => api.taskRemove(_sid, t.id),
+        done: l10n.doneRemoved,
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = balanceL10n(context);
-    final a = ref
-        .watch(balanceProvider(widget.host))
-        .value
-        ?.where((a) => a.sid == widget.sid)
-        .firstOrNull;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.taskTitle)),
-      body: widget.host.activity(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-          children: [
-            Align(
-              alignment: AlignmentDirectional.topStart,
-              child: SizedBox(
-                width: 760,
-                child: a == null ? null : _body(l10n, a),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _body(BalanceLocalizations l10n, BalanceAccount a) {
-    VoidCallback? when(VoidCallback f) => _busy ? null : f;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
-          child: Text(l10n.taskHint),
-        ),
-        for (final t in a.tasks ?? const <BalanceTask>[])
+    final a = widget.account;
+    VoidCallback? when(VoidCallback f) => busy ? null : f;
+    final tasks = a.tasks ?? const <BalanceTask>[];
+    final earned = tasks
+        .where((t) => t.state == BalanceTaskState.done)
+        .fold(0, (sum, t) => sum + t.minutes);
+    return BalanceColumns(
+      left: [
+        for (final t in tasks)
           SettingsGroup(
             children: [
               ActionRow(
@@ -132,6 +109,9 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                   onPressed: when(
                     () => _change(
                       (api) => api.taskAnswer(a.sid, t.id, allow: true),
+                      done: l10n.doneGiven(
+                        balanceTime(l10n, Duration(minutes: t.minutes)),
+                      ),
                     ),
                   ),
                 ),
@@ -142,6 +122,7 @@ class _TasksPageState extends ConsumerState<TasksPage> {
                   onPressed: when(
                     () => _change(
                       (api) => api.taskAnswer(a.sid, t.id, allow: false),
+                      done: l10n.doneDenied,
                     ),
                   ),
                 ),
@@ -157,7 +138,6 @@ class _TasksPageState extends ConsumerState<TasksPage> {
           children: [
             ActionRow(
               title: l10n.taskAdd,
-              subtitle: balanceTaskLimits(a).isEmpty ? l10n.taskNoLimit : null,
               label: l10n.taskAddShort,
               disabledReason: balanceTaskLimits(a).isEmpty
                   ? l10n.taskNoLimit
@@ -165,6 +145,21 @@ class _TasksPageState extends ConsumerState<TasksPage> {
               onPressed: when(() => _edit(a)),
             ),
           ],
+        ),
+      ],
+      right: [
+        SettingsGroup(
+          children: [
+            ValueRow(
+              title: l10n.earnedToday,
+              subtitle: l10n.earnedHint,
+              value: balanceTime(l10n, Duration(minutes: earned)),
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+          child: Text(l10n.taskHint),
         ),
       ],
     );

@@ -1,7 +1,7 @@
 name: digital_balance_phone
 description: Dijital denge — telefonun çocuk modu (Android).
 publish_to: 'none'
-version: 1.0.0
+version: 1.1.0
 
 environment:
   sdk: ^3.14.2
