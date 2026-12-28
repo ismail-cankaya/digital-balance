@@ -36,7 +36,7 @@ func daclString(t *testing.T, path string) string {
 }
 
 func TestEnsureCreatesProtectedDACL(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "RemoteControl")
+	dir := filepath.Join(t.TempDir(), "DigitalBalance")
 	if err := Ensure(dir, testOptions(t)); err != nil {
 		t.Fatal(err)
 	}
@@ -199,7 +199,7 @@ func TestWriteFileAtomicWithoutExtraACE(t *testing.T) {
 // Var olan klasörün içine önceden bırakılmış yabancı sahipli dosya (örn. bilinen token
 // özetli paired.json veya kendi anahtarıyla kimlik) güvenilmez sayılır.
 func TestEnsureRejectsForeignOwnedChild(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "RemoteControl")
+	dir := filepath.Join(t.TempDir(), "DigitalBalance")
 	if err := os.MkdirAll(filepath.Join(dir, "logs"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -224,7 +224,7 @@ func TestEnsureRejectsForeignOwnedChild(t *testing.T) {
 
 func TestEnsureRejectsJunctionChild(t *testing.T) {
 	base := t.TempDir()
-	dir := filepath.Join(base, "RemoteControl")
+	dir := filepath.Join(base, "DigitalBalance")
 	target := filepath.Join(base, "hedef")
 	for _, d := range []string{dir, target} {
 		if err := os.Mkdir(d, 0o755); err != nil {
@@ -240,7 +240,7 @@ func TestEnsureRejectsJunctionChild(t *testing.T) {
 }
 
 func TestEnsureAcceptsOwnChildren(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "RemoteControl")
+	dir := filepath.Join(t.TempDir(), "DigitalBalance")
 	if err := Ensure(dir, testOptions(t)); err != nil {
 		t.Fatal(err)
 	}

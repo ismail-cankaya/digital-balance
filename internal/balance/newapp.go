@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// Yeni uygulama onayı (5.6.9, ADR-0078): GateApprove açılırken bilgisayarda olan uygulamalar
+// Yeni uygulama onayı: GateApprove açılırken bilgisayarda olan uygulamalar
 // bilinir ve açılır; sonradan gelen, ebeveyn izin verene dek kapalıdır. Listede olmayan kapalı
 // uygulama için karartma ekranından izin istenir.
 

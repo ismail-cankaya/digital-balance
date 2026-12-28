@@ -1,4 +1,4 @@
-// Package balance, kullanım süresini sayar ve sınırları uygular (dijital denge, ADR-0068).
+// Package balance, kullanım süresini sayar ve sınırları uygular (dijital denge).
 // Süreyi hizmet sayar; oturum yardımcısı yalnız dokunulma ve ses bilgisini verir. Yardımcı yanıt
 // vermiyorsa oturum etkin sayılır: onu kapatmak sayacı durdurmaz.
 package balance
@@ -39,7 +39,7 @@ var (
 	// ErrTooSoon: son yanıttan sonra yeni istek için erken.
 	ErrTooSoon = errors.New("balance: yeni istek için erken")
 	// ErrNoOtherAdmin: sınır konursa Yönetici Modu'nu açabilecek hesap kalmaz; hesap ortak
-	// yapılırsa konabilir (ADR-0070).
+	// yapılırsa konabilir.
 	ErrNoOtherAdmin = errors.New("balance: sınırsız başka yönetici hesabı yok")
 )
 

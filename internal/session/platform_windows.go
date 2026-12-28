@@ -59,7 +59,7 @@ func (WindowsPlatform) Launch(sessionID uint32, exe string, args []string) (Proc
 }
 
 // LaunchSystem, exe'yi servisin kendi (SYSTEM) belirtecinin kopyasıyla sessionID oturumunda,
-// winsta0\default masaüstünde başlatır (ekran yardımcısı, ADR-0028). Oturumda kullanıcı
+// winsta0\default masaüstünde başlatır (ekran yardımcısı). Oturumda kullanıcı
 // olması gerekmez (oturum açma ekranı). SeTcbPrivilege ister.
 func LaunchSystem(sessionID uint32, exe string, args []string) (Process, error) {
 	var self windows.Token

@@ -15,7 +15,7 @@ String? balanceBreaksText(BalanceLocalizations l10n, BalanceBreaks b) => b.isOff
         if (b.eyes) l10n.breaksEyesOn,
       ].join(' · ');
 
-/// Mola ve göz dinlendirme (5.6.13); vazgeçilirse null.
+/// Mola ve göz dinlendirme; vazgeçilirse null.
 Future<BalanceBreaks?> showBreaksDialog(
   BuildContext context,
   String name,

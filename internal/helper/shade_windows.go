@@ -71,7 +71,7 @@ const (
 	shadeAsk
 	shadeSwitch
 	shadeShutdown
-	// Parola ve seçim (ADR-0070).
+	// Parola ve seçim.
 	shadeField
 	shadeOpen
 	shadeHalfHour

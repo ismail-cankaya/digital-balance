@@ -41,7 +41,7 @@ Map<String, (Duration, int)> balanceTotals(Iterable<BalanceList> computers) {
   };
 }
 
-/// Eşleşmiş bütün bilgisayarların bugünü tek yerde (5.6.15).
+/// Eşleşmiş bütün bilgisayarların bugünü tek yerde.
 class AllComputersPage extends ConsumerWidget {
   const AllComputersPage({super.key, required this.computers});
 

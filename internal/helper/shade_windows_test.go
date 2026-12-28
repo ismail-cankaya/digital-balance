@@ -94,7 +94,7 @@ func TestShadeDraw(t *testing.T) {
 	}
 }
 
-// Parola kutusu ve seçimler küçük ekranda da taşmaz (ADR-0070).
+// Parola kutusu ve seçimler küçük ekranda da taşmaz.
 func TestShadeDrawPassword(t *testing.T) {
 	list := []monitorArea{{rect{0, 0, 1366, 768}, 96}}
 	for i, r := range []ShadeReply{{}, {State: "wrong", Left: 2}, {State: "wait", Seconds: 299}, {State: "choose"}} {

@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Telefondan hızlı işlemler (5.6.7, ADR-0076): ara ver, devam et ve istek gelmeden süre ver. Yetkiyi
+// Telefondan hızlı işlemler: ara ver, devam et ve istek gelmeden süre ver. Yetkiyi
 // her işlemde çağıran denetler.
 
 // Pause hesabın ekranını kural beklemeden karartır; on false olunca, ekranda parolayla

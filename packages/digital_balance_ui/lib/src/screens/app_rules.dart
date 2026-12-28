@@ -17,7 +17,7 @@ String balanceGateText(BalanceLocalizations l10n, BalanceGate g) => [
   if (g.mode == BalanceGateMode.open && g.blocked.isEmpty) l10n.gateAllOpen,
 ].join(' · ');
 
-/// İzinli ve engelli uygulamalar (5.6.8).
+/// İzinli ve engelli uygulamalar.
 class AppRulesPage extends ConsumerStatefulWidget {
   const AppRulesPage({super.key, required this.host, required this.sid});
   final BalanceHost host;

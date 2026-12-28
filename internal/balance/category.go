@@ -10,7 +10,7 @@ import (
 	"unicode"
 )
 
-// Uygulama kategorileri (5.6.10, ADR-0079). Kategori sınırı, uygulaması "cat:<kategori>" adlı
+// Uygulama kategorileri. Kategori sınırı, uygulaması "cat:<kategori>" adlı
 // bir uygulama kuralıdır; süresi o kategorideki uygulamaların toplamıdır. Uygulamanın kategorisi
 // tahmin edilir, elle düzeltilir ve bilgisayardaki bütün hesaplara ortaktır.
 

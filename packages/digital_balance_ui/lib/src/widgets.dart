@@ -9,7 +9,7 @@ import 'l10n.dart';
 /// Ayarı kaydeder; kaydedilemezse nedeni bildirimle gösterir. Kaydedildiyse true.
 Future<bool> saveSetting(
   BuildContext context,
-  BalanceHost host,
+  ErrorTexts host,
   Future<void> Function() save,
 ) async {
   final l10n = balanceL10n(context);

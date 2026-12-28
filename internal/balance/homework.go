@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// Ödev saati (5.6.11, ADR-0080): seçilen saatlerde yalnız "ders" kategorisindeki uygulamalar
+// Ödev saati: seçilen saatlerde yalnız "ders" kategorisindeki uygulamalar
 // açılır. Karartma kapalı uygulamanınki gibidir (gate.go).
 
 // HomeworkState, ödev saatinin şu anki durumudur.

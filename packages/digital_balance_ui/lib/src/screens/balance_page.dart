@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../setup.dart';
 import '../state.dart';
 import '../text.dart';
 import '../widgets.dart';
@@ -25,8 +26,11 @@ import 'week_page.dart';
 
 /// Dijital denge : hesapların bugünkü kullanımı ve günlük sınırı.
 class BalanceView extends ConsumerWidget {
-  const BalanceView({super.key, required this.host});
+  const BalanceView({super.key, required this.host, this.installer});
   final BalanceHost host;
+
+  /// Motoru bu bilgisayara kuran taraf; null: kurma satırları görünmez.
+  final BalanceInstaller? installer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,6 +59,25 @@ class BalanceView extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
           child: Text(l10n.balanceHint),
         ),
+        if (switch (accounts.engine?.state) {
+              'stopped' => l10n.setupStopped,
+              'update' => l10n.setupMismatch,
+              _ => null,
+            }
+            case final text?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+            child: Text(
+              text,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        if (installer case final i? when accounts.engine != null)
+          BalanceSetupGroup(
+            installer: i,
+            engine: accounts.engine,
+            onDone: () => ref.invalidate(balanceProvider(host)),
+          ),
         if (!host.local && accounts.any((a) => a.limited))
           host.askOffer(l10n.balanceAskOffer),
         if (balanceOnScreen(accounts) case final a? when host.local)
@@ -153,6 +176,12 @@ class BalanceView extends ConsumerWidget {
                     ?.shortName ??
                 '',
           ),
+        if (installer case final i? when accounts.engine == null)
+          BalanceSetupGroup(
+            installer: i,
+            engine: null,
+            onDone: () => ref.invalidate(balanceProvider(host)),
+          ),
       ],
     );
   }
@@ -176,7 +205,7 @@ class _AccountGroup extends ConsumerStatefulWidget {
   final List<BalanceAccount> kids;
   final BalanceAccount account;
 
-  /// Bilgisayar günlere ayrı süre tutabiliyor (5.6.3).
+  /// Bilgisayar günlere ayrı süre tutabiliyor.
   final bool perDay;
 
   /// null: ortak hesabı bilmeyen bilgisayar.

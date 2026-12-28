@@ -8,7 +8,7 @@ import '../state.dart';
 import '../widgets.dart';
 import 'parent_password.dart';
 
-/// Bir hesabın telefondan hızlı işlemleri (5.6.7): ara ver, devam et, süre ver. Yönetici
+/// Bir hesabın telefondan hızlı işlemleri: ara ver, devam et, süre ver. Yönetici
 /// Modu açık olsa da her işlem parmak izi ya da şifre ister.
 class QuickRows extends ConsumerStatefulWidget {
   const QuickRows({

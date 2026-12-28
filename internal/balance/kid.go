@@ -11,7 +11,7 @@ import (
 	"digitalbalance/internal/authz"
 )
 
-// Çocuk profilleri (5.6.4, ADR-0073). Profil, Windows hesabı olmayan bir hesaptır: kendi süresi,
+// Çocuk profilleri. Profil, Windows hesabı olmayan bir hesaptır: kendi süresi,
 // sınırları ve istisnaları vardır. Bir Windows hesabına bağlanınca orada geçen süre profile yazılır
 // ve profilin sınırları uygulanır.
 

@@ -1,4 +1,4 @@
-// Package lang, ajanın bu bilgisayarda gösterdiği yazıların dilidir (ADR-0093). Günlükler,
+// Package lang, ajanın bu bilgisayarda gösterdiği yazıların dilidir. Günlükler,
 // protokol hataları ve komut satırı Türkçe kalır.
 package lang
 

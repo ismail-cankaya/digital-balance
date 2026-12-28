@@ -1,7 +1,7 @@
 //go:build windows
 
 // Package session, etkin konsol oturumunu izler ve o oturumda rc-session
-// yardımcısını başlatır, yeniden başlatır ve durdurur (ADR-0020).
+// yardımcısını başlatır, yeniden başlatır ve durdurur.
 package session
 
 import (

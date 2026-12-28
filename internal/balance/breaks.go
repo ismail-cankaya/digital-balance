@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// Mola ve göz dinlendirme (5.6.13, ADR-0082). Aralıksız ekran başında geçen süreyi sayar; süre
+// Mola ve göz dinlendirme. Aralıksız ekran başında geçen süreyi sayar; süre
 // sınırından ayrıdır, sınıra sayılmayan uygulamada da işler. Sayaç bellektedir.
 
 const (

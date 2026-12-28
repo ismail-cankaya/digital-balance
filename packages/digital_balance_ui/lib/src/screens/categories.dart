@@ -38,7 +38,7 @@ Future<BalanceApp?> pickBalanceCategory(BuildContext context) =>
       },
     );
 
-/// Uygulamaların kategorileri (5.6.10): bugün kullanılanlar ve elle seçilenler.
+/// Uygulamaların kategorileri: bugün kullanılanlar ve elle seçilenler.
 class CategoriesPage extends ConsumerStatefulWidget {
   const CategoriesPage({super.key, required this.host});
   final BalanceHost host;

@@ -76,7 +76,7 @@ func Message(action Action, requester string) string {
 	if action == ActionRestart {
 		verb = "yeniden başlatma"
 	}
-	return fmt.Sprintf("Uzaktan Kontrol: %s tarafından %s istendi", requester, verb)
+	return fmt.Sprintf("Dijital denge: %s tarafından %s istendi", requester, verb)
 }
 
 // Schedule bir kapatma veya yeniden başlatma zamanlar. Bekleyen bir istek

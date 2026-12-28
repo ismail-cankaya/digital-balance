@@ -18,7 +18,7 @@ const (
 	CodeInternal           = "internal"
 	CodeNotFound           = "not_found"
 	CodeConflict           = "conflict"
-	// CodeTransportUnsupported: özellik bu yoldan (Bluetooth) kullanılamaz (ADR-0042).
+	// CodeTransportUnsupported: özellik bu yoldan (Bluetooth) kullanılamaz.
 	CodeTransportUnsupported = "transport_unsupported"
 	CodeTooLarge             = "too_large"
 )

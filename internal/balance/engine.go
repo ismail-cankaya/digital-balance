@@ -68,7 +68,7 @@ const (
 	// Ek süre isteğinin yanıtı.
 	NoticeGranted = "granted" // Left: eklenen süre
 	NoticeDenied  = "denied"
-	// Mola (ADR-0082). Left: molanın süresi.
+	// Mola. Left: molanın süresi.
 	NoticeBreak     = "break"     // mola zamanı
 	NoticeBreakSoon = "breakSoon" // In sonra zorunlu mola
 	NoticeEyes      = "eyes"      // uzağa bak
@@ -119,7 +119,7 @@ type Shade struct {
 	Homework bool `json:"homework"`
 	// Break: zorunlu mola; Until biteceği saat.
 	Break bool `json:"break"`
-	// Lang: yazıların dili; ekran kararmışken değişirse yazı da değişir (ADR-0093).
+	// Lang: yazıların dili; ekran kararmışken değişirse yazı da değişir.
 	Lang string `json:"lang"`
 	rule int64
 }
@@ -130,12 +130,12 @@ const (
 	EventReached = "reached" // bir hesabın süresi doldu
 	EventAsk     = "ask"     // ek süre istendi
 	EventAskDone = "askDone" // istek yanıtlandı ya da düştü
-	// Kararan ekran (ADR-0070).
+	// Kararan ekran.
 	EventUnlock      = "unlock"      // parolayla açıldı; Action: seçim
 	EventBadPassword = "badPassword" // ekranda yanlış parola
 	EventChildOn     = "childOn"     // "Şimdi çocuk kullanıyor" açıldı
 	EventShadeClosed = "shadeClosed" // karartma penceresi dışarıdan kapatıldı; yeniden açıldı
-	// Koruma (ADR-0075).
+	// Koruma.
 	EventOff        = "off"        // servis Off kadar kapalı kaldı
 	EventNewAccount = "newAccount" // sınırı olmayan yeni bir Windows hesabı açıldı
 )
@@ -935,7 +935,7 @@ type AccountState struct {
 	Rules    []RuleState // günlük sınırlar; kullanım saati Hours'tadır
 	Hours    *RuleState
 	Exempt   []App // sınıra sayılmayan uygulamalar
-	Shared   bool  // ortak hesap (ADR-0070)
+	Shared   bool  // ortak hesap
 	Child    ChildMode
 	Kid      bool   // çocuk profili
 	Age      string // Kid: yaş aralığı

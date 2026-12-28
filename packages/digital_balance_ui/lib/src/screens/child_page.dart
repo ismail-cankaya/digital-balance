@@ -12,7 +12,7 @@ import 'breaks.dart';
 import 'day_limits.dart';
 import 'week_page.dart';
 
-/// Ekrandaki kişinin sayfası (5.6.5): kalan süresi, kuralları ve neyin görüldüğü.
+/// Ekrandaki kişinin sayfası: kalan süresi, kuralları ve neyin görüldüğü.
 /// Yönetici Modu istemez, bir şey değiştirmez.
 class ChildPage extends ConsumerStatefulWidget {
   const ChildPage({super.key, required this.host});

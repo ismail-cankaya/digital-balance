@@ -12,7 +12,7 @@ import (
 	"digitalbalance/internal/lang"
 )
 
-// Kullanım saatleri ve istisnalar (5.4, ADR-0068). Öncelik: istisna, kullanım saati, günlük sınır.
+// Kullanım saatleri ve istisnalar. Öncelik: istisna, kullanım saati, günlük sınır.
 
 const (
 	// hoursKey, kullanım saati kuralının tablodaki adıdır; uygulama adları "tür:ad" biçimindedir.

@@ -160,7 +160,7 @@ Future<String?> showKidPicker(
   ),
 );
 
-/// Çocuk ekleme satırı (5.6.4).
+/// Çocuk ekleme satırı.
 class KidAddGroup extends ConsumerStatefulWidget {
   const KidAddGroup({super.key, required this.host});
   final BalanceHost host;

@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// İzinli ve engelli uygulamalar (5.6.8, ADR-0077). Öndeki uygulama hesapta kapalıysa ekran, o
+// İzinli ve engelli uygulamalar. Öndeki uygulama hesapta kapalıysa ekran, o
 // uygulama önde durduğu sürece kararır. Süre sınırından bağımsızdır.
 
 // Listede olmayan uygulamanın durumu.

@@ -2003,7 +2003,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @weekOffHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bilgisayar açıkken Uzaktan Kontrol hizmeti çalışmadı. O sıradaki kullanım bu özette yok'**
+  /// **'Bilgisayar açıkken Dijital denge hizmeti çalışmadı. O sıradaki kullanım bu özette yok'**
   String get weekOffHint;
 
   /// No description provided for @weekDays.
@@ -2335,6 +2335,330 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Süre koymak için dokunun'**
   String get allBalanceNoneHint;
+
+  /// No description provided for @balanceSetupName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge'**
+  String get balanceSetupName;
+
+  /// No description provided for @setupAbsent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge bu bilgisayarda kurulu değil'**
+  String get setupAbsent;
+
+  /// No description provided for @setupAbsentHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırlarını bu bilgisayarda uygular. Yalnız sınır konacak bilgisayara kurun.'**
+  String get setupAbsentHint;
+
+  /// No description provided for @setupWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki sınırlar şu anda uygulanmıyor. Kurunca ayarlar, profiller ve süreler olduğu gibi taşınır.'**
+  String get setupWaiting;
+
+  /// No description provided for @setupStopped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge çalışmıyor; sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.'**
+  String get setupStopped;
+
+  /// No description provided for @setupMismatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge ile uygulamanın sürümleri uyuşmuyor; sınırlar uygulanmıyor. İkisini de güncelleyin.'**
+  String get setupMismatch;
+
+  /// No description provided for @setupInstallTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge kurulsun mu?'**
+  String get setupInstallTitle;
+
+  /// No description provided for @setupUpdateTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge güncellensin mi?'**
+  String get setupUpdateTitle;
+
+  /// No description provided for @setupInstallBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürüm {version} GitHub\'dan indirilir, doğrulanır ve kurulur. Windows yönetici onayı sorar.'**
+  String setupInstallBody(String version);
+
+  /// No description provided for @setupInstallEffect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurmak yeni sınır koymaz; önceden konmuş sınırlar varsa yeniden uygulanır.'**
+  String get setupInstallEffect;
+
+  /// No description provided for @setupUpdateKeeps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırlar ve süreler kalır.'**
+  String get setupUpdateKeeps;
+
+  /// No description provided for @setupInstall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kur'**
+  String get setupInstall;
+
+  /// No description provided for @setupUpdate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelle'**
+  String get setupUpdate;
+
+  /// No description provided for @setupInstalling.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kuruluyor…'**
+  String get setupInstalling;
+
+  /// No description provided for @setupDownloading.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndiriliyor: %{percent}'**
+  String setupDownloading(int percent);
+
+  /// No description provided for @setupNewVersion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sürüm var: {version}'**
+  String setupNewVersion(String version);
+
+  /// No description provided for @setupOldVersion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulu sürüm {version}. Güncellerken sınırlar kalır.'**
+  String setupOldVersion(String version);
+
+  /// No description provided for @setupRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital dengeyi bu bilgisayardan kaldır'**
+  String get setupRemove;
+
+  /// No description provided for @setupRemoveHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama kurulu kalır'**
+  String get setupRemoveHint;
+
+  /// No description provided for @setupRemoveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge kaldırılsın mı?'**
+  String get setupRemoveTitle;
+
+  /// No description provided for @setupRemoveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir. Ebeveyn parolası kalır.'**
+  String get setupRemoveBody;
+
+  /// No description provided for @setupRemoveYes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get setupRemoveYes;
+
+  /// No description provided for @setupRemoveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dijital denge kaldırılamadı'**
+  String get setupRemoveFailed;
+
+  /// No description provided for @setupCancelled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onay verilmedi; bir şey değişmedi.'**
+  String get setupCancelled;
+
+  /// No description provided for @setupOffline.
+  ///
+  /// In tr, this message translates to:
+  /// **'İndirilemedi. İnternet bağlantısını denetleyin.'**
+  String get setupOffline;
+
+  /// No description provided for @setupMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sürüm indirme sayfasında bulunamadı.'**
+  String get setupMissing;
+
+  /// No description provided for @setupUntrusted.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnen dosya beklenen dosya değil; kurulmadı.'**
+  String get setupUntrusted;
+
+  /// No description provided for @setupBusy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bir kurulum sürüyor.'**
+  String get setupBusy;
+
+  /// No description provided for @setupFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurulamadı.'**
+  String get setupFailed;
+
+  /// No description provided for @phoneChildTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk modu'**
+  String get phoneChildTitle;
+
+  /// No description provided for @phoneChildHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonu çocuğa verirken yalnız seçtiğiniz uygulamalar açılır'**
+  String get phoneChildHint;
+
+  /// No description provided for @phoneChildIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açınca yalnız seçtiğiniz uygulamalar ve telefon (aramalar, acil arama) kullanılabilir. Çıkmak için parola gerekir.'**
+  String get phoneChildIntro;
+
+  /// No description provided for @phoneChildNeedAccess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erişilebilirlik izni gerekiyor'**
+  String get phoneChildNeedAccess;
+
+  /// No description provided for @phoneChildAccessWhy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öndeki uygulamanın adını görüp izinli olmayanı kapatmak için'**
+  String get phoneChildAccessWhy;
+
+  /// No description provided for @phoneChildNeedPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce çocuk modu parolası belirleyin'**
+  String get phoneChildNeedPassword;
+
+  /// No description provided for @phoneChildNeedApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir uygulama seçin'**
+  String get phoneChildNeedApps;
+
+  /// No description provided for @phoneChildApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzinli uygulamalar'**
+  String get phoneChildApps;
+
+  /// No description provided for @phoneChildAppsCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Seçilmedi} other{{count} uygulama}}'**
+  String phoneChildAppsCount(int count);
+
+  /// No description provided for @phoneChildTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get phoneChildTime;
+
+  /// No description provided for @phoneChildTimeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız ekran açıkken işler; bitince uygulamalar kapanır'**
+  String get phoneChildTimeHint;
+
+  /// No description provided for @phoneChildNoLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırsız'**
+  String get phoneChildNoLimit;
+
+  /// No description provided for @phoneChildPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk modu parolası'**
+  String get phoneChildPassword;
+
+  /// No description provided for @phoneChildPasswordSet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirlendi; değiştirmek için dokunun'**
+  String get phoneChildPasswordSet;
+
+  /// No description provided for @phoneChildPasswordNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirlenmedi'**
+  String get phoneChildPasswordNone;
+
+  /// No description provided for @phoneChildPasswordRule.
+  ///
+  /// In tr, this message translates to:
+  /// **'4–12 rakam. Telefonun ekran kilidinden farklı seçin.'**
+  String get phoneChildPasswordRule;
+
+  /// No description provided for @phoneChildPasswordAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parola yeniden'**
+  String get phoneChildPasswordAgain;
+
+  /// No description provided for @phoneChildPasswordMismatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parolalar aynı değil'**
+  String get phoneChildPasswordMismatch;
+
+  /// No description provided for @phoneChildFinger.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parmak iziyle de çıkılsın'**
+  String get phoneChildFinger;
+
+  /// No description provided for @phoneChildFingerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonda çocuğun parmak izi kayıtlıysa açmayın'**
+  String get phoneChildFingerHint;
+
+  /// No description provided for @phoneChildStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuk modunu başlat'**
+  String get phoneChildStart;
+
+  /// No description provided for @phoneChildLimits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol\'ün erişilebilirlik iznini kapatın. Bu yolu bilen bir çocuk da kullanabilir; mod kesin bir kilit değildir.'**
+  String get phoneChildLimits;
+
+  /// No description provided for @phoneChildGrant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ver'**
+  String get phoneChildGrant;
+
+  /// No description provided for @phoneChildSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama veya pencere ara'**
+  String get phoneChildSearch;
+
+  /// No description provided for @phoneChildError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.'**
+  String get phoneChildError;
 }
 
 class _BalanceLocalizationsDelegate

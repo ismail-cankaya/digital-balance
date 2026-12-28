@@ -1,0 +1,14 @@
+# Kararlar
+
+Dizin `index.sh` ile üretilir.
+
+| No | Karar |
+|---|---|
+| [0001](0001-separate-repository.md) | Ayrı depo, ayrı motor |
+| [0002](0002-contract.md) | Sözleşme: iki yönlü satır satır JSON ve kaydedilmiş örnekler |
+| [0003](0003-passwords-stay-in-the-bridge.md) | Parola ve onay anahtarı köprüde kalır |
+| [0004](0004-bridge-loss.md) | Köprü yoksa sayaç iki dakika sonra durur |
+| [0005](0005-one-time-import.md) | Eski veri bir kez taşınır, silinmez |
+| [0006](0006-screens-package.md) | Ekranlar pakettir, uygulamadan dar bir arayüz ister |
+| [0007](0007-phone-child-mode.md) | Telefonun çocuk modu bir Flutter eklentisidir |
+| [0008](0008-install-from-app.md) | Uygulamadan sabit sürüm ve özetle kurulur |

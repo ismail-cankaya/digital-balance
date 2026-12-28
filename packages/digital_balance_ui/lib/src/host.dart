@@ -3,9 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'model.dart';
 
+/// Uygulamanın hata metinleri.
+abstract interface class ErrorTexts {
+  /// Hatanın kullanıcı metni; [language] "tr" ya da "en".
+  String errorText(String language, Object error);
+}
+
 /// Ekranların uygulamadan istedikleri. Bir bilgisayarı temsil eder; aynı bilgisayarın iki nesnesi
 /// eşit olmalıdır (`==`), çünkü durum bununla saklanır.
-abstract class BalanceHost {
+abstract class BalanceHost implements ErrorTexts {
   const BalanceHost();
 
   /// Bu bilgisayarın kendisi.
@@ -35,9 +41,6 @@ abstract class BalanceHost {
 
   /// İçindeki her dokunuş Yönetici Modu süresini tazeler.
   Widget activity({required Widget child}) => child;
-
-  /// Hatanın kullanıcı metni; [language] "tr" ya da "en".
-  String errorText(String language, Object error);
 
   /// Parola sorulurken çıkan hatanın kullanıcı metni.
   String proofErrorText(String language, Object error) =>

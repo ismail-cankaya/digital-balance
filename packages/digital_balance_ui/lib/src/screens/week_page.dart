@@ -9,7 +9,7 @@ import '../text.dart';
 import '../widgets.dart';
 import 'categories.dart';
 
-/// Haftalık özet (5.6.12).
+/// Haftalık özet.
 class WeekPage extends ConsumerStatefulWidget {
   const WeekPage({
     super.key,

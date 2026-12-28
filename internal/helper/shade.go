@@ -12,7 +12,7 @@ import (
 	"digitalbalance/internal/protocol"
 )
 
-// ShadeView, karartılan ekranda yazandır (ADR-0069).
+// ShadeView, karartılan ekranda yazandır.
 type ShadeView struct {
 	App     string `json:"app"` // boş: bilgisayarın tamamı
 	Minutes int    `json:"minutes"`
@@ -20,19 +20,19 @@ type ShadeView struct {
 	// Hours: günlük sınır değil kullanım saati doldu; Until yeniden açılacağı an ("yarın 09:00").
 	Hours bool   `json:"hours"`
 	Until string `json:"until"`
-	// Password doluysa ekran parolayla açılır (ADR-0070): "parent" ebeveyn parolası, "windows"
+	// Password doluysa ekran parolayla açılır: "parent" ebeveyn parolası, "windows"
 	// Account hesabının Windows parolası.
 	Password string `json:"password"`
 	Account  string `json:"account"`
-	// Paused: süre dolmadı, telefondan ara verildi (ADR-0076).
+	// Paused: süre dolmadı, telefondan ara verildi.
 	Paused bool `json:"paused"`
-	// Blocked: süre dolmadı, App bu hesapta kapalı (ADR-0077).
+	// Blocked: süre dolmadı, App bu hesapta kapalı.
 	Blocked bool `json:"blocked"`
-	// Homework: yalnız ödev saatinde kapalı, Until biteceği an (ADR-0080).
+	// Homework: yalnız ödev saatinde kapalı, Until biteceği an.
 	Homework bool `json:"homework"`
-	// Break: zorunlu mola, Until'de biter (ADR-0082).
+	// Break: zorunlu mola, Until'de biter.
 	Break bool `json:"break"`
-	// Lang: yazıların dili (ADR-0093); boş: süreç başlarken verilen.
+	// Lang: yazıların dili; boş: süreç başlarken verilen.
 	Lang string `json:"lang"`
 }
 

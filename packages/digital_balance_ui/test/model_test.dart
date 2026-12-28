@@ -430,7 +430,7 @@ void main() {
     );
   });
 
-  test('kategoriler (5.6.10)', () {
+  test('kategoriler', () {
     BalanceList parse(Map<String, Object?> more) => BalanceList.fromResult({
       'accounts': [
         {
@@ -466,7 +466,7 @@ void main() {
     expect(parse({}).categorized, isNull);
   });
 
-  test('ödev saati (5.6.11)', () {
+  test('ödev saati', () {
     BalanceHomework? parse(Object? h) => BalanceList.fromResult({
       'accounts': [
         {'sid': 'S-1', 'name': 'cocuk', 'homework': h},
@@ -489,7 +489,7 @@ void main() {
     expect(parse(null), isNull);
   });
 
-  test('haftalık özet (5.6.12)', () {
+  test('haftalık özet', () {
     final w = BalanceWeek.fromResult({
       'days': [
         {'day': '2027-01-09', 'usedSeconds': 60, 'offSeconds': 30},
@@ -511,7 +511,7 @@ void main() {
     expect(w.weeksBack, 11);
   });
 
-  test('mola (5.6.13)', () {
+  test('mola', () {
     BalanceAccount parse(Object? b) => BalanceList.fromResult({
       'accounts': [
         {'sid': 'S-1', 'name': 'cocuk', 'breaks': b},
@@ -524,7 +524,7 @@ void main() {
     expect((a.breaks!.every, a.breaks!.length, a.limited), (45, 10, true));
   });
 
-  test('görevler (5.6.14)', () {
+  test('görevler', () {
     BalanceAccount parse(Object? t) => BalanceList.fromResult({
       'accounts': [
         {'sid': 'S-1', 'name': 'cocuk', 'tasks': t},

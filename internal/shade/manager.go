@@ -1,5 +1,5 @@
-// Package shade, süresi dolan oturumun ekranını karartan SYSTEM yetkili süreci yönetir
-// (ADR-0069). Süreç yalnız gerektiğinde açılır; standart kullanıcı onu kapatamaz.
+// Package shade, süresi dolan oturumun ekranını karartan SYSTEM yetkili süreci yönetir.
+// Süreç yalnız gerektiğinde açılır; standart kullanıcı onu kapatamaz.
 package shade
 
 import (

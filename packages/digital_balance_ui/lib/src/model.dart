@@ -58,10 +58,10 @@ enum BalanceAction {
   warn,
   lock,
 
-  /// Ekran karartılır (5.2).
+  /// Ekran karartılır.
   dim,
 
-  /// Bilgisayar uyur (5.2).
+  /// Bilgisayar uyur.
   sleep;
 
   static BalanceAction parse(Object? v) =>
@@ -99,7 +99,7 @@ class BalanceRule {
   final Duration? used;
 
   /// Pazartesiden başlayarak günlerin kendi süresi, 0 ise [minutes] geçer; boş: bütün günler aynı
-  /// (5.6.3).
+  ///.
   final List<int> dayMinutes;
 
   /// Bugünün sınırı, ek süresiz; null: 5.6.3 öncesi bilgisayar.
@@ -116,7 +116,7 @@ class BalanceRule {
   final int minutes;
   final BalanceAction action;
 
-  /// Doluysa kural günlük sınır değil, kullanım saatleridir (5.4); [minutes] 0'dır.
+  /// Doluysa kural günlük sınır değil, kullanım saatleridir; [minutes] 0'dır.
   final List<BalanceWindow> windows;
   bool get isHours => windows.isNotEmpty;
 
@@ -179,7 +179,7 @@ class BalanceRule {
   }
 }
 
-/// Tatil; [first] ve [last] dahil. O günlerde hafta sonunun kuralları geçer (5.6.3).
+/// Tatil; [first] ve [last] dahil. O günlerde hafta sonunun kuralları geçer.
 class BalanceHoliday {
   const BalanceHoliday(this.first, this.last);
   final DateTime first, last;
@@ -251,25 +251,25 @@ enum BalanceReason {
   dayOff,
   skipped,
 
-  /// Kararan ekranda "Ben kullanıyorum" dendi (5.6.1).
+  /// Kararan ekranda "Ben kullanıyorum" dendi.
   parent,
 
-  /// Telefondan ara verildi (5.6.7).
+  /// Telefondan ara verildi.
   paused,
 
-  /// Öndeki uygulama hesapta kapalı (5.6.8).
+  /// Öndeki uygulama hesapta kapalı.
   blocked,
 
-  /// Ödev saati; öndeki uygulama ders değil (5.6.11).
+  /// Ödev saati; öndeki uygulama ders değil.
   homework,
 
-  /// Zorunlu mola sürüyor (5.6.13).
+  /// Zorunlu mola sürüyor.
   rest,
   hours,
   limit,
 }
 
-/// Bilgisayarda şu an geçerli olan kural (5.4); uygulanan da odur.
+/// Bilgisayarda şu an geçerli olan kural; uygulanan da odur.
 class BalanceNow {
   const BalanceNow({
     required this.reason,
@@ -330,7 +330,7 @@ class BalanceRequest {
 }
 
 /// Sınır konabilen uygulama ve bugünkü süresi.
-/// Uygulama kategorisi (5.6.10); süresi ortak olabilir.
+/// Uygulama kategorisi; süresi ortak olabilir.
 enum BalanceCategory {
   game,
   video,
@@ -372,7 +372,7 @@ class BalanceApp {
 Duration _seconds(Object? v) =>
     v is int && v > 0 ? Duration(seconds: v) : Duration.zero;
 
-/// Uygulamanın listedeki yeri (5.6.8).
+/// Uygulamanın listedeki yeri.
 enum BalanceAppRule { allow, block }
 
 /// Listede olmayan uygulama açılır mı; engellenenler hep kapalıdır.
@@ -382,18 +382,18 @@ enum BalanceGateMode {
   /// Açılmaz.
   allow,
 
-  /// Yalnız bu seçilmeden önce bilgisayarda olanlar açılır (5.6.9).
+  /// Yalnız bu seçilmeden önce bilgisayarda olanlar açılır.
   approve,
 }
 
-/// Bir uygulama için bekleyen izin isteği (5.6.9).
+/// Bir uygulama için bekleyen izin isteği.
 class BalanceAppRequest {
   const BalanceAppRequest({required this.id, required this.app});
   final int id;
   final BalanceApp app;
 }
 
-/// Yalnız ders uygulamalarının açıldığı saatler (5.6.11).
+/// Yalnız ders uygulamalarının açıldığı saatler.
 class BalanceHomework {
   const BalanceHomework({
     this.windows = const [],
@@ -423,7 +423,7 @@ class BalanceHomework {
 /// Görevin bugünkü durumu; null: yapılmadı.
 enum BalanceTaskState { waiting, done, denied }
 
-/// Bitince süre kazandıran görev (5.6.14).
+/// Bitince süre kazandıran görev.
 class BalanceTask {
   const BalanceTask({
     this.id = 0,
@@ -466,7 +466,7 @@ class BalanceTask {
         ];
 }
 
-/// Mola ve göz dinlendirme (5.6.13).
+/// Mola ve göz dinlendirme.
 class BalanceBreaks {
   const BalanceBreaks({
     this.eyes = false,
@@ -501,7 +501,7 @@ class BalanceBreaks {
   };
 }
 
-/// Hesapta açılabilen uygulamalar (5.6.8).
+/// Hesapta açılabilen uygulamalar.
 class BalanceGate {
   const BalanceGate({
     this.mode = BalanceGateMode.open,
@@ -556,7 +556,7 @@ class BalanceGate {
         );
 }
 
-/// Ortak hesapta süre ne zaman işler (5.6.2).
+/// Ortak hesapta süre ne zaman işler.
 enum BalanceChild {
   /// Kim kullanırsa kullansın.
   always,
@@ -627,7 +627,7 @@ class BalanceAccount {
   /// null: hesap ortak değil ya da 5.6.2 öncesi bilgisayar.
   final BalanceChild? child;
 
-  /// Çocuk profili (5.6.4); Windows hesabı değildir, [name] çocuğun adıdır.
+  /// Çocuk profili; Windows hesabı değildir, [name] çocuğun adıdır.
   final bool kid;
 
   /// Profilin yaş aralığı ("5-7"); boş: belirtilmedi.
@@ -638,11 +638,11 @@ class BalanceAccount {
   final String? profile;
   bool get hasProfile => profile?.isNotEmpty ?? false;
 
-  /// Başkasının hesabı (5.6.5): bilgisayarda Yönetici Modu kapalıyken yalnız adı ve
+  /// Başkasının hesabı: bilgisayarda Yönetici Modu kapalıyken yalnız adı ve
   /// türü gelir; kullanımı ve kuralları gelmez.
   final bool private;
 
-  /// Telefondan ara verildi: ekran kararık, süre işlemiyor (5.6.7).
+  /// Telefondan ara verildi: ekran kararık, süre işlemiyor.
   final bool paused;
 
   /// null: 5.6.8 öncesi bilgisayar.
@@ -723,7 +723,7 @@ class BalanceAccount {
   };
 }
 
-/// Ebeveyn parolasının durumu (5.6.1).
+/// Ebeveyn parolasının durumu.
 class BalanceParent {
   const BalanceParent({
     this.set = false,
@@ -750,7 +750,7 @@ class BalanceParent {
         );
 }
 
-/// Sınırın aşılabileceği bir yol (5.6.6); [kind]: `admin`, `uac` ya da `unlimited`.
+/// Sınırın aşılabileceği bir yol; [kind]: `admin`, `uac` ya da `unlimited`.
 class BalanceDoor {
   const BalanceDoor(this.kind, [this.account]);
   final String kind;
@@ -758,7 +758,7 @@ class BalanceDoor {
 }
 
 /// Bilgisayardaki hesaplar ve hepsine ortak ebeveyn parolası.
-/// Haftalık özetin bir günü (5.6.12).
+/// Haftalık özetin bir günü.
 class BalanceDay {
   const BalanceDay({
     required this.day,
@@ -786,7 +786,7 @@ class BalanceDay {
   };
 }
 
-/// Yedi günün özeti (5.6.12).
+/// Yedi günün özeti.
 class BalanceWeek {
   const BalanceWeek({
     required this.days,
@@ -835,6 +835,15 @@ class BalanceWeek {
   }
 }
 
+/// Çalışmayan motor. [state]: `absent` (kurulu değil), `stopped` ya da `update`.
+class BalanceEngine {
+  const BalanceEngine(this.state, {this.limits = false});
+  final String state;
+
+  /// Bu bilgisayarda konmuş sınırlar var; motor kurulup çalışana dek uygulanmaz.
+  final bool limits;
+}
+
 class BalanceList extends UnmodifiableListView<BalanceAccount> {
   BalanceList(
     super.accounts, {
@@ -844,16 +853,20 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.quickKey,
     this.categorized,
     this.hasWeek = false,
+    this.engine,
   });
 
-  /// Bilgisayar haftalık özet verebiliyor (5.6.12).
+  /// Motor çalışmıyor; hesaplar boştur. null: çalışıyor.
+  final BalanceEngine? engine;
+
+  /// Bilgisayar haftalık özet verebiliyor.
   final bool hasWeek;
 
   /// Kategorisi elle seçilen uygulamalar; kategorisi null olan: hiçbiri. null: 5.6.10 öncesi
   /// bilgisayar, kategori yok.
   final List<BalanceApp>? categorized;
 
-  /// Bu kumandanın hızlı işlem anahtarı bilgisayarda kayıtlı (5.6.7); null: hızlı işlem yok.
+  /// Bu kumandanın hızlı işlem anahtarı bilgisayarda kayıtlı; null: hızlı işlem yok.
   final bool? quickKey;
 
   /// Sınırın aşılabileceği açık kapılar; null: 5.6.6 öncesi bilgisayar ya da Yönetici Modu kapalı.
@@ -886,6 +899,11 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
         _ => null,
       },
       hasWeek: m['week'] == true,
+      engine: switch (m['engine']) {
+        {'state': final String state} && final Map<Object?, Object?> e =>
+          BalanceEngine(state, limits: e['limits'] == true),
+        _ => null,
+      },
       categorized: switch (m['categories']) {
         final List<Object?> l => [for (final x in l) ?BalanceApp.fromJson(x)],
         _ => null,
@@ -911,7 +929,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
   }
 }
 
-/// Telefondan hızlı işlem (5.6.7).
+/// Telefondan hızlı işlem.
 class BalanceQuick {
   const BalanceQuick._(this.op, this.sid, this.minutes);
   const BalanceQuick.pause(String sid, bool on)

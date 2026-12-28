@@ -4,7 +4,7 @@ import '../l10n.dart';
 import '../model.dart';
 import '../widgets.dart';
 
-/// Koruma rehberi (5.6.6): sınırın aşılabileceği açık kapılar ve kapatma adımları.
+/// Koruma rehberi: sınırın aşılabileceği açık kapılar ve kapatma adımları.
 /// Adımları ebeveyn uygular; uygulama Windows ayarı değiştirmez.
 class ProtectionPage extends StatelessWidget {
   const ProtectionPage({super.key, required this.doors});

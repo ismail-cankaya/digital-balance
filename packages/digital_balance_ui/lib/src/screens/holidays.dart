@@ -8,7 +8,7 @@ import '../model.dart';
 import '../state.dart';
 import '../widgets.dart';
 
-/// Tatiller (5.6.3); bilgisayardaki bütün hesaplara ortaktır.
+/// Tatiller; bilgisayardaki bütün hesaplara ortaktır.
 class HolidayGroup extends ConsumerStatefulWidget {
   const HolidayGroup({super.key, required this.host, required this.holidays});
   final BalanceHost host;

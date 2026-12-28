@@ -15,7 +15,7 @@ import (
 	"digitalbalance/internal/protocol"
 )
 
-// BalanceOps, süre sınırının oturumdaki işleridir (ADR-0068).
+// BalanceOps, süre sınırının oturumdaki işleridir.
 type BalanceOps interface {
 	// Idle, son tuş ya da fare hareketinden beri geçen süredir.
 	Idle() time.Duration

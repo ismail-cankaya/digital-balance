@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// Koruma (5.6.6, ADR-0075): hizmetin kapalı kaldığı süre, sonradan açılan hesaplar ve sınırın
+// Koruma: hizmetin kapalı kaldığı süre, sonradan açılan hesaplar ve sınırın
 // aşılabileceği açık kapılar.
 
 const (

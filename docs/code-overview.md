@@ -1,0 +1,34 @@
+# Kod açıklaması
+
+## Özet
+
+Windows hizmeti (`digitalbalance.exe run`, SYSTEM) süreleri sayar ve sınırları uygular. Aynı dosya, hizmetin başlattığı iki süreç daha olur: kullanıcının oturumundaki yardımcı (`session`) ve ekranı karartan süreç (`shade`). Uzaktan kontrolün servisi yerel kanaldan bağlanır (köprü).
+
+Bir isteğin yolu: telefon → uzaktan kontrol (şifre, yetki) → `win` kanalı → `api` → `balance` → `db`. Bir sınırın yolu: `balance` her saniye oturumdaki yardımcıya dokunma ve öndeki uygulamayı sorar, süre dolunca `shade`, kilit ya da uyku ister.
+
+Sınama: `sh scripts/test.sh`. Derleme: `sh scripts/release.sh`.
+
+## Ayrıntı
+
+| Yer | Sorumluluğu |
+|---|---|
+| `contract` | Zarf, metot ve hata adları, `vectors/messages.json` |
+| `internal/api` | İstekleri yanıtlar, yetkiye ayrıca bakar, olayları sıraya koyar; köprü iki dakika yoksa sayacı durdurur |
+| `internal/balance` | `engine.go` sayaç ve kararlar; `store.go` şema; `schedule.go` saatler ve öncelik; `kid.go` profiller; `gate.go`, `newapp.go` izinli uygulamalar; `category.go`, `homework.go`, `breaks.go`, `tasks.go`, `week.go`, `holiday.go`; `guard.go` açık kapılar; `quick.go` ara ver ve süre ver; `import.go` eski verinin taşınması; `fake.go` deneme motorunun sahte Windows'u |
+| `internal/win` | Hizmet, kurma ve kaldırma, yerel kanal |
+| `internal/helper`, `internal/shade` | Oturumdaki yardımcı; uyarı pencereleri ve karartma ekranı |
+| `internal/session`, `ipc`, `protocol` | Yardımcı süreçleri başlatma ve onlarla konuşma |
+| `internal/apps`, `winlist` | Uygulamayı tanıma |
+| `internal/power`, `secdir`, `db`, `lang`, `logging`, `authz` | Uyku; klasör izinleri; SQLite; ekrandaki dil; günlük; parola yanıtları |
+| `packages/digital_balance_ui` | `model.dart` yanıtlar ve istekler; `host.dart` uygulamadan istenenler; `setup.dart` kurma kartı; `state.dart` riverpod; `screens/` sayfalar |
+| `packages/digital_balance_phone` | `ChildMode` kararlar (Android'siz, sınanır); `ChildModeHost` erişilebilirlik olayları; `ChildCover` örtü; `ExitActivity` parmak iziyle çıkış; `ChildModeApp` uygulamadan istenenler |
+
+`model.dart` içindeki "5.6.10 öncesi bilgisayar" gibi sürümler uzaktan kontrolündür: telefon, motoru kendi içinde taşıyan eski bilgisayarları da yönetir.
+
+Bilinen sınırlar: Windows yöneticisi olan kişi hizmeti durdurabilir. `session`, `ipc`, `secdir`, `power`, `apps`, `winlist` ve `protocol` uzaktan kontroldekinin kopyasıdır ([ADR-0001](adr/0001-separate-repository.md)).
+
+## Değişiklik geçmişi
+
+| Sürüm | Değişiklik |
+|---|---|
+| 1.0.0 | Uzaktan kontrol 6.4.3'ten ayrıldı |

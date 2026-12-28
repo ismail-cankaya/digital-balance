@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// Tatiller (5.6.3, ADR-0072). Tatil günü hafta sonu gibi sayılır; bütün hesaplara ortaktır.
+// Tatiller. Tatil günü hafta sonu gibi sayılır; bütün hesaplara ortaktır.
 
 const (
 	maxHolidays = 20

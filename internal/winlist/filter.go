@@ -1,4 +1,4 @@
-// Package winlist, oturumdaki açık pencereleri listeler, öne getirir ve kapatır (ADR-0037).
+// Package winlist, oturumdaki açık pencereleri listeler, öne getirir ve kapatır.
 package winlist
 
 import (

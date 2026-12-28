@@ -133,7 +133,7 @@ type account struct {
 	asks   map[int64]Ask    // kuralın sayılan gündeki son isteği
 	reply  *Notice          // henüz gösterilmemiş yanıt
 	exempt []App            // sınıra sayılmayan uygulamalar
-	shared bool             // çocuk da kullanıyor: süre dolunca ekran parolayla açılır (ADR-0070)
+	shared bool             // çocuk da kullanıyor: süre dolunca ekran parolayla açılır
 	child  ChildMode
 
 	kid          bool   // çocuk profili; Windows hesabı değil

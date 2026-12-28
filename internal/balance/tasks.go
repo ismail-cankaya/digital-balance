@@ -9,7 +9,7 @@ import (
 	"unicode/utf8"
 )
 
-// Görevler ve kazanılan süre (5.6.14, ADR-0083): ebeveyn görev ve süresini yazar, çocuk bitirince
+// Görevler ve kazanılan süre: ebeveyn görev ve süresini yazar, çocuk bitirince
 // bildirir, süre ebeveyn onaylayınca bugünün sınırına eklenir.
 
 const (

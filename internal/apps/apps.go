@@ -1,5 +1,5 @@
-// Package apps, PC'de yüklü uygulama ve oyunları listeler, simgelerini alır ve açar
-// (ADR-0037). Kumanda yalnız listedeki kimliği gönderir; yol ya da argüman kabul edilmez.
+// Package apps, PC'de yüklü uygulama ve oyunları listeler, simgelerini alır ve açar.
+// Kumanda yalnız listedeki kimliği gönderir; yol ya da argüman kabul edilmez.
 package apps
 
 import (

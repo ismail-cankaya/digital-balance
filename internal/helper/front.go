@@ -12,14 +12,14 @@ import (
 	"digitalbalance/internal/winlist"
 )
 
-// FrontApp, süre sınırında bir uygulamanın kimliğidir (ADR-0068). Keys[0] sürenin yazıldığı addır;
+// FrontApp, süre sınırında bir uygulamanın kimliğidir. Keys[0] sürenin yazıldığı addır;
 // ötekiler aynı uygulamanın başka yollardan tanınan adlarıdır.
 type FrontApp struct {
 	Keys []string `json:"keys"`
 	Name string   `json:"name"`
 	// Shade: öndeki, karartma penceresinin kendisi (parola yazılıyor); altındaki uygulama sürer.
 	Shade bool `json:"-"`
-	// System: Windows'un ya da bu programın kendi dosyası (ADR-0077).
+	// System: Windows'un ya da bu programın kendi dosyası.
 	System bool `json:"system,omitempty"`
 }
 

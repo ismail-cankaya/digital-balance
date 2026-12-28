@@ -1131,7 +1131,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get weekOffHint =>
-      'Bilgisayar açıkken Uzaktan Kontrol hizmeti çalışmadı. O sıradaki kullanım bu özette yok';
+      'Bilgisayar açıkken Dijital denge hizmeti çalışmadı. O sıradaki kullanım bu özette yok';
 
   @override
   String get weekDays => 'Günler';
@@ -1330,4 +1330,196 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get allBalanceNoneHint => 'Süre koymak için dokunun';
+
+  @override
+  String get balanceSetupName => 'Dijital denge';
+
+  @override
+  String get setupAbsent => 'Dijital denge bu bilgisayarda kurulu değil';
+
+  @override
+  String get setupAbsentHint =>
+      'Süre sınırlarını bu bilgisayarda uygular. Yalnız sınır konacak bilgisayara kurun.';
+
+  @override
+  String get setupWaiting =>
+      'Önceki sınırlar şu anda uygulanmıyor. Kurunca ayarlar, profiller ve süreler olduğu gibi taşınır.';
+
+  @override
+  String get setupStopped =>
+      'Dijital denge çalışmıyor; sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.';
+
+  @override
+  String get setupMismatch =>
+      'Dijital denge ile uygulamanın sürümleri uyuşmuyor; sınırlar uygulanmıyor. İkisini de güncelleyin.';
+
+  @override
+  String get setupInstallTitle => 'Dijital denge kurulsun mu?';
+
+  @override
+  String get setupUpdateTitle => 'Dijital denge güncellensin mi?';
+
+  @override
+  String setupInstallBody(String version) {
+    return 'Sürüm $version GitHub\'dan indirilir, doğrulanır ve kurulur. Windows yönetici onayı sorar.';
+  }
+
+  @override
+  String get setupInstallEffect =>
+      'Kurmak yeni sınır koymaz; önceden konmuş sınırlar varsa yeniden uygulanır.';
+
+  @override
+  String get setupUpdateKeeps => 'Sınırlar ve süreler kalır.';
+
+  @override
+  String get setupInstall => 'Kur';
+
+  @override
+  String get setupUpdate => 'Güncelle';
+
+  @override
+  String get setupInstalling => 'Kuruluyor…';
+
+  @override
+  String setupDownloading(int percent) {
+    return 'İndiriliyor: %$percent';
+  }
+
+  @override
+  String setupNewVersion(String version) {
+    return 'Yeni sürüm var: $version';
+  }
+
+  @override
+  String setupOldVersion(String version) {
+    return 'Kurulu sürüm $version. Güncellerken sınırlar kalır.';
+  }
+
+  @override
+  String get setupRemove => 'Dijital dengeyi bu bilgisayardan kaldır';
+
+  @override
+  String get setupRemoveHint => 'Uygulama kurulu kalır';
+
+  @override
+  String get setupRemoveTitle => 'Dijital denge kaldırılsın mı?';
+
+  @override
+  String get setupRemoveBody =>
+      'Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir. Ebeveyn parolası kalır.';
+
+  @override
+  String get setupRemoveYes => 'Kaldır';
+
+  @override
+  String get setupRemoveFailed => 'Dijital denge kaldırılamadı';
+
+  @override
+  String get setupCancelled => 'Onay verilmedi; bir şey değişmedi.';
+
+  @override
+  String get setupOffline => 'İndirilemedi. İnternet bağlantısını denetleyin.';
+
+  @override
+  String get setupMissing => 'Bu sürüm indirme sayfasında bulunamadı.';
+
+  @override
+  String get setupUntrusted => 'İnen dosya beklenen dosya değil; kurulmadı.';
+
+  @override
+  String get setupBusy => 'Başka bir kurulum sürüyor.';
+
+  @override
+  String get setupFailed => 'Kurulamadı.';
+
+  @override
+  String get phoneChildTitle => 'Çocuk modu';
+
+  @override
+  String get phoneChildHint =>
+      'Telefonu çocuğa verirken yalnız seçtiğiniz uygulamalar açılır';
+
+  @override
+  String get phoneChildIntro =>
+      'Açınca yalnız seçtiğiniz uygulamalar ve telefon (aramalar, acil arama) kullanılabilir. Çıkmak için parola gerekir.';
+
+  @override
+  String get phoneChildNeedAccess => 'Erişilebilirlik izni gerekiyor';
+
+  @override
+  String get phoneChildAccessWhy =>
+      'Öndeki uygulamanın adını görüp izinli olmayanı kapatmak için';
+
+  @override
+  String get phoneChildNeedPassword => 'Önce çocuk modu parolası belirleyin';
+
+  @override
+  String get phoneChildNeedApps => 'En az bir uygulama seçin';
+
+  @override
+  String get phoneChildApps => 'İzinli uygulamalar';
+
+  @override
+  String phoneChildAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uygulama',
+      zero: 'Seçilmedi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneChildTime => 'Süre';
+
+  @override
+  String get phoneChildTimeHint =>
+      'Yalnız ekran açıkken işler; bitince uygulamalar kapanır';
+
+  @override
+  String get phoneChildNoLimit => 'Sınırsız';
+
+  @override
+  String get phoneChildPassword => 'Çocuk modu parolası';
+
+  @override
+  String get phoneChildPasswordSet => 'Belirlendi; değiştirmek için dokunun';
+
+  @override
+  String get phoneChildPasswordNone => 'Belirlenmedi';
+
+  @override
+  String get phoneChildPasswordRule =>
+      '4–12 rakam. Telefonun ekran kilidinden farklı seçin.';
+
+  @override
+  String get phoneChildPasswordAgain => 'Parola yeniden';
+
+  @override
+  String get phoneChildPasswordMismatch => 'Parolalar aynı değil';
+
+  @override
+  String get phoneChildFinger => 'Parmak iziyle de çıkılsın';
+
+  @override
+  String get phoneChildFingerHint =>
+      'Telefonda çocuğun parmak izi kayıtlıysa açmayın';
+
+  @override
+  String get phoneChildStart => 'Çocuk modunu başlat';
+
+  @override
+  String get phoneChildLimits =>
+      'Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol\'ün erişilebilirlik iznini kapatın. Bu yolu bilen bir çocuk da kullanabilir; mod kesin bir kilit değildir.';
+
+  @override
+  String get phoneChildGrant => 'Ver';
+
+  @override
+  String get phoneChildSearch => 'Uygulama veya pencere ara';
+
+  @override
+  String get phoneChildError =>
+      'Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.';
 }

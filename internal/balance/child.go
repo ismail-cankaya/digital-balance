@@ -1,6 +1,6 @@
 package balance
 
-// "Şimdi çocuk kullanıyor" (5.6.2, ADR-0071). Ortak hesapta ebeveynin süresi sayılmasın istenirse
+// "Şimdi çocuk kullanıyor". Ortak hesapta ebeveynin süresi sayılmasın istenirse
 // süre yalnız çocuk kullanırken işler. Açmak kısıttır, herkes yapabilir; kapatmak parola ister.
 
 // ChildMode, ortak hesapta sürenin ne zaman işlediğidir.

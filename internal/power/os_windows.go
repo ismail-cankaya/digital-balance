@@ -56,7 +56,7 @@ func enableShutdownPrivilege() error {
 // FORCE_OTHERS (uygulamaları zorla kapatma) olmadan reddeder.
 // InitiateSystemShutdownExW gecikmede Windows uyarısını gösterir,
 // AbortSystemShutdownW ile iptal edilir; zorlamasızken kaydedilmemiş işi olan
-// uygulama kapatmayı bekletebilir (ADR-0021).
+// uygulama kapatmayı bekletebilir.
 func systemShutdownArgs(restart bool, delay time.Duration, force bool) (timeout uint32, forceApps, reboot uintptr) {
 	timeout = uint32(delay / time.Second)
 	if force {

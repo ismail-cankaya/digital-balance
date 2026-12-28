@@ -32,7 +32,7 @@ type ShadeReply struct {
 	Seconds int    `json:"seconds"`
 }
 
-// shadePad, kararan ekranın parola kutusudur (ADR-0070). Yazılan yalnız bellektedir ve
+// shadePad, kararan ekranın parola kutusudur. Yazılan yalnız bellektedir ve
 // gönderilince silinir.
 type shadePad struct {
 	mu    sync.Mutex

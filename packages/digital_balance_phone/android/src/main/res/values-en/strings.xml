@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="child_title">Child mode</string>
+    <string name="child_hint">These apps are open</string>
+    <string name="child_left">%1$d min left</string>
+    <string name="child_time_up">Time is up. Give the phone to a grown-up.</string>
+    <string name="child_phone">Phone</string>
+    <string name="child_exit">Leave child mode</string>
+    <string name="child_exit_title">Leave child mode</string>
+    <string name="child_enter">Child mode password</string>
+    <string name="child_wrong">Wrong password. %1$d attempts left</string>
+    <string name="child_wait">Too many attempts. Wait %1$d min</string>
+    <string name="child_failed">Couldn\'t check the password, try again</string>
+    <string name="child_delete">Delete</string>
+    <string name="child_ok">OK</string>
+    <string name="child_finger">Fingerprint</string>
+    <string name="child_back">Back</string>
+</resources>

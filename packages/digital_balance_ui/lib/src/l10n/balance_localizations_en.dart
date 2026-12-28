@@ -1144,7 +1144,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get weekOffHint =>
-      'The Remote Control service wasn\'t running while the computer was on. Usage during that time isn\'t in this summary';
+      'The Digital balance service wasn\'t running while the computer was on. Usage during that time isn\'t in this summary';
 
   @override
   String get weekDays => 'Days';
@@ -1349,4 +1349,199 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get allBalanceNoneHint => 'Tap to set time';
+
+  @override
+  String get balanceSetupName => 'Digital balance';
+
+  @override
+  String get setupAbsent => 'Digital balance isn\'t installed on this computer';
+
+  @override
+  String get setupAbsentHint =>
+      'Applies time limits on this computer. Install it only on the computer you want to limit.';
+
+  @override
+  String get setupWaiting =>
+      'The earlier limits aren\'t applied right now. Installing moves the settings, profiles and times as they are.';
+
+  @override
+  String get setupStopped =>
+      'Digital balance isn\'t running; limits aren\'t applied. Restart the computer.';
+
+  @override
+  String get setupMismatch =>
+      'Digital balance and the app have incompatible versions; limits aren\'t applied. Update both.';
+
+  @override
+  String get setupInstallTitle => 'Install Digital balance?';
+
+  @override
+  String get setupUpdateTitle => 'Update Digital balance?';
+
+  @override
+  String setupInstallBody(String version) {
+    return 'Version $version is downloaded from GitHub, verified and installed. Windows asks for administrator approval.';
+  }
+
+  @override
+  String get setupInstallEffect =>
+      'Installing doesn\'t add new limits; any earlier limits are applied again.';
+
+  @override
+  String get setupUpdateKeeps => 'Limits and times stay.';
+
+  @override
+  String get setupInstall => 'Install';
+
+  @override
+  String get setupUpdate => 'Update';
+
+  @override
+  String get setupInstalling => 'Installing…';
+
+  @override
+  String setupDownloading(int percent) {
+    return 'Downloading: $percent%';
+  }
+
+  @override
+  String setupNewVersion(String version) {
+    return 'New version available: $version';
+  }
+
+  @override
+  String setupOldVersion(String version) {
+    return 'Installed version $version. Limits stay when you update.';
+  }
+
+  @override
+  String get setupRemove => 'Remove Digital balance from this computer';
+
+  @override
+  String get setupRemoveHint => 'The app stays installed';
+
+  @override
+  String get setupRemoveTitle => 'Remove Digital balance?';
+
+  @override
+  String get setupRemoveBody =>
+      'Limits, profiles and usage times on this computer are deleted. The parent password stays.';
+
+  @override
+  String get setupRemoveYes => 'Remove';
+
+  @override
+  String get setupRemoveFailed => 'Couldn\'t remove Digital balance';
+
+  @override
+  String get setupCancelled => 'Not approved; nothing changed.';
+
+  @override
+  String get setupOffline =>
+      'Couldn\'t download. Check the internet connection.';
+
+  @override
+  String get setupMissing => 'This version wasn\'t found on the download page.';
+
+  @override
+  String get setupUntrusted =>
+      'The downloaded file isn\'t the expected one; it wasn\'t installed.';
+
+  @override
+  String get setupBusy => 'Another installation is in progress.';
+
+  @override
+  String get setupFailed => 'Couldn\'t install.';
+
+  @override
+  String get phoneChildTitle => 'Child mode';
+
+  @override
+  String get phoneChildHint =>
+      'Only the apps you choose open when you hand the phone to a child';
+
+  @override
+  String get phoneChildIntro =>
+      'Once on, only the apps you choose and the phone (calls, emergency calls) can be used. A password is needed to leave.';
+
+  @override
+  String get phoneChildNeedAccess => 'Accessibility permission is needed';
+
+  @override
+  String get phoneChildAccessWhy =>
+      'To see the name of the app in front and close it if it isn\'t allowed';
+
+  @override
+  String get phoneChildNeedPassword => 'Set a child mode password first';
+
+  @override
+  String get phoneChildNeedApps => 'Choose at least one app';
+
+  @override
+  String get phoneChildApps => 'Allowed apps';
+
+  @override
+  String phoneChildAppsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count apps',
+      one: '1 app',
+      zero: 'None chosen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneChildTime => 'Time';
+
+  @override
+  String get phoneChildTimeHint =>
+      'Only runs while the screen is on; apps close when it ends';
+
+  @override
+  String get phoneChildNoLimit => 'Unlimited';
+
+  @override
+  String get phoneChildPassword => 'Child mode password';
+
+  @override
+  String get phoneChildPasswordSet => 'Set; tap to change';
+
+  @override
+  String get phoneChildPasswordNone => 'Not set';
+
+  @override
+  String get phoneChildPasswordRule =>
+      '4–12 digits. Choose something different from the phone\'s screen lock.';
+
+  @override
+  String get phoneChildPasswordAgain => 'Password again';
+
+  @override
+  String get phoneChildPasswordMismatch => 'The passwords don\'t match';
+
+  @override
+  String get phoneChildFinger => 'Allow leaving with a fingerprint too';
+
+  @override
+  String get phoneChildFingerHint =>
+      'Don\'t turn this on if the child\'s fingerprint is registered on the phone';
+
+  @override
+  String get phoneChildStart => 'Start child mode';
+
+  @override
+  String get phoneChildLimits =>
+      'If you forget the password, start the phone in safe mode and turn off Remote Control\'s accessibility permission. A child who knows this can do it too; the mode isn\'t an unbreakable lock.';
+
+  @override
+  String get phoneChildGrant => 'Grant';
+
+  @override
+  String get phoneChildSearch => 'Search apps or windows';
+
+  @override
+  String get phoneChildError =>
+      'Something went wrong. Try again; if it keeps happening, restart the app.';
 }

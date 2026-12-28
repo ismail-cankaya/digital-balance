@@ -9,8 +9,8 @@ import (
 	"digitalbalance/internal/protocol"
 )
 
-// WithLanguage, language.set isteğiyle bundan sonra açılan yazıların dilini değiştirir
-// (ADR-0093); kalanını next'e verir.
+// WithLanguage, language.set isteğiyle bundan sonra açılan yazıların dilini değiştirir;
+// kalanını next'e verir.
 func WithLanguage(next ipc.Handler) ipc.Handler {
 	return func(ctx context.Context, method string, params json.RawMessage) (any, *protocol.Error) {
 		if method != "language.set" {

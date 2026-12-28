@@ -1,4 +1,4 @@
-// Package db, ajanın SQLite veritabanıdır (ADR-0064). Şema numarası modül başınadır: her
+// Package db, ajanın SQLite veritabanıdır. Şema numarası modül başınadır: her
 // modül yalnız kendi tablolarını kurar ve yükseltir.
 package db
 

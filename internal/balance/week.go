@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// Haftalık özet (5.6.12, ADR-0081): yedi günün kullanımı, ek süreleri ve servisin kapalı kaldığı
+// Haftalık özet: yedi günün kullanımı, ek süreleri ve servisin kapalı kaldığı
 // süre. Yeni bir şey izlenmez; süre sınırının tuttuğu kayıtlardan çıkarılır.
 
 const (

@@ -88,7 +88,7 @@ func TestScheduleRecordsPendingAndMessage(t *testing.T) {
 	if !at.Equal(t0.Add(30 * time.Second)) {
 		t.Errorf("at = %v", at)
 	}
-	want := shutdownCall{false, 30 * time.Second, false, "Uzaktan Kontrol: Telefon tarafından kapatma istendi"}
+	want := shutdownCall{false, 30 * time.Second, false, "Dijital denge: Telefon tarafından kapatma istendi"}
 	if len(os.shutdowns) != 1 || os.shutdowns[0] != want {
 		t.Fatalf("shutdowns = %+v", os.shutdowns)
 	}
@@ -99,7 +99,7 @@ func TestScheduleRecordsPendingAndMessage(t *testing.T) {
 	if _, err := c.Schedule(ActionRestart, 0, false, "Telefon"); err != nil {
 		t.Fatal(err)
 	}
-	if got := os.shutdowns[1]; !got.restart || got.message != "Uzaktan Kontrol: Telefon tarafından yeniden başlatma istendi" {
+	if got := os.shutdowns[1]; !got.restart || got.message != "Dijital denge: Telefon tarafından yeniden başlatma istendi" {
 		t.Errorf("restart call = %+v", got)
 	}
 }

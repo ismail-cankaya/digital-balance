@@ -7,7 +7,7 @@ import '../widgets.dart';
 
 enum _Mode { same, week, each }
 
-/// Sınırın günlere göre süresi (5.6.3): her gün aynı, hafta içi ve hafta sonu ya da her güne ayrı.
+/// Sınırın günlere göre süresi: her gün aynı, hafta içi ve hafta sonu ya da her güne ayrı.
 /// 0: o gün sınır yok.
 class DayLimits {
   DayLimits.of(BalanceRule? rule, int fallback)

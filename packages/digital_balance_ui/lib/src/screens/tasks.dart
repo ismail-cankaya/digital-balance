@@ -34,7 +34,7 @@ String balanceTaskText(
   ].nonNulls.join(' · ');
 }
 
-/// Görevler ve kazanılan süre (5.6.14).
+/// Görevler ve kazanılan süre.
 class TasksPage extends ConsumerStatefulWidget {
   const TasksPage({super.key, required this.host, required this.sid});
   final BalanceHost host;
