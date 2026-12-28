@@ -47,7 +47,7 @@ func TestExtraTime(t *testing.T) {
 	if err := r.Ask(kid, id); err != nil || r.rule().Ask.ID != q.ID || r.count(EventAsk) != 1 {
 		t.Fatal("ikinci istek açıldı", err)
 	}
-	for _, m := range []int{-15, 5, 45, 1440} {
+	for _, m := range []int{-15, MaxExtra + 1} {
 		if err := r.Answer(kid, id, q.ID, m); !errors.Is(err, ErrInvalid) {
 			t.Errorf("%d dakika: %v", m, err)
 		}

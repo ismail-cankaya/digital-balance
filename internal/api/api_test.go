@@ -234,6 +234,12 @@ func TestVectors(t *testing.T) {
 		if err := json.Unmarshal(res, &got); err != nil {
 			t.Fatal(err)
 		}
+		if m, ok := got.(map[string]any); ok && m["accounts"] != nil { // 1.1: örneklerden sonra eklendi
+			if m["giveMax"] != float64(balance.MaxExtra) {
+				t.Errorf("%d %s giveMax %v", i, x.Method, m["giveMax"])
+			}
+			delete(m, "giveMax")
+		}
 		if got = strip(got, ""); !reflect.DeepEqual(got, x.Result) {
 			a, _ := json.Marshal(got)
 			b, _ := json.Marshal(x.Result)

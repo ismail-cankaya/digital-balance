@@ -1,9 +1,6 @@
 package balance
 
-import (
-	"slices"
-	"time"
-)
+import "time"
 
 // Ek süre isteğinin durumu.
 const (
@@ -15,8 +12,8 @@ const (
 // askAgain: yanıttan sonra yeni istek için geçmesi gereken süre.
 const askAgain = 5 * time.Minute
 
-// extraMinutes verilebilecek ek sürelerdir; 0 reddetmektir.
-var extraMinutes = []int{0, 15, 30, 60}
+// MaxExtra bir kerede verilebilecek en uzun ek süredir, dakika. Ek süre yalnız o gün geçerlidir.
+const MaxExtra = 24 * 60
 
 // Ask, bir kuralın bugünkü ek süre isteğidir.
 type Ask struct {
@@ -108,10 +105,10 @@ func (e *Engine) Ask(sid string, rule int64) error {
 	return err
 }
 
-// Answer isteği yanıtlar: minutes 0 reddeder; 15, 30 ya da 60 o andan sonra o kadar süre verir.
+// Answer isteği yanıtlar: minutes 0 reddeder; MaxExtra'ya kadar olanı o andan sonra o kadar süre verir.
 // Aynı isteğe ikinci yanıt ve gününden sonra gelen yanıt ErrAnswered döner.
 func (e *Engine) Answer(sid string, rule, ask int64, minutes int) error {
-	if !slices.Contains(extraMinutes, minutes) {
+	if minutes < 0 || minutes > MaxExtra {
 		return ErrInvalid
 	}
 	err := e.change(sid, rule, func(a *account, r *Rule) error {

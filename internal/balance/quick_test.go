@@ -67,7 +67,7 @@ func TestGive(t *testing.T) {
 	if r.shade == nil {
 		t.Fatal("süre dolmalı")
 	}
-	for name, err := range map[string]error{"0 dakika": r.Give(kid, 0, 0), "20 dakika": r.Give(kid, 0, 20)} {
+	for name, err := range map[string]error{"0 dakika": r.Give(kid, 0, 0), "eksi": r.Give(kid, 0, -15), "bir günden uzun": r.Give(kid, 0, MaxExtra+1)} {
 		if !errors.Is(err, ErrInvalid) {
 			t.Errorf("%s: %v", name, err)
 		}
@@ -92,5 +92,22 @@ func TestGive(t *testing.T) {
 	}
 	if left := r.of(kid).Rules[0].Remaining; left < 44*time.Minute {
 		t.Errorf("üstüne eklenmedi %v", left)
+	}
+	// Özel süre: her dakika verilebilir, en uzunu bir gündür ve ertesi güne kalmaz.
+	if err := r.Give(kid, 0, 95); err != nil {
+		t.Fatal(err)
+	}
+	if left := r.of(kid).Rules[0].Remaining; left < 139*time.Minute || left > 140*time.Minute {
+		t.Errorf("95 dakika eklenmeli %v", left)
+	}
+	if err := r.Give(kid, 0, MaxExtra); err != nil {
+		t.Fatal(err)
+	}
+	if x := r.of(kid).Rules[0].Extra; x < 24*time.Hour {
+		t.Errorf("bir gün eklenmeli %v", x)
+	}
+	r.run(24 * time.Hour)
+	if x := r.of(kid).Rules[0].Extra; x != 0 {
+		t.Errorf("ek süre ertesi güne kaldı %v", x)
 	}
 }

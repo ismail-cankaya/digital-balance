@@ -1,9 +1,6 @@
 package balance
 
-import (
-	"slices"
-	"time"
-)
+import "time"
 
 // Telefondan hızlı işlemler: ara ver, devam et ve istek gelmeden süre ver. Yetkiyi
 // her işlemde çağıran denetler.
@@ -40,10 +37,10 @@ func (e *Engine) setPaused(a *account, on bool) error {
 	return nil
 }
 
-// Give kurala minutes (15, 30 ya da 60) ekler. rule 0 ise bilgisayarın günlük sınırına ve şu an
+// Give kurala minutes (en çok MaxExtra) ekler. rule 0 ise bilgisayarın günlük sınırına ve şu an
 // kapalıysa kullanım saatine; ikisi de yoksa ErrUnknown. Bekleyen istek düşer.
 func (e *Engine) Give(sid string, rule int64, minutes int) error {
-	if minutes == 0 || !slices.Contains(extraMinutes, minutes) {
+	if minutes < 1 || minutes > MaxExtra {
 		return ErrInvalid
 	}
 	e.mu.Lock()

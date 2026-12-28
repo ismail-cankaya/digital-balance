@@ -39,7 +39,7 @@ func (s *Service) fail(method string, err error) *contract.Error {
 	case errors.Is(err, balance.ErrSharedAction):
 		return conflictReason("Ortak hesapta süre dolunca yalnız uyarılır ya da ekran karartılır", "shared_action")
 	case errors.Is(err, balance.ErrInvalid) && method == "balance.answer":
-		return newErr(contract.CodeInvalid, "minutes 0, 15, 30 ya da 60 olmalı")
+		return newErr(contract.CodeInvalid, "minutes 0-1440 olmalı")
 	case errors.Is(err, balance.ErrName):
 		return conflictReason("Bu adda başka bir çocuk var", "name_taken")
 	case errors.Is(err, balance.ErrInvalid) && method == "balance.kidSave":

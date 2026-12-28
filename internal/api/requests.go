@@ -252,7 +252,7 @@ func (s *Service) state(from contract.From) (any, *contract.Error) {
 	for _, x := range b.Categorized() {
 		categories = append(categories, map[string]any{"id": x.Keys[0], "name": x.Name, "category": x.Category})
 	}
-	out["categories"], out["week"] = categories, true
+	out["categories"], out["week"], out["giveMax"] = categories, true, balance.MaxExtra
 	holidays := []holiday{}
 	for _, h := range b.Holidays() {
 		holidays = append(holidays, holiday(h))
