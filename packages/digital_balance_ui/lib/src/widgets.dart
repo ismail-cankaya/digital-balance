@@ -254,14 +254,15 @@ class ValueRow extends StatelessWidget {
       subtitle: subtitle,
       end: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [_ValueText(value), ?trailing],
+        children: [ValueText(value), ?trailing],
       ),
     ),
   );
 }
 
-class _ValueText extends StatelessWidget {
-  const _ValueText(this.value);
+/// Satırın sağındaki değer; uzunsa ada yer bırakır.
+class ValueText extends StatelessWidget {
+  const ValueText(this.value, {super.key});
   final String value;
 
   @override
@@ -313,7 +314,7 @@ class NavRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (value case final v?) ...[
-                  _ValueText(v),
+                  ValueText(v),
                   const SizedBox(width: 8),
                 ],
                 Icon(Icons.chevron_right, color: c.onSurfaceVariant),

@@ -273,7 +273,7 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
                     end: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (!a.private) Text(balanceTime(l10n, a.used)),
+                        if (!a.private) ValueText(balanceTime(l10n, a.used)),
                         const SizedBox(width: 8),
                         const Icon(Icons.chevron_right),
                       ],
