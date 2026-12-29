@@ -593,9 +593,7 @@ class PickField extends StatelessWidget {
           decoration: InputDecoration(
             labelText: label,
             suffixIcon: Icon(icon),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
           child: Text(value),
         ),
