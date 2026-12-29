@@ -1042,8 +1042,7 @@
     }
   },
   "giveCustom": "Özel süre",
-  "giveCustomHint": "Gün, saat ve dakikayı siz seçin",
-  "giveDays": "Gün",
+  "giveCustomHint": "Saat ve dakikayı siz seçin",
   "giveTime": "{time} ver",
   "@giveTime": {
     "placeholders": {
@@ -1053,22 +1052,6 @@
     }
   },
   "giveNothing": "Önce süre seçin",
-  "giveMore": "{what}: artır",
-  "@giveMore": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "giveLess": "{what}: azalt",
-  "@giveLess": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
   "giveDay": "{n} gün",
   "@giveDay": {
     "placeholders": {
@@ -1103,5 +1086,11 @@
   "doneDenied": "istek reddedildi",
   "doneAllowed": "izin verildi",
   "doneBlocked": "engellendi",
-  "doneRemoved": "kaldırıldı"
+  "doneRemoved": "kaldırıldı",
+  "balanceTimeLabel": "Süre",
+  "pickDay": "Gün",
+  "pickMonth": "Ay",
+  "pickYear": "Yıl",
+  "holidayFirst": "İlk gün",
+  "holidayLast": "Son gün"
 }

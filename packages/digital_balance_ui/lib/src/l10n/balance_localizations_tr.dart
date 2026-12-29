@@ -1628,10 +1628,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get giveCustom => 'Özel süre';
 
   @override
-  String get giveCustomHint => 'Gün, saat ve dakikayı siz seçin';
-
-  @override
-  String get giveDays => 'Gün';
+  String get giveCustomHint => 'Saat ve dakikayı siz seçin';
 
   @override
   String giveTime(String time) {
@@ -1640,16 +1637,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get giveNothing => 'Önce süre seçin';
-
-  @override
-  String giveMore(String what) {
-    return '$what: artır';
-  }
-
-  @override
-  String giveLess(String what) {
-    return '$what: azalt';
-  }
 
   @override
   String giveDay(int n) {
@@ -1689,4 +1676,22 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get doneRemoved => 'kaldırıldı';
+
+  @override
+  String get balanceTimeLabel => 'Süre';
+
+  @override
+  String get pickDay => 'Gün';
+
+  @override
+  String get pickMonth => 'Ay';
+
+  @override
+  String get pickYear => 'Yıl';
+
+  @override
+  String get holidayFirst => 'İlk gün';
+
+  @override
+  String get holidayLast => 'Son gün';
 }

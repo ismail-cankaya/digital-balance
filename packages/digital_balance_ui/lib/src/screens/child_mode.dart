@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../host.dart';
 import '../l10n.dart';
+import '../text.dart';
+import '../wheel.dart';
 import '../widgets.dart';
 
 /// Telefonun çocuk modunun ayarları.
@@ -22,6 +24,9 @@ class ChildModeSettings {
 
   /// 0: süre yok.
   final int minutes;
+
+  /// Telefonun kabul ettiği en uzun süre (`ChildMode.MAX_MINUTES`).
+  static const maxMinutes = 12 * 60;
 
   /// Parmak iziyle de çıkılır.
   final bool biometric;
@@ -210,24 +215,24 @@ class ChildModePage extends ConsumerWidget {
                             ),
                           ),
                         ),
-                        ChoiceRow<int>(
+                        NavRow(
                           title: l10n.phoneChildTime,
                           subtitle: l10n.phoneChildTimeHint,
-                          options: {
-                            0: l10n.phoneChildNoLimit,
-                            for (final m in {
-                              15,
-                              30,
-                              45,
-                              60,
-                              90,
-                              120,
-                              s.minutes,
-                            })
-                              if (m > 0) m: l10n.balanceMinutes(m),
+                          value: s.minutes == 0
+                              ? l10n.phoneChildNoLimit
+                              : balanceTime(l10n, Duration(minutes: s.minutes)),
+                          onTap: () async {
+                            final m = await pickDuration(
+                              context,
+                              title: l10n.phoneChildTime,
+                              minutes: s.minutes == 0 ? 60 : s.minutes,
+                              max: ChildModeSettings.maxMinutes,
+                              none: l10n.phoneChildNoLimit,
+                            );
+                            if (m != null && context.mounted) {
+                              await _save(context, s, minutes: m);
+                            }
                           },
-                          value: s.minutes,
-                          onChanged: (m) => _save(context, s, minutes: m),
                         ),
                         NavRow(
                           title: l10n.phoneChildPassword,

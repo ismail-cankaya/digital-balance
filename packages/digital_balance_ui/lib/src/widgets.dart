@@ -1,5 +1,6 @@
 // Uygulamanın ayar satırlarıyla aynı görünen küçük parçalar. Uygulama ile bu paket birbirinin iç
 // kodunu kullanmadığı için kopyadır; renkler uygulamanın temasındaki ColorScheme'den gelir.
+import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -98,17 +99,6 @@ class WeekdayChips extends StatelessWidget {
     ],
   );
 }
-
-/// 24 saatlik saat seçimi; vazgeçilirse null.
-Future<TimeOfDay?> pickClock(BuildContext context, TimeOfDay initial) =>
-    showTimePicker(
-      context: context,
-      initialTime: initial,
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
-      ),
-    );
 
 /// "09:05".
 String clockText(TimeOfDay t) =>
@@ -394,7 +384,8 @@ class ChoiceRow<T> extends StatelessWidget {
   );
 }
 
-/// Yan yana seçenek düğmeleri; büyük yazıda alt alta liste.
+/// Yan yana seçenek düğmeleri. Büyük yazıda ve yazılar düğmelere sığmayınca alt alta liste: kelime
+/// ortasından bölünmez.
 class ChoiceButtons<T> extends StatelessWidget {
   const ChoiceButtons({
     super.key,
@@ -406,40 +397,90 @@ class ChoiceButtons<T> extends StatelessWidget {
   final T value;
   final ValueChanged<T> onChanged;
 
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.textScalerOf(context).scale(1) >= 1.4) {
-      return RadioGroup<T>(
-        groupValue: value,
-        onChanged: (v) {
-          if (v is T) onChanged(v);
-        },
-        child: Column(
-          children: [
-            for (final e in options.entries)
-              RadioListTile<T>(
-                value: e.key,
-                contentPadding: EdgeInsets.zero,
-                title: Text(e.value),
-              ),
-          ],
+  /// Her yazı, [width] genişliğindeki düğmesine en çok iki satırda ve kelimeler bütün olarak sığar.
+  bool _fits(BuildContext context, double width) {
+    // Düğmenin kenar boşluğu ve çizgisi.
+    final room = width / options.length - 28;
+    if (room <= 0) return false;
+    for (final label in options.values) {
+      final p = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: Theme.of(context).textTheme.labelLarge,
         ),
-      );
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 2,
+      )..layout(maxWidth: room);
+      final ok = !p.didExceedMaxLines && p.minIntrinsicWidth <= room;
+      p.dispose();
+      if (!ok) return false;
     }
-    return SegmentedButton<T>(
-      showSelectedIcon: false,
-      expandedInsets: EdgeInsets.zero,
-      segments: [
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) >= 1.4
+      ? _list()
+      : _NoIntrinsics(
+          child: LayoutBuilder(
+            builder: (context, box) =>
+                _fits(context, box.maxWidth) ? _buttons() : _list(),
+          ),
+        );
+
+  Widget _list() => RadioGroup<T>(
+    groupValue: value,
+    onChanged: (v) {
+      if (v is T) onChanged(v);
+    },
+    child: Column(
+      children: [
         for (final e in options.entries)
-          ButtonSegment(
+          RadioListTile<T>(
             value: e.key,
-            label: Text(e.value, textAlign: TextAlign.center),
+            contentPadding: EdgeInsets.zero,
+            title: Text(e.value),
           ),
       ],
-      selected: {value},
-      onSelectionChanged: (s) => onChanged(s.first),
-    );
-  }
+    ),
+  );
+
+  Widget _buttons() => SegmentedButton<T>(
+    showSelectedIcon: false,
+    expandedInsets: EdgeInsets.zero,
+    segments: [
+      for (final e in options.entries)
+        ButtonSegment(
+          value: e.key,
+          label: Text(e.value, textAlign: TextAlign.center),
+        ),
+    ],
+    selected: {value},
+    onSelectionChanged: (s) => onChanged(s.first),
+  );
+}
+
+/// [LayoutBuilder] doğal boyutunu bildiremez, `AlertDialog` ise sorar: 0 yanıtlar. Pencerenin
+/// genişliği içeriğindeki `SizedBox`'tan gelir.
+class _NoIntrinsics extends SingleChildRenderObjectWidget {
+  const _NoIntrinsics({required Widget super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderNoIntrinsics();
+}
+
+class _RenderNoIntrinsics extends RenderProxyBox {
+  @override
+  double computeMinIntrinsicWidth(double height) => 0;
+  @override
+  double computeMaxIntrinsicWidth(double height) => 0;
+  @override
+  double computeMinIntrinsicHeight(double width) => 0;
+  @override
+  double computeMaxIntrinsicHeight(double width) => 0;
 }
 
 /// Sağında düğmesi olan satır. [disabledReason] verilirse düğme pasif ve neden yazılır.

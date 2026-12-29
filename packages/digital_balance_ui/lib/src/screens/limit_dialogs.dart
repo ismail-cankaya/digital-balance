@@ -79,116 +79,79 @@ class _LimitDialogState extends State<_LimitDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = balanceL10n(context);
-    final h = _minutes ~/ 60, m = _minutes % 60;
-    void set(int hours, int minutes) =>
-        setState(() => _minutes = (hours * 60 + minutes).clamp(1, 24 * 60));
-    Widget pick(
-      Key key,
-      String label,
-      int value,
-      List<int> options,
-      ValueChanged<int> onPick,
-    ) => Expanded(
-      child: DropdownButtonFormField<int>(
-        key: key,
-        // Değer dışarıdan da değişir (24 saat dakikayı sıfırlar).
-        initialValue: value,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: label),
-        items: [
-          for (final o in options)
-            DropdownMenuItem(value: o, child: Text('$o')),
-        ],
-        onChanged: (v) => onPick(v!),
-      ),
-    );
-    final time = Row(
-      children: [
-        pick(const Key('balanceHours'), l10n.balanceHoursLabel, h, [
-          for (var i = 0; i <= 24; i++) i,
-        ], (v) => set(v, v == 24 ? 0 : m)),
-        const SizedBox(width: 12),
-        pick(
-          ValueKey(('balanceMinutes', h, m)),
-          l10n.balanceMinutesLabel,
-          m,
-          h == 24
-                ? [0]
-                : {
-                    // 0 sa 0 dk sınır olmaz.
-                    if (h > 0) 0,
-                    for (var i = 5; i < 60; i += 5) i,
-                    m,
-                  }.toList()
-            ..sort(),
-          (v) => set(h, v),
-        ),
-      ],
+    final time = DurationField(
+      key: const Key('balanceTime'),
+      label: l10n.balanceTimeLabel,
+      minutes: _minutes,
+      onChanged: (m) => setState(() => _minutes = m),
     );
     return AlertDialog(
       scrollable: true,
       title: Text(
         l10n.balanceDialogTitle(widget.app?.name ?? widget.account.shortName),
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (widget.perDay)
-            DayLimitsPicker(
-              value: _days,
-              minutes: _minutes,
-              onChanged: () => setState(() {}),
-              child: time,
-            )
-          else
-            time,
-          const SizedBox(height: 16),
-          Text(
-            l10n.balanceActionLabel,
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-          const SizedBox(height: 8),
-          ChoiceButtons<BalanceAction>(
-            options: {
-              for (final a in widget.actions) a: balanceActionText(l10n, a),
-            },
-            value: _action,
-            onChanged: (a) => setState(() => _action = a),
-          ),
-          const SizedBox(height: 16),
-          if (balanceActionHint(l10n, _action, app: widget.app != null)
-              case final hint?) ...[
-            Text(hint),
-            const SizedBox(height: 12),
-          ],
-          if (widget.account.now != null && !widget.perDay) ...[
+      content: SizedBox(
+        width: 420,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.perDay)
+              DayLimitsPicker(
+                value: _days,
+                minutes: _minutes,
+                onChanged: () => setState(() {}),
+                child: time,
+              )
+            else
+              time,
+            const SizedBox(height: 16),
             Text(
-              l10n.balanceOffDays,
+              l10n.balanceActionLabel,
               style: Theme.of(context).textTheme.labelLarge,
             ),
             const SizedBox(height: 8),
-            WeekdayChips(
-              days: _off,
-              onToggle: (d, on) =>
-                  setState(() => on ? _off.add(d) : _off.remove(d)),
+            ChoiceButtons<BalanceAction>(
+              options: {
+                for (final a in widget.actions) a: balanceActionText(l10n, a),
+              },
+              value: _action,
+              onChanged: (a) => setState(() => _action = a),
             ),
             const SizedBox(height: 16),
+            if (balanceActionHint(l10n, _action, app: widget.app != null)
+                case final hint?) ...[
+              Text(hint),
+              const SizedBox(height: 12),
+            ],
+            if (widget.account.now != null && !widget.perDay) ...[
+              Text(
+                l10n.balanceOffDays,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              WeekdayChips(
+                days: _off,
+                onToggle: (d, on) =>
+                    setState(() => on ? _off.add(d) : _off.remove(d)),
+              ),
+              const SizedBox(height: 16),
+            ],
+            if (widget.app != null && widget.rule != null) ...[
+              _RuleButtons(rule: widget.rule!, canAsk: widget.canAsk),
+              const SizedBox(height: 16),
+            ],
+            if (widget.account.admin) ...[
+              Text(
+                widget.account.shared
+                    ? l10n.balanceSharedAdminWarning
+                    : l10n.balanceAdminWarning,
+              ),
+              const SizedBox(height: 12),
+            ],
+            Text(widget.note),
           ],
-          if (widget.app != null && widget.rule != null) ...[
-            _RuleButtons(rule: widget.rule!, canAsk: widget.canAsk),
-            const SizedBox(height: 16),
-          ],
-          if (widget.account.admin) ...[
-            Text(
-              widget.account.shared
-                  ? l10n.balanceSharedAdminWarning
-                  : l10n.balanceAdminWarning,
-            ),
-            const SizedBox(height: 12),
-          ],
-          Text(widget.note),
-        ],
+        ),
       ),
       actions: [
         TextButton(
@@ -334,7 +297,7 @@ class _HoursDialogState extends State<_HoursDialog> {
   Widget _clock(String label, TimeOfDay value, ValueChanged<TimeOfDay> set) =>
       OutlinedButton(
         onPressed: () async {
-          final t = await pickClock(context, value);
+          final t = await pickClock(context, value, title: label);
           if (t != null && mounted) setState(() => set(t));
         },
         child: Text('$label ${clockText(value)}'),

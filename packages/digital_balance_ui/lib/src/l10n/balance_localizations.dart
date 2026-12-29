@@ -2855,14 +2855,8 @@ abstract class BalanceLocalizations {
   /// No description provided for @giveCustomHint.
   ///
   /// In tr, this message translates to:
-  /// **'Gün, saat ve dakikayı siz seçin'**
+  /// **'Saat ve dakikayı siz seçin'**
   String get giveCustomHint;
-
-  /// No description provided for @giveDays.
-  ///
-  /// In tr, this message translates to:
-  /// **'Gün'**
-  String get giveDays;
 
   /// No description provided for @giveTime.
   ///
@@ -2875,18 +2869,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Önce süre seçin'**
   String get giveNothing;
-
-  /// No description provided for @giveMore.
-  ///
-  /// In tr, this message translates to:
-  /// **'{what}: artır'**
-  String giveMore(String what);
-
-  /// No description provided for @giveLess.
-  ///
-  /// In tr, this message translates to:
-  /// **'{what}: azalt'**
-  String giveLess(String what);
 
   /// No description provided for @giveDay.
   ///
@@ -2953,6 +2935,42 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'kaldırıldı'**
   String get doneRemoved;
+
+  /// No description provided for @balanceTimeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get balanceTimeLabel;
+
+  /// No description provided for @pickDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gün'**
+  String get pickDay;
+
+  /// No description provided for @pickMonth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ay'**
+  String get pickMonth;
+
+  /// No description provided for @pickYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıl'**
+  String get pickYear;
+
+  /// No description provided for @holidayFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk gün'**
+  String get holidayFirst;
+
+  /// No description provided for @holidayLast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son gün'**
+  String get holidayLast;
 }
 
 class _BalanceLocalizationsDelegate

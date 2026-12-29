@@ -6,6 +6,7 @@ import '../l10n.dart';
 import '../model.dart';
 import '../state.dart';
 import '../text.dart';
+import '../wheel.dart';
 import '../widgets.dart';
 import 'app_picker.dart';
 import 'app_rules.dart';

@@ -494,12 +494,9 @@
   "linkedHint": "Linked from the Profile page of that account",
   "giveWhere": "On {device}, for today only",
   "giveCustom": "Custom time",
-  "giveCustomHint": "Choose the days, hours and minutes",
-  "giveDays": "Days",
+  "giveCustomHint": "Choose the hours and minutes",
   "giveTime": "Give {time}",
   "giveNothing": "Choose a time first",
-  "giveMore": "{what}: more",
-  "giveLess": "{what}: less",
   "giveDay": "{n} day",
   "askGive": "Give",
   "doneAt": "{where}: {what}",
@@ -510,5 +507,11 @@
   "doneDenied": "request denied",
   "doneAllowed": "allowed",
   "doneBlocked": "blocked",
-  "doneRemoved": "removed"
+  "doneRemoved": "removed",
+  "balanceTimeLabel": "Time",
+  "pickDay": "Day",
+  "pickMonth": "Month",
+  "pickYear": "Year",
+  "holidayFirst": "First day",
+  "holidayLast": "Last day"
 }

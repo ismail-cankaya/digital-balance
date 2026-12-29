@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n.dart';
 import '../text.dart';
+import '../wheel.dart';
 import 'frame.dart';
 
 /// Hazır ya da özel süre seçtirir, dakika döner; vazgeçilirse null. [max] bilgisayarın bir kerede
@@ -27,23 +28,8 @@ class _GiveTime extends StatefulWidget {
 }
 
 class _GiveTimeState extends State<_GiveTime> {
-  static const _day = 24 * 60;
   bool _custom = false;
-  int _days = 0, _hours = 1, _minutes = 0;
-
-  int get _total => _days * _day + _hours * 60 + _minutes;
-
-  void _set({int? days, int? hours, int? minutes}) => setState(() {
-    final d = (days ?? _days).clamp(0, widget.max ~/ _day);
-    final h = (hours ?? _hours).clamp(0, 23);
-    final m = (minutes ?? _minutes).clamp(0, 55);
-    // Gün artınca toplam sınırı aşıyorsa saat ve dakika sıfırlanır.
-    final over = d * _day + h * 60 + m > widget.max;
-    if (over && days == null) return;
-    _days = d;
-    _hours = over ? 0 : h;
-    _minutes = over ? 0 : m;
-  });
+  int _total = 60;
 
   @override
   Widget build(BuildContext context) {
@@ -60,32 +46,6 @@ class _GiveTimeState extends State<_GiveTime> {
         ),
       ),
     );
-    Widget part(String label, int value, int step, void Function(int v) set) =>
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              color: c.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              children: [
-                Text(label, style: text.bodySmall),
-                IconButton(
-                  icon: const Icon(Icons.add),
-                  tooltip: l10n.giveMore(label),
-                  onPressed: () => set(value + step),
-                ),
-                Text('$value', style: text.headlineSmall),
-                IconButton(
-                  icon: const Icon(Icons.remove),
-                  tooltip: l10n.giveLess(label),
-                  onPressed: value == 0 ? null : () => set(value - step),
-                ),
-              ],
-            ),
-          ),
-        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -132,21 +92,11 @@ class _GiveTimeState extends State<_GiveTime> {
             ),
           ),
           if (_custom) ...[
-            Row(
-              children: [
-                if (widget.max >= _day) ...[
-                  part(l10n.giveDays, _days, 1, (v) => _set(days: v)),
-                  const SizedBox(width: 10),
-                ],
-                part(l10n.balanceHoursLabel, _hours, 1, (v) => _set(hours: v)),
-                const SizedBox(width: 10),
-                part(
-                  l10n.balanceMinutesLabel,
-                  _minutes,
-                  5,
-                  (v) => _set(minutes: v),
-                ),
-              ],
+            DurationWheels(
+              minutes: _total,
+              min: 0,
+              max: widget.max,
+              onChanged: (m) => setState(() => _total = m),
             ),
             const SizedBox(height: 12),
             FilledButton(

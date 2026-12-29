@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n.dart';
 import '../model.dart';
 import '../text.dart';
+import '../wheel.dart';
 import '../widgets.dart';
 
 enum _Mode { same, week, each }
@@ -59,11 +60,6 @@ class DayLimitsPicker extends StatelessWidget {
   final VoidCallback onChanged;
   final Widget child;
 
-  static const _steps = [
-    0, 15, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 300, 360, 480,
-    600, 720, 960, 1440, //
-  ];
-
   void _setMode(_Mode m) {
     final days = value.days;
     if (value.same) days.fillRange(0, 7, minutes);
@@ -81,24 +77,13 @@ class DayLimitsPicker extends StatelessWidget {
     final l10n = balanceL10n(context);
     Widget row(String label, int from, int to) => Padding(
       padding: const EdgeInsets.only(top: 12),
-      child: DropdownButtonFormField<int>(
-        key: ValueKey(('balanceDay', from, value.days[from])),
-        initialValue: value.days[from],
-        isExpanded: true,
-        decoration: InputDecoration(labelText: label),
-        items: [
-          for (final m in {..._steps, value.days[from]}.toList()..sort())
-            DropdownMenuItem(
-              value: m,
-              child: Text(
-                m == 0
-                    ? l10n.balanceDayFree
-                    : balanceTime(l10n, Duration(minutes: m)),
-              ),
-            ),
-        ],
+      child: DurationField(
+        key: ValueKey(('balanceDay', from)),
+        label: label,
+        minutes: value.days[from],
+        none: l10n.balanceDayFree,
         onChanged: (m) {
-          value.days.fillRange(from, to, m!);
+          value.days.fillRange(from, to, m);
           onChanged();
         },
       ),

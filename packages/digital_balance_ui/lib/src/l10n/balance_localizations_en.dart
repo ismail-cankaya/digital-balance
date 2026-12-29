@@ -1649,10 +1649,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get giveCustom => 'Custom time';
 
   @override
-  String get giveCustomHint => 'Choose the days, hours and minutes';
-
-  @override
-  String get giveDays => 'Days';
+  String get giveCustomHint => 'Choose the hours and minutes';
 
   @override
   String giveTime(String time) {
@@ -1661,16 +1658,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get giveNothing => 'Choose a time first';
-
-  @override
-  String giveMore(String what) {
-    return '$what: more';
-  }
-
-  @override
-  String giveLess(String what) {
-    return '$what: less';
-  }
 
   @override
   String giveDay(int n) {
@@ -1710,4 +1697,22 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get doneRemoved => 'removed';
+
+  @override
+  String get balanceTimeLabel => 'Time';
+
+  @override
+  String get pickDay => 'Day';
+
+  @override
+  String get pickMonth => 'Month';
+
+  @override
+  String get pickYear => 'Year';
+
+  @override
+  String get holidayFirst => 'First day';
+
+  @override
+  String get holidayLast => 'Last day';
 }

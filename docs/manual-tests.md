@@ -28,7 +28,8 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 
 1. Telefonda ve bilgisayarda: çubuktan cihaz, sonra kişi değiştirin; değişiklik yalnız seçilene gitmeli ve altta "Cihaz, Kişi: …" yazmalı.
 2. **Süre ver → Özel süre** ile 1 saat 10 dakika verin; bilgisayarda kalan süre o kadar artmalı. 1.0.0 motorunda yalnız 15, 30 dakika ve 1 saat görünmeli.
-3. Bilgisayarı kapatın: çubuk durmalı, başka cihaz seçilebilmeli.
+3. Süre, saat ve tarih silindirini telefonda parmakla ve TalkBack'le, bilgisayarda fare tekerleği ve klavyeyle deneyin; büyük yazıda da.
+4. Bilgisayarı kapatın: çubuk durmalı, başka cihaz seçilebilmeli.
 
 ## Telefon: çocuk modu
 

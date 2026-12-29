@@ -14,3 +14,4 @@ export 'src/screens/frame.dart'
 export 'src/screens/parent_password.dart' show ParentPasswordGroup;
 export 'src/state.dart';
 export 'src/text.dart';
+export 'src/wheel.dart' show pickClock;

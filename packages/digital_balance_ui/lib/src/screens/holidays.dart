@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../wheel.dart';
 import '../widgets.dart';
 import 'frame.dart';
 
@@ -28,15 +29,11 @@ class _HolidayGroupState extends ConsumerState<HolidayGroup>
 
   Future<void> _add() async {
     final l10n = balanceL10n(context);
-    final now = DateTime.now();
-    final r = await showDateRangePicker(
+    final h = await showDialog<BalanceHoliday>(
       context: context,
-      firstDate: DateTime(now.year, now.month, now.day),
-      lastDate: DateTime(now.year + 1, now.month, now.day),
-      helpText: l10n.balanceHolidayPick,
+      builder: (_) => const _HolidayDialog(),
     );
-    if (r == null || !mounted) return;
-    final h = BalanceHoliday(r.start, r.end);
+    if (h == null || !mounted) return;
     final error = h.days > BalanceHoliday.maxDays
         ? l10n.balanceHolidayLong(BalanceHoliday.maxDays)
         : widget.holidays.any(h.overlaps)
@@ -75,6 +72,78 @@ class _HolidayGroupState extends ConsumerState<HolidayGroup>
           subtitle: l10n.balanceHolidayHint,
           label: l10n.balancePick,
           onPressed: busy ? null : _add,
+        ),
+      ],
+    );
+  }
+}
+
+/// Tatilin ilk ve son günü; vazgeçilirse null.
+class _HolidayDialog extends StatefulWidget {
+  const _HolidayDialog();
+
+  @override
+  State<_HolidayDialog> createState() => _HolidayDialogState();
+}
+
+class _HolidayDialogState extends State<_HolidayDialog> {
+  final _today = DateUtils.dateOnly(DateTime.now());
+  late DateTime _first = _today, _last = _today;
+
+  Widget _field(
+    String label,
+    DateTime value,
+    DateTime from,
+    ValueChanged<DateTime> set,
+  ) => PickField(
+    icon: Icons.calendar_today,
+    label: label,
+    value: DateFormat(
+      'd MMMM y, EEEE',
+      balanceL10n(context).localeName,
+    ).format(value),
+    onTap: () async {
+      final d = await pickDate(
+        context,
+        title: label,
+        initial: value,
+        first: from,
+        last: DateTime(_today.year + 1, _today.month, _today.day),
+      );
+      if (d != null && mounted) setState(() => set(d));
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = balanceL10n(context);
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.balanceHolidayPick),
+      content: SizedBox(
+        width: 420,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 8),
+            _field(l10n.holidayFirst, _first, _today, (d) {
+              _first = d;
+              if (_last.isBefore(d)) _last = d;
+            }),
+            const SizedBox(height: 16),
+            _field(l10n.holidayLast, _last, _first, (d) => _last = d),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () =>
+              Navigator.of(context).pop(BalanceHoliday(_first, _last)),
+          child: Text(l10n.balanceSave),
         ),
       ],
     );
