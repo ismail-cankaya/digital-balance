@@ -12,7 +12,6 @@ import 'child_page.dart';
 import 'frame.dart';
 import 'general_page.dart';
 import 'kids.dart';
-import 'lend.dart';
 import 'parent_password.dart';
 import 'person_page.dart';
 import 'requests.dart';
@@ -212,8 +211,6 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
     ];
     final days = balanceWeekTotal(ref, host, counted);
     return [
-      if (balanceLendable(list) case final a?)
-        LendCard(host: host, account: a, list: list),
       if (!host.local && list.any((a) => a.limited))
         host.askOffer(l10n.balanceAskOffer),
       if (counted.isNotEmpty)
@@ -260,17 +257,18 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
     ];
   }
 
-  /// Denetlenenler (profiller ve kendi hesabıyla sınırlananlar), sonra öteki Windows hesapları.
+  /// Denetlenenler, sonra öteki Windows hesapları.
   Widget _people(BalanceLocalizations l10n, BalanceList list) {
-    final (watched, others) = balanceGroups(list);
+    final g = balanceGroups(balancePeople(list));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (watched.isNotEmpty || list.kids != null)
-          _group(l10n, list, l10n.supervised, watched, [
+        if (g.people.isNotEmpty || list.kids != null)
+          _group(l10n, list, l10n.supervised, g.people, [
             if (list.kids != null) KidAddRow(host: host),
           ]),
-        if (others.isNotEmpty) _group(l10n, list, l10n.windowsAccounts, others),
+        if (g.accounts.isNotEmpty)
+          _group(l10n, list, l10n.windowsAccounts, g.accounts),
       ],
     );
   }
@@ -333,7 +331,7 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
       _sid = sid;
       _general = general;
     });
-    final (watched, others) = balanceGroups(list);
+    final g = balanceGroups(balancePeople(list));
     Widget side(BalanceAccount x) => _SideRow(
       leading: _Avatar(x),
       title: x.shortName,
@@ -356,14 +354,16 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
                 selected: a == null && !_general,
                 onTap: () => pick(''),
               ),
-              const SizedBox(height: 12),
-              if (watched.isNotEmpty || list.kids != null)
+              const SizedBox(height: 16),
+              if (g.people.isNotEmpty || list.kids != null)
                 GroupTitle(l10n.supervised),
-              ...watched.map(side),
+              ...g.people.map(side),
               if (list.kids != null) KidAddRow(host: host, narrow: true),
-              const SizedBox(height: 12),
-              if (others.isNotEmpty) GroupTitle(l10n.windowsAccounts),
-              ...others.map(side),
+              if (g.accounts.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                GroupTitle(l10n.windowsAccounts),
+                ...g.accounts.map(side),
+              ],
               const SizedBox(height: 16),
               _SideRow(
                 leading: const Icon(Icons.tune),

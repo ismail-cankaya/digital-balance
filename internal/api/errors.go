@@ -42,10 +42,12 @@ func (s *Service) fail(method string, err error) *contract.Error {
 		return newErr(contract.CodeInvalid, "minutes 0-1440 olmalı")
 	case errors.Is(err, balance.ErrName):
 		return conflictReason("Bu adda başka bir çocuk var", "name_taken")
-	case errors.Is(err, balance.ErrInvalid) && method == "balance.kidSave":
+	case errors.Is(err, balance.ErrInvalid) && (method == "balance.kidSave" || method == "balance.adopt"):
 		return newErr(contract.CodeInvalid, "name 1-40 karakter, age 2-4, 5-7, 8-12 ya da 13-17 olmalı")
 	case errors.Is(err, balance.ErrTooMany) && method == "balance.kidSave":
 		return newErr(contract.CodeConflict, "En çok 10 çocuk eklenebilir")
+	case errors.Is(err, balance.ErrTooMany) && method == "balance.adopt":
+		return newErr(contract.CodeConflict, "En çok 10 kişi, kişi başına 50 sınır ve 20 görev olabilir")
 	case errors.Is(err, balance.ErrInvalid) && method == "balance.holidays":
 		return newErr(contract.CodeInvalid, "tatiller YYYY-AA-GG, en çok 120 gün olmalı ve çakışmamalı")
 	case errors.Is(err, balance.ErrTooMany) && method == "balance.holidays":

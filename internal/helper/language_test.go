@@ -52,7 +52,7 @@ func TestEnglishTexts(t *testing.T) {
 		}
 	}
 	title, body, _ := balanceNotice{Kind: "soon", Left: 600, Action: "dim", App: "Chess"}.text()
-	if title != "Time is running out" || body != "10 min left of today's “Chess” time. When time is up and this app is in front, the screen goes black; save your work." {
+	if title != "Time is running out" || body != "10 min left of today's “Chess” time. When time is up and this app is in front, the screen goes black. Save your work." {
 		t.Errorf("uyarı: %q", body)
 	}
 }

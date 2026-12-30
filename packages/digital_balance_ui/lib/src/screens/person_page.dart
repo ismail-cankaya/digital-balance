@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../text.dart';
 import '../wheel.dart';
@@ -188,16 +189,6 @@ List<BalanceAccount> balancePeople(BalanceList list) => [
     if (!a.private || a.shared) a,
 ];
 
-/// Denetlenenler ve öteki Windows hesapları.
-(List<BalanceAccount>, List<BalanceAccount>) balanceGroups(BalanceList list) {
-  bool watched(BalanceAccount a) => a.kid || a.limited && !a.hasProfile;
-  final people = balancePeople(list);
-  return (
-    people.where(watched).toList(),
-    people.where((a) => !watched(a)).toList(),
-  );
-}
-
 /// Kişi seçtirir; "Herkes" boş metin döner, vazgeçilirse null.
 Future<String?> showPersonPicker(
   BuildContext context,
@@ -234,7 +225,7 @@ Future<String?> showPersonPicker(
       for (final a in balancePeople(list))
         row(
           a.sid,
-          a.kid ? Icons.person_outline : Icons.person_outline,
+          Icons.person_outline,
           a.shortName,
           personState(l10n, list, a),
         ),
@@ -308,7 +299,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     final l10n = balanceL10n(context);
     final p = _parent;
     final ok = p == null
-        ? await showDialog<bool>(
+        ? await showBalanceDialog<bool>(
             context: context,
             builder: (context) => AlertDialog(
               title: Text(l10n.balanceNoLimit),
@@ -365,7 +356,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     final rule = app == null
         ? a.limit
         : a.appRules.where((r) => r.app!.id == app.id).firstOrNull;
-    final picked = await showDialog<_LimitChoice>(
+    final picked = await showBalanceDialog<_LimitChoice>(
       context: context,
       builder: (_) => _LimitDialog(
         account: a,
@@ -387,7 +378,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
   Future<void> _editHours() async {
     if (!await _ready() || !mounted) return;
     final a = _latest;
-    final picked = await showDialog<_LimitChoice>(
+    final picked = await showBalanceDialog<_LimitChoice>(
       context: context,
       builder: (_) => _HoursDialog(
         account: a,
@@ -402,7 +393,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     if (!await _ready() || !mounted) return;
     final a = _latest;
     final h = a.homework!;
-    final picked = await showDialog<_LimitChoice>(
+    final picked = await showBalanceDialog<_LimitChoice>(
       context: context,
       builder: (_) =>
           _HoursDialog(account: a, note: _note(a), canAsk: false, homework: h),
@@ -451,54 +442,94 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     }
   }
 
+  /// Hesabı kullanan kişiyi seçtirir: listeden biri, yeni kişi ya da hiçbiri.
   Future<void> _profile() async {
     final l10n = balanceL10n(context);
-    final kid = await showKidPicker(
+    final a = widget.account;
+    final picked = await showKidPicker(
       context,
       _kids,
-      title: l10n.balanceKidOf(widget.account.shortName),
-      none: l10n.balanceKidNone,
+      title: l10n.balanceKidOf(a.shortName),
+      add: a.hasProfile ? null : l10n.lendNew,
+      none: a.hasProfile ? l10n.balanceKidNone : null,
     );
-    if (kid != null && mounted && (kid.isEmpty || await _ready()) && mounted) {
-      final sid = widget.account.sid;
-      await _change(
-        (api) =>
-            kid.isEmpty ? api.profile(sid, '') : linkAccount(api, sid, kid),
-      );
+    if (picked == null || !mounted) return;
+    if (picked.isEmpty) return _unlink();
+    if (picked == a.profile || !await _ready() || !mounted) return;
+    if (picked != pickNew) {
+      if (_moves && !await _confirmMove(_kids, picked)) return;
+      if (!mounted) return;
+      await _change((api) => linkAccount(api, widget.list, _latest, picked));
+      return;
+    }
+    final add = await showPersonDialog(
+      context,
+      list: widget.list,
+      account: _latest,
+    );
+    if (add != null && mounted) {
+      await change(add.call, person: add.name, done: l10n.personAdded);
     }
   }
 
-  /// Kişinin kendi Windows hesabını seçtirir.
-  Future<void> _link(List<BalanceAccount> accounts) async {
-    final sid = await showKidPicker(
+  /// Hesabın sınırları kişiye geçecek.
+  bool get _moves => widget.account.limited && balanceMoves(widget.account);
+
+  Future<bool> _confirmMove(List<BalanceAccount> kids, String kid) {
+    final l10n = balanceL10n(context);
+    final name = kids.firstWhere((k) => k.sid == kid).shortName;
+    return confirmDialog(
       context,
-      accounts,
-      title: balanceL10n(context).personAccountOf(widget.account.shortName),
+      title: l10n.personLinkTitle(widget.account.shortName, name),
+      body: l10n.personLinkBody,
+      confirmLabel: l10n.personLink,
+      cancelLabel: l10n.back,
     );
-    if (sid == null || !mounted) return;
-    await _change((api) => linkAccount(api, sid, widget.account.sid));
   }
 
-  /// Hesap artık verilmeyecek; kişinin profili ve kendi hesabı kalır.
-  Future<void> _stopLending() async {
+  Future<void> _unlink() async {
     final l10n = balanceL10n(context);
     final a = widget.account;
     final ok = await confirmDialog(
       context,
-      title: l10n.lendStop(a.shortName),
-      body: l10n.lendStopBody,
-      confirmLabel: l10n.lendStopConfirm,
+      title: l10n.personUnlinkTitle(
+        a.shortName,
+        _kids.where((k) => k.sid == a.profile).firstOrNull?.shortName ?? '',
+      ),
+      body: l10n.personUnlinkBody,
+      confirmLabel: l10n.personUnlink,
       cancelLabel: l10n.back,
     );
-    if (!ok || !mounted) return;
-    await _change((api) async {
-      if (a.hasProfile) await api.profile(a.sid, '');
-      return api.share(a.sid, false);
-    });
+    if (ok && mounted) await _change((api) => api.profile(a.sid, ''));
+  }
+
+  /// Kişinin kendi Windows hesabını bağlar.
+  Future<void> _link(List<BalanceAccount> accounts) async {
+    final l10n = balanceL10n(context);
+    final kid = widget.account;
+    final sid = await showKidPicker(
+      context,
+      accounts,
+      title: l10n.personAccountOf(kid.shortName),
+    );
+    if (sid == null || !mounted) return;
+    final a = accounts.firstWhere((x) => x.sid == sid);
+    if (a.limited &&
+        !await confirmDialog(
+          context,
+          title: l10n.personLinkTitle(a.shortName, kid.shortName),
+          body: l10n.personLinkBody,
+          confirmLabel: l10n.personLink,
+          cancelLabel: l10n.back,
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    await _change((api) => linkAccount(api, widget.list, a, kid.sid));
   }
 
   Future<void> _editKid() async {
-    final v = await showKidDialog(context, kid: widget.account);
+    final v = await showKidDialog(context, widget.account);
     if (v != null && mounted) {
       await _change((api) => api.kid(widget.account.sid, v.name, v.age));
     }
@@ -616,8 +647,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           )
         else
           _today(),
-        if (canLend(widget.list, a))
-          LendCard(host: host, account: a, list: widget.list),
+        if (lendReady(a)) LendCard(host: host, account: a, list: widget.list),
         PersonRequests(host: host, account: a),
         if (a.clockBehind && a.limited)
           SettingsGroup(
@@ -661,6 +691,15 @@ class _PersonBodyState extends ConsumerState<PersonBody>
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 0, 4, 20),
               child: Text(why),
+            ),
+        if (_parent case final p? when !a.kid && !a.private)
+          if (a.admin || a.shared)
+            LendSetting(
+              host: host,
+              account: a,
+              list: widget.list,
+              parent: p,
+              admin: a.canAdmin ? a.shortName : _admins.firstOrNull ?? '',
             ),
         if (!widget.tabs)
           SettingsGroup(
@@ -1019,7 +1058,6 @@ class _PersonBodyState extends ConsumerState<PersonBody>
               else if (a.now != null)
                 ActionRow(
                   title: l10n.balanceNoHours,
-                  subtitle: l10n.balanceHoursHint,
                   label: l10n.balanceAdd,
                   disabledReason: _blocked,
                   onPressed: _when(_editHours),
@@ -1039,7 +1077,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
               if (a.breaks case final b?)
                 ActionRow(
                   title: l10n.breaksTitle,
-                  subtitle: balanceBreaksText(l10n, b) ?? l10n.breaksHint,
+                  subtitle: balanceBreaksText(l10n, b),
                   label: b.isOff ? l10n.breaksSet : l10n.balanceChange,
                   onPressed: _when(() async {
                     if (!await _ready() || !mounted) return;
@@ -1170,10 +1208,9 @@ class _PersonBodyState extends ConsumerState<PersonBody>
       for (final x in widget.list)
         if (a.kid && x.profile == a.sid) x.shortName,
     ];
-    final free = [
-      for (final x in widget.list)
-        if (canLink(x) && !x.admin) x,
-    ];
+    final free = a.kid ? balanceFree(widget.list) : const <BalanceAccount>[];
+    // Eski motor sınırı olan hesabı kişiye geçiremez.
+    final old = _moves && !widget.list.canAdopt;
     final account = <Widget>[
       if (a.kid)
         if (free.isEmpty)
@@ -1185,11 +1222,11 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           ActionRow(
             title: l10n.linkedAccounts,
             subtitle: linked.isEmpty ? l10n.linkedHint : linked.join(', '),
-            label: l10n.balancePick,
+            label: l10n.personLink,
             onPressed: _when(() => _link(free)),
           )
       else ...[
-        if (_kids.isNotEmpty)
+        if (widget.list.kids != null)
           ActionRow(
             title: l10n.balanceKidUser,
             subtitle: a.hasProfile
@@ -1199,7 +1236,8 @@ class _PersonBodyState extends ConsumerState<PersonBody>
                   )
                 : l10n.balanceKidUserNone,
             label: a.hasProfile ? l10n.balanceChange : l10n.balancePick,
-            onPressed: _when(_profile),
+            disabledReason: old ? l10n.personAccountOld : null,
+            onPressed: old ? null : _when(_profile),
           ),
         if (_parent case final p?)
           SwitchRow(
@@ -1222,13 +1260,6 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           onChanged: busy
               ? null
               : (on) => _change((api) => api.childOnly(a.sid, on)),
-        ),
-      if (lendReady(a) && a.child == BalanceChild.off)
-        ActionRow(
-          title: l10n.lendStopTitle,
-          subtitle: l10n.lendStopHint,
-          label: l10n.lendStopConfirm,
-          onPressed: _when(_stopLending),
         ),
     ];
     return BalanceColumns(

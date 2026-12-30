@@ -142,7 +142,7 @@ func (s store) saveBreaks(a *account, b Breaks) error {
 }
 
 func (s store) loadBreaks(accounts map[string]*account) (err error) {
-	rows, err := s.db.Query(`SELECT sid, breaks FROM balance_accounts WHERE breaks <> ''`)
+	rows, err := s.r.Query(`SELECT sid, breaks FROM balance_accounts WHERE breaks <> ''`)
 	if err != nil {
 		return err
 	}

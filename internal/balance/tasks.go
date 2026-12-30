@@ -235,7 +235,7 @@ func (s store) answerTask(a *account, t Task, r Rule) error {
 }
 
 func (s store) loadTasks(accounts map[string]*account) (err error) {
-	rows, err := s.db.Query(`SELECT sid, id, name, minutes, daily, app, state, day FROM balance_tasks ORDER BY id`)
+	rows, err := s.r.Query(`SELECT sid, id, name, minutes, daily, app, state, day FROM balance_tasks ORDER BY id`)
 	if err != nil {
 		return err
 	}

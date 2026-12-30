@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../wheel.dart';
 import '../widgets.dart';
 import 'frame.dart';
@@ -29,7 +30,7 @@ class _HolidayGroupState extends ConsumerState<HolidayGroup>
 
   Future<void> _add() async {
     final l10n = balanceL10n(context);
-    final h = await showDialog<BalanceHoliday>(
+    final h = await showBalanceDialog<BalanceHoliday>(
       context: context,
       builder: (_) => const _HolidayDialog(),
     );

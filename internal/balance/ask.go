@@ -175,7 +175,7 @@ func (e *Engine) dropAsks(a *account) {
 }
 
 func (s store) loadAsks(accounts map[string]*account) error {
-	rows, err := s.db.Query(`SELECT sid, id, rule, day, at, state, minutes FROM balance_asks ORDER BY id`)
+	rows, err := s.r.Query(`SELECT sid, id, rule, day, at, state, minutes FROM balance_asks ORDER BY id`)
 	if err != nil {
 		return err
 	}

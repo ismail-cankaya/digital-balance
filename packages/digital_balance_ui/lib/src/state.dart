@@ -99,50 +99,112 @@ BalanceAccount? balanceOnScreen(List<BalanceAccount>? accounts) =>
 bool lendReady(BalanceAccount a) =>
     a.shared && (a.child == BalanceChild.off || a.child == BalanceChild.on);
 
-/// Hesap denetlenen birine verilebilir. Bir kişinin kendi hesabı verilmez, süresi zaten onundur.
-bool canLend(BalanceList list, BalanceAccount a) =>
-    !a.kid &&
-    !a.private &&
-    (lendReady(a) ||
-        list.parent != null &&
-            list.kids != null &&
-            !a.hasProfile &&
-            (a.admin || a.shared));
+/// Kişiye bağlanınca hesabın kendi sınırları ve süresi de kişiye geçer. Sahibinin başkasına verdiği
+/// ortak hesapta geçmez: oradaki süre ve sınırlar sahibinindir.
+bool balanceMoves(BalanceAccount a) =>
+    !a.shared || a.limited && a.child == BalanceChild.always;
 
-/// Denetlenen kişiye bağlanabilecek Windows hesabı.
-bool canLink(BalanceAccount a) =>
-    !a.kid && !a.hasProfile && !a.shared && !a.private;
+/// Kişinin kendi hesabı olarak bağlanabilecek Windows hesapları. Yetki verebilecek başka yönetici
+/// kalmıyorsa hesap önce ortak yapılmalıdır, burada seçilmez.
+List<BalanceAccount> balanceFree(BalanceList list) => [
+  for (final a in list)
+    if (!a.kid &&
+        !a.hasProfile &&
+        !a.private &&
+        !a.shared &&
+        (!a.limited || list.canAdopt) &&
+        list.any((x) => x.sid != a.sid && x.canAdmin))
+      a,
+];
 
-/// Ekrandaki verilebilir hesap; yoksa null.
-BalanceAccount? balanceLendable(BalanceList? list) =>
-    switch (list?.where((a) => a.current && !a.kid).firstOrNull) {
-      final a? when canLend(list!, a) => a,
+/// Denetlenenler (kişiler ve sınırı olan hesaplar) ile öteki Windows hesapları.
+({List<BalanceAccount> people, List<BalanceAccount> accounts}) balanceGroups(
+  List<BalanceAccount> shown,
+) {
+  bool watched(BalanceAccount a) =>
+      a.kid || a.limited && !a.hasProfile && !lendReady(a);
+  return (
+    people: [
+      ...shown.where((a) => a.kid),
+      ...shown.where((a) => !a.kid && watched(a)),
+    ],
+    accounts: [...shown.where((a) => !watched(a))],
+  );
+}
+
+/// [account]'u [kid] kişisine bağlar.
+Future<BalanceList> linkAccount(
+  BalanceApi api,
+  BalanceList list,
+  BalanceAccount account,
+  String kid,
+) => list.canAdopt && balanceMoves(account)
+    ? api.adopt(account.sid, kid: kid)
+    : api.profile(account.sid, kid);
+
+/// Kişi ekler; [account] onun Windows hesabı, [school] ve [free] okul günü ile hafta sonunun
+/// süresidir (dakika). Hesabın kendi sınırı varsa o geçer, süre yazılmaz. Yarıda kalıp yinelenirse
+/// açılmış kişi yeniden kullanılır.
+class PersonAdd {
+  PersonAdd({
+    required this.name,
+    this.age = '',
+    this.account,
+    this.school,
+    this.free,
+  });
+  final String name, age;
+  final String? account;
+  final int? school, free;
+  String? _made;
+
+  Future<BalanceList> call(BalanceApi api) async {
+    var list = await api.get();
+    final from = list.where((a) => a.sid == account).firstOrNull;
+    if (_made == null) {
+      final before = {for (final a in list) a.sid};
+      list = from != null && list.canAdopt && balanceMoves(from)
+          ? await api.adopt(from.sid, name: name, age: age)
+          : await api.kid(null, name, age);
+      _made = list.firstWhere((a) => a.kid && !before.contains(a.sid)).sid;
+    }
+    final kid = _made!;
+    BalanceAccount? now(String? sid) =>
+        list.where((a) => a.sid == sid).firstOrNull;
+    if (now(account) case final a? when !a.hasProfile) {
+      list = await api.profile(a.sid, kid);
+    }
+    if (school case final m? when !(now(kid)?.limited ?? true)) {
+      list = await api.save(
+        kid,
+        minutes: m,
+        action: BalanceAction.dim,
+        offDays: const [],
+        dayMinutes: [for (var d = 1; d <= 7; d++) d < 6 ? m : free ?? m],
+      );
+    }
+    return list;
+  }
+
+  /// Eklenen kişi.
+  String? get sid => _made;
+}
+
+/// Ekrandaki hesapta "Şimdi çocuk kullanıyor" varsa hesap; yoksa null.
+BalanceAccount? balanceTrayChild(List<BalanceAccount>? accounts) =>
+    switch (accounts?.where((a) => a.current && !a.kid).firstOrNull) {
+      final a? when a.child == BalanceChild.on || a.child == BalanceChild.off =>
+        a,
       _ => null,
     };
 
-/// Tepsi menüsündeki "Bu bilgisayarı ver": [people] verilebilecek kişiler, [using] şu an kullanan
-/// (adı bilinmiyorsa boş). [opens]: seçince sayfa açılır; geri almak ve ilk kurulum parola ister.
-typedef BalanceTrayLend = ({
-  List<({String sid, String name})> people,
-  String? using,
-  bool opens,
-});
-
-/// Verilecek kimse yoksa null.
-BalanceTrayLend? balanceTrayLend(BalanceList? list) {
-  final a = balanceLendable(list);
-  if (a == null) return null;
-  final kids = list!.kids ?? const <BalanceAccount>[];
-  if (a.child == BalanceChild.on && a.shared) {
-    final who = kids.where((k) => k.sid == a.profile).firstOrNull;
-    return (people: const [], using: who?.shortName ?? '', opens: true);
-  }
-  if (kids.isEmpty) return null;
-  return (
-    people: [for (final k in kids) (sid: k.sid, name: k.shortName)],
-    using: null,
-    opens: !lendReady(a),
-  );
+/// Menüden dokununca sayfa açılır: geri almak parola ister; hesap bir çocuğa bağlı değilse ve
+/// birden çok çocuk varsa kim olduğu seçilir.
+bool balanceTrayOpens(List<BalanceAccount>? accounts) {
+  final a = balanceTrayChild(accounts);
+  return a?.child == BalanceChild.on ||
+      !(a?.hasProfile ?? false) &&
+          (accounts?.where((a) => a.kid).length ?? 0) > 1;
 }
 
 /// Bu bilgisayarda ekrandaki hesabın tepsi satırı; sınırı yoksa null.

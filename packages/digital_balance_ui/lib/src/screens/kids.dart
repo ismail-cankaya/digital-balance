@@ -4,11 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../text.dart';
+import '../wheel.dart';
 import '../widgets.dart';
 import 'frame.dart';
-import 'lend.dart';
 
 /// Yaş aralığına göre önerilen süre ve saatler; başlangıç içindir, ebeveyn değiştirir.
 class KidPreset {
@@ -57,26 +58,55 @@ class KidPreset {
 String kidAgeText(BalanceLocalizations l10n, String age) =>
     age.isEmpty ? l10n.balanceKidNoAge : l10n.balanceKidAgeValue(age);
 
-/// Kişinin adı, yaş aralığı ve [accounts]'tan seçilen kendi Windows hesabı; vazgeçilirse null.
-Future<({String name, String age, String? account})?> showKidDialog(
+/// Kişinin adını ve yaş aralığını değiştirtir; vazgeçilirse null.
+Future<({String name, String age})?> showKidDialog(
+  BuildContext context,
+  BalanceAccount kid,
+) async {
+  final v = await showBalanceDialog<PersonAdd>(
+    context: context,
+    builder: (_) => _KidDialog(kid: kid),
+  );
+  return v == null ? null : (name: v.name, age: v.age);
+}
+
+/// Yeni kişi; [list] verilirse onun Windows hesabı da seçilir, [account] seçili gelir.
+Future<PersonAdd?> showPersonDialog(
   BuildContext context, {
-  BalanceAccount? kid,
-  List<BalanceAccount> accounts = const [],
-}) => showDialog(context: context, builder: (_) => _KidDialog(kid, accounts));
+  required BalanceList? list,
+  BalanceAccount? account,
+}) => showBalanceDialog(
+  context: context,
+  builder: (_) => _KidDialog(list: list, account: account),
+);
 
 class _KidDialog extends StatefulWidget {
-  const _KidDialog(this.kid, this.accounts);
-  final BalanceAccount? kid;
-  final List<BalanceAccount> accounts;
+  const _KidDialog({this.kid, this.list, this.account});
+  final BalanceAccount? kid, account;
+  final BalanceList? list;
 
   @override
   State<_KidDialog> createState() => _KidDialogState();
 }
 
 class _KidDialogState extends State<_KidDialog> {
-  late final _name = TextEditingController(text: widget.kid?.name);
+  late final _name = TextEditingController(
+    text: widget.kid?.name ?? widget.account?.shortName,
+  );
   late String _age = widget.kid?.age ?? '';
-  String? _account;
+  late BalanceAccount? _account = widget.account;
+  int _school = 0, _free = 0;
+
+  late final List<BalanceAccount> _accounts = {
+    ?widget.account,
+    if (widget.list case final list?) ...balanceFree(list),
+  }.toList();
+
+  /// Sınırı olduğu hâlde eski motorda bağlanamayan hesap var.
+  bool get _old =>
+      widget.list != null &&
+      !widget.list!.canAdopt &&
+      widget.list!.any((a) => !a.kid && a.limited && !a.hasProfile);
 
   @override
   void dispose() {
@@ -84,10 +114,37 @@ class _KidDialogState extends State<_KidDialog> {
     super.dispose();
   }
 
+  void _setAge(String age) => setState(() {
+    _age = age;
+    final p = KidPreset.byAge[age];
+    _school = p?.school ?? 0;
+    _free = p?.free ?? 0;
+  });
+
+  void _save() {
+    final timed = _age.isNotEmpty && !(_account?.limited ?? false);
+    Navigator.of(context).pop(
+      PersonAdd(
+        name: _name.text.trim(),
+        age: _age,
+        account: _account?.sid,
+        school: timed ? _school : null,
+        free: timed ? _free : null,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = balanceL10n(context);
-    final name = _name.text.trim();
+    final small = Theme.of(context).textTheme.bodySmall;
+    final limited = _account?.limited ?? false;
+    final locks =
+        limited &&
+        [
+          ..._account!.rules,
+          ?_account!.hours,
+        ].any((r) => !balanceSharedActions.contains(r.action));
     return AlertDialog(
       scrollable: true,
       title: Text(
@@ -106,7 +163,37 @@ class _KidDialogState extends State<_KidDialog> {
               decoration: InputDecoration(labelText: l10n.balanceKidName),
               onChanged: (_) => setState(() {}),
             ),
-            const SizedBox(height: 8),
+            if (_accounts.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(l10n.personAccount),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final a in _accounts)
+                    ChoiceChip(
+                      label: Text(a.shortName),
+                      selected: _account?.sid == a.sid,
+                      onSelected: (on) => setState(() {
+                        _account = on ? a : null;
+                        if (on && _name.text.trim().isEmpty) {
+                          _name.text = a.shortName;
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ],
+            if (limited) ...[
+              const SizedBox(height: 8),
+              Text(l10n.personAccountMoves, style: small),
+              if (locks) Text(l10n.personAccountDims, style: small),
+            ] else if (_old) ...[
+              const SizedBox(height: 8),
+              Text(l10n.personAccountOld, style: small),
+            ],
+            const SizedBox(height: 16),
             Text(l10n.balanceKidAge),
             const SizedBox(height: 8),
             Wrap(
@@ -117,41 +204,27 @@ class _KidDialogState extends State<_KidDialog> {
                   ChoiceChip(
                     label: Text(a),
                     selected: _age == a,
-                    onSelected: (on) => setState(() => _age = on ? a : ''),
+                    onSelected: (on) => _setAge(on ? a : ''),
                   ),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.balanceKidAgeHint,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            if (widget.accounts.isNotEmpty) ...[
+            if (widget.kid == null && !limited) ...[
               const SizedBox(height: 16),
-              Text(l10n.personAccount),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final a in widget.accounts)
-                    ChoiceChip(
-                      label: Text(a.shortName),
-                      selected: _account == a.sid,
-                      onSelected: (on) => setState(() {
-                        _account = on ? a.sid : null;
-                        if (on && _name.text.trim().isEmpty) {
-                          _name.text = a.shortName;
-                        }
-                      }),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.personAccountHint,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
+              if (_age.isEmpty)
+                Text(l10n.personNoAgeHint, style: small)
+              else ...[
+                DurationField(
+                  label: l10n.personSchool,
+                  minutes: _school,
+                  onChanged: (m) => setState(() => _school = m),
+                ),
+                const SizedBox(height: 12),
+                DurationField(
+                  label: l10n.personFree,
+                  minutes: _free,
+                  onChanged: (m) => setState(() => _free = m),
+                ),
+              ],
             ],
           ],
         ),
@@ -162,11 +235,7 @@ class _KidDialogState extends State<_KidDialog> {
           child: Text(l10n.back),
         ),
         FilledButton(
-          onPressed: name.isEmpty
-              ? null
-              : () =>
-                    Navigator.of(context)
-                        .pop((name: name, age: _age, account: _account)),
+          onPressed: _name.text.trim().isEmpty ? null : _save,
           child: Text(l10n.balanceSave),
         ),
       ],
@@ -174,13 +243,15 @@ class _KidDialogState extends State<_KidDialog> {
   }
 }
 
-/// Hesaplardan ya da kişilerden biri; [none] verilirse "hiçbiri" seçeneği boş metin döner.
+/// Kişilerden ya da hesaplardan biri; [none] verilirse "hiçbiri" seçeneği boş, [add] verilirse
+/// "yeni kişi" seçeneği [pickNew] döner.
 Future<String?> showKidPicker(
   BuildContext context,
   List<BalanceAccount> kids, {
   required String title,
   String? none,
-}) => showDialog(
+  String? add,
+}) => showBalanceDialog(
   context: context,
   builder: (context) => SimpleDialog(
     title: Text(title),
@@ -189,6 +260,11 @@ Future<String?> showKidPicker(
         SimpleDialogOption(
           onPressed: () => Navigator.of(context).pop(k.sid),
           child: Text(k.shortName),
+        ),
+      if (add != null)
+        SimpleDialogOption(
+          onPressed: () => Navigator.of(context).pop(pickNew),
+          child: Text(add),
         ),
       if (none != null)
         SimpleDialogOption(
@@ -199,7 +275,9 @@ Future<String?> showKidPicker(
   ),
 );
 
-/// Kişi ekler; eklenen profil listede görünür.
+const pickNew = '+';
+
+/// Kişi ekler; eklenen listede görünür.
 class KidAddRow extends ConsumerStatefulWidget {
   const KidAddRow({super.key, required this.host, this.narrow = false});
   final BalanceHost host;
@@ -217,26 +295,15 @@ class _KidAddRowState extends ConsumerState<KidAddRow>
   BalanceHost get host => widget.host;
 
   Future<void> _add() async {
-    final v = await showKidDialog(
+    final add = await showPersonDialog(
       context,
-      accounts: [
-        for (final a in ref.read(balanceProvider(host)).value ?? const [])
-          if (canLink(a) && !a.admin) a,
-      ],
+      list: ref.read(balanceProvider(host)).value,
     );
-    if (v == null || !mounted) return;
-    String? made;
+    if (add == null || !mounted) return;
     await change(
-      person: v.name,
+      add.call,
+      person: add.name,
       done: balanceL10n(context).personAdded,
-      (api) => addPerson(
-        api,
-        name: v.name,
-        age: v.age,
-        account: v.account,
-        made: made,
-        onMade: (sid) => made = sid,
-      ),
     );
   }
 

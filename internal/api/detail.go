@@ -149,6 +149,8 @@ func (s *Service) detail(method string, raw json.RawMessage) string {
 				return who + ": " + kid + " profili"
 			}
 			return who + ": profilsiz"
+		case "balance.adopt":
+			return who + ": sınırları ve süresi " + cmp.Or(kidName(list, p.Profile), fmt.Sprintf("%.40s", p.Name)) + " kişisine geçti"
 		case "balance.gate":
 			switch p.Mode {
 			case balance.GateAllow:

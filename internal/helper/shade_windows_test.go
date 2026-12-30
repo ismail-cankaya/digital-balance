@@ -124,7 +124,7 @@ func TestShadeDrawPassword(t *testing.T) {
 // Uyarıdaki düğme bir kez basılır ve istek bir kez iletilir.
 func TestNoticeAskButton(t *testing.T) {
 	b := &WindowsBalance{title: "Süre azalıyor", ask: 7,
-		body: "Bugünkü bilgisayar sürenizin bitmesine 10 dakika kaldı. Süre dolunca ekran kilitlenir; işinizi kaydedin."}
+		body: "Bugünkü bilgisayar sürenizin bitmesine 10 dakika kaldı. Süre dolunca ekran kilitlenir. İşinizi kaydedin."}
 	dc, save := testBitmap(t, 700, 400)
 	h := b.draw(dc, dpiScale()(380), true)
 	save("notice")

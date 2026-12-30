@@ -341,7 +341,7 @@ func (s store) removeExempt(sid, app string) error {
 }
 
 func (s store) loadExempt(accounts map[string]*account) error {
-	rows, err := s.db.Query(`SELECT sid, app, name, keys FROM balance_exempt ORDER BY rowid`)
+	rows, err := s.r.Query(`SELECT sid, app, name, keys FROM balance_exempt ORDER BY rowid`)
 	if err != nil {
 		return err
 	}

@@ -178,13 +178,20 @@ func (a *account) countApp(app *App, step time.Duration) {
 	a.dirty[key] = true
 }
 
-type store struct{ db *db.DB }
+type store struct {
+	db *db.DB
+	r  reader // hesapların okunduğu yer: veritabanı ya da süren işlem
+}
 
-func openStore(d *db.DB) (store, error) { return store{d}, d.Migrate("balance", schema...) }
+type reader interface {
+	Query(query string, args ...any) (*sql.Rows, error)
+}
+
+func openStore(d *db.DB) (store, error) { return store{d, d}, d.Migrate("balance", schema...) }
 
 func (s store) load() (map[string]*account, error) {
 	out := map[string]*account{}
-	rows, err := s.db.Query(`SELECT a.sid, a.name, a.zone, a.day, a.shared, a.child, a.kid, a.age, a.profile, a.paused, a.gate, COALESCE(u.ms, 0) FROM balance_accounts a
+	rows, err := s.r.Query(`SELECT a.sid, a.name, a.zone, a.day, a.shared, a.child, a.kid, a.age, a.profile, a.paused, a.gate, COALESCE(u.ms, 0) FROM balance_accounts a
 		LEFT JOIN balance_usage u ON u.sid = a.sid AND u.day = a.day AND u.app = ''`)
 	if err != nil {
 		return nil, err
@@ -207,7 +214,7 @@ func (s store) load() (map[string]*account, error) {
 			return nil, err
 		}
 	}
-	rules, err := s.db.Query(`SELECT sid, id, app, app_name, app_keys, minutes, action, skip_day, extra_day, extra_ms, hours, until_ms, off_days, day_minutes FROM balance_rules ORDER BY id`)
+	rules, err := s.r.Query(`SELECT sid, id, app, app_name, app_keys, minutes, action, skip_day, extra_day, extra_ms, hours, until_ms, off_days, day_minutes FROM balance_rules ORDER BY id`)
 	if err != nil {
 		return nil, err
 	}
@@ -268,7 +275,7 @@ func encodeKeys(keys []string) string {
 
 func (s store) appUsage(sid, day string) (map[string]time.Duration, error) {
 	out := map[string]time.Duration{}
-	rows, err := s.db.Query(`SELECT app, ms FROM balance_usage WHERE sid = ? AND day = ? AND app <> ''`, sid, day)
+	rows, err := s.r.Query(`SELECT app, ms FROM balance_usage WHERE sid = ? AND day = ? AND app <> ''`, sid, day)
 	if err != nil {
 		return out, err
 	}

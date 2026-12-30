@@ -14,7 +14,7 @@ Sınama: `sh scripts/test.sh`. Derleme: `sh scripts/release.sh`.
 |---|---|
 | `contract` | Zarf, metot ve hata adları, `vectors/messages.json` |
 | `internal/api` | İstekleri yanıtlar, yetkiye ayrıca bakar, olayları sıraya koyar; köprü iki dakika yoksa sayacı durdurur |
-| `internal/balance` | `engine.go` sayaç ve kararlar; `store.go` şema; `schedule.go` saatler ve öncelik; `kid.go` profiller; `gate.go`, `newapp.go` izinli uygulamalar; `category.go`, `homework.go`, `breaks.go`, `tasks.go`, `week.go`, `holiday.go`; `guard.go` açık kapılar; `quick.go` ara ver ve süre ver; `import.go` eski verinin taşınması; `fake.go` deneme motorunun sahte Windows'u |
+| `internal/balance` | `engine.go` sayaç ve kararlar; `store.go` şema; `schedule.go` saatler ve öncelik; `kid.go` profiller; `adopt.go` hesabı kişiye geçirme; `gate.go`, `newapp.go` izinli uygulamalar; `category.go`, `homework.go`, `breaks.go`, `tasks.go`, `week.go`, `holiday.go`; `guard.go` açık kapılar; `quick.go` ara ver ve süre ver; `import.go` eski verinin taşınması; `fake.go` deneme motorunun sahte Windows'u |
 | `internal/win` | Hizmet, kurma ve kaldırma, yerel kanal |
 | `internal/helper`, `internal/shade` | Oturumdaki yardımcı; uyarı pencereleri ve karartma ekranı |
 | `internal/session`, `ipc`, `protocol` | Yardımcı süreçleri başlatma ve onlarla konuşma |
@@ -33,5 +33,8 @@ Bilinen sınırlar: Windows yöneticisi olan kişi hizmeti durdurabilir. `sessio
 |---|---|
 | 1.1.1 | Süre, saat ve tarih silindirle seçilir (`wheel.dart`); `ChoiceButtons` yazılar sığmayınca liste olur, kelime bölünmez. Motor değişmedi |
 | 1.2.0 | Kişi sayfası: kalan süre, 15 dk ver, Şimdi kilitle ve dört ayar; kalanı **Diğer ayarlar**'da (`PersonSection.more`). "Bu hesabı kardeşim de kullanıyor" ve "Kardeşime verdim" (`lend.dart`) var olan ortak hesap, `childOnly` ve profil çağrılarını sırayla yapar. `BalanceView.top` ilk sayfanın üstüne cihaz seçimi koyar. Motor değişmedi |
+| 1.2.1 | Pencereler `showBalanceDialog` (`motion.dart`) ile açılır: telefonda alttan, geniş ekranda ortadan, 0,2 sn. Motor değişmedi |
+| 1.2.2 | Yazılar kısaldı: açıklama en çok iki kısa cümle, noktalı virgül, uzun çizgi ve parantez yok. `categoryNavHint`, `balanceHoursHint`, `breaksHint` ve `earnedHint` kaldırıldı. Motorda yalnız süre uyarılarının noktalaması değişti (`internal/helper/balance.go`) |
+| 1.3.0 | **Denetlediklerim**: kişi listesi, ekleme penceresinde yaşa göre süre ve Windows hesabı. `balance.adopt`: hesabın sınırları, süresi, görevleri ve kaydı tek işlemde kişiye geçer; yeni hâl aynı işlemin içinden okunur. Profil silinince kişinin kendi hesabındaki eski sınırlar da silinir. `copyBalanceRules` kaldırıldı, kişiye özel sözler genelleşti |
 | 1.1.0 | Ekranlar cihaz → kişi → başlık düzeninde ([yer tablosu](screens-1.1.md)); ek süre bir güne kadar her dakika (`giveMax`) |
 | 1.0.0 | Uzaktan kontrol 6.4.3'ten ayrıldı |

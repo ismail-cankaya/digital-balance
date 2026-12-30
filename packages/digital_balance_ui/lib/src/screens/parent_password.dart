@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../widgets.dart';
 
@@ -30,7 +31,7 @@ Future<bool> showShareDialog(
     context,
     listen: false,
   ).read(balanceProvider(host).notifier);
-  return await showDialog<bool>(
+  return await showBalanceDialog<bool>(
         context: context,
         barrierDismissible: false,
         builder: (_) => _SecretDialog(
@@ -73,7 +74,7 @@ Future<void> showProofDialog(
   required bool windows,
   required String admin,
   required Future<void> Function(String proof, String? account) submit,
-}) => showDialog<bool>(
+}) => showBalanceDialog<bool>(
   context: context,
   barrierDismissible: false,
   builder: (context) => _SecretDialog(
@@ -108,7 +109,7 @@ class ParentPasswordGroup extends ConsumerWidget {
   Future<void> _open(BuildContext context, WidgetRef ref, _Task task) {
     final l10n = balanceL10n(context);
     final n = ref.read(balanceProvider(host).notifier);
-    return showDialog<bool>(
+    return showBalanceDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (_) => _SecretDialog(

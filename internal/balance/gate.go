@@ -256,7 +256,7 @@ func (s store) removeGated(sid, app string) error {
 }
 
 func (s store) loadGate(accounts map[string]*account) (err error) {
-	rows, err := s.db.Query(`SELECT sid, app, name, keys, rule FROM balance_gate`)
+	rows, err := s.r.Query(`SELECT sid, app, name, keys, rule FROM balance_gate`)
 	if err != nil {
 		return err
 	}

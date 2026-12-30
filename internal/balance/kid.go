@@ -54,26 +54,16 @@ func (e *Engine) SaveKid(sid, name, age string) (string, error) {
 	}
 	e.mu.Lock()
 	err := func() error {
-		count, last := 0, 0
-		for _, a := range e.accounts {
-			if !a.kid {
-				continue
-			}
-			count++
-			n, _ := strconv.Atoi(strings.TrimPrefix(a.sid, kidPrefix))
-			last = max(last, n)
-			if a.sid != sid && strings.EqualFold(a.name, name) {
-				return ErrName
-			}
+		if err := e.kidNameFree(sid, name); err != nil {
+			return err
 		}
 		a := e.accounts[sid]
 		if sid == "" {
-			if count >= maxKids {
-				return ErrTooMany
+			var err error
+			if a, err = e.newKid(name); err != nil {
+				return err
 			}
-			sid = kidPrefix + strconv.Itoa(last+1)
-			a = newAccount(sid, name)
-			a.kid = true
+			sid = a.sid
 			e.roll(a, e.o.Now().Round(0))
 		} else if a == nil || !a.kid {
 			return ErrUnknown
@@ -93,7 +83,35 @@ func (e *Engine) SaveKid(sid, name, age string) (string, error) {
 	return sid, nil
 }
 
+func (e *Engine) kidNameFree(sid, name string) error {
+	for _, a := range e.accounts {
+		if a.kid && a.sid != sid && strings.EqualFold(a.name, name) {
+			return ErrName
+		}
+	}
+	return nil
+}
+
+// newKid boş profildir; kaydedilmez ve hesaplara eklenmez.
+func (e *Engine) newKid(name string) (*account, error) {
+	count, last := 0, 0
+	for _, a := range e.accounts {
+		if a.kid {
+			count++
+			n, _ := strconv.Atoi(strings.TrimPrefix(a.sid, kidPrefix))
+			last = max(last, n)
+		}
+	}
+	if count >= maxKids {
+		return nil, ErrTooMany
+	}
+	a := newAccount(kidPrefix+strconv.Itoa(last+1), name)
+	a.kid = true
+	return a, nil
+}
+
 // RemoveKid profili, sınırlarını ve kullanım kaydını siler; bağlı olduğu hesaplar profilsiz kalır.
+// Kişinin kendi hesabında bağlanmadan önceki sınırlar da kalkar; ortak hesabınkiler sahibinindir.
 func (e *Engine) RemoveKid(sid string) error {
 	e.mu.Lock()
 	err := func() error {
@@ -121,6 +139,10 @@ func (e *Engine) RemoveKid(sid string) error {
 		for _, x := range e.accounts {
 			if x.profile == sid {
 				x.profile = ""
+				if !x.shared {
+					x.rules, x.breaks, x.rest, x.gate, x.list = nil, Breaks{}, rest{}, GateOpen, nil
+					x.homework, x.homeworkSkip, x.zone = nil, "", ""
+				}
 			}
 		}
 		return nil
@@ -206,7 +228,12 @@ func (s store) removeKid(sid string) error {
 		return err
 	}
 	defer tx.Rollback()
+	const own = `(SELECT sid FROM balance_accounts WHERE profile = ? AND shared = 0)`
 	for _, q := range []string{
+		`DELETE FROM balance_asks WHERE sid IN ` + own,
+		`DELETE FROM balance_rules WHERE sid IN ` + own,
+		`DELETE FROM balance_gate WHERE sid IN ` + own,
+		`UPDATE balance_accounts SET zone = '', gate = 'open', homework = '', homework_skip = '', breaks = '' WHERE profile = ? AND shared = 0`,
 		`DELETE FROM balance_asks WHERE sid = ?`,
 		`DELETE FROM balance_rules WHERE sid = ?`,
 		`DELETE FROM balance_exempt WHERE sid = ?`,

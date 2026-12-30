@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../widgets.dart';
 import 'app_picker.dart';
@@ -20,7 +21,7 @@ String balanceCategoryName(BalanceLocalizations l10n, BalanceCategory? c) =>
 
 /// Sınır konacak kategoriyi seçtirir; vazgeçilirse null.
 Future<BalanceApp?> pickBalanceCategory(BuildContext context) =>
-    showDialog<BalanceApp>(
+    showBalanceDialog<BalanceApp>(
       context: context,
       builder: (context) {
         final l10n = balanceL10n(context);
@@ -56,7 +57,7 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage>
 
   Future<void> _pick(BalanceApp app, {required bool manual}) async {
     final l10n = balanceL10n(context);
-    final f = await showDialog<Future<BalanceList> Function(BalanceApi)>(
+    final f = await showBalanceDialog<Future<BalanceList> Function(BalanceApi)>(
       context: context,
       builder: (context) => SimpleDialog(
         title: Text(app.name),

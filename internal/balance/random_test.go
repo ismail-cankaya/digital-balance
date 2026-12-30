@@ -80,7 +80,11 @@ func randomRun(t *testing.T, seed uint64) {
 		case 7:
 			do(fmt.Sprint("ortak ", on), r.Share(kid, on))
 		case 8:
-			do("profil", r.SetProfile(kid, []string{"", kidA}[pick(2)]))
+			if on {
+				do("taşı", r.Adopt(kid, kidA, "", ""))
+			} else {
+				do("profil", r.SetProfile(kid, []string{"", kidA}[pick(2)]))
+			}
 		case 9:
 			do("çocuk", r.SetChildOnly(kid, on))
 		case 10:

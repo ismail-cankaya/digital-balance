@@ -1206,6 +1206,11 @@ func (e *Engine) resolve(ctx context.Context, sid, id string) (App, error) {
 	return a, nil
 }
 
+// sameTarget: r ile x aynı şeyi sınırlar.
+func sameTarget(r, x Rule) bool {
+	return r.whole() && x.whole() && r.hours() == x.hours() || r.Category() == x.Category() && x.matches(&r.App)
+}
+
 func (e *Engine) save(sid string, r Rule, days LimitDays, list []Account) error {
 	a := e.accounts[sid]
 	if a == nil {
@@ -1227,9 +1232,7 @@ func (e *Engine) save(sid string, r Rule, days LimitDays, list []Account) error 
 		a.zone = e.o.Zone()
 	}
 	// Aynı uygulama başka adından seçilmiş olabilir: ikinci kural açılmaz, var olan değişir.
-	old := slices.IndexFunc(a.rules, func(x Rule) bool {
-		return r.whole() && x.whole() && r.hours() == x.hours() || r.Category() == x.Category() && x.matches(&r.App)
-	})
+	old := slices.IndexFunc(a.rules, func(x Rule) bool { return sameTarget(r, x) })
 	if old >= 0 {
 		r.SkipDay, r.Extra, r.ExtraDay, r.ExtraUntil = a.rules[old].SkipDay, a.rules[old].Extra, a.rules[old].ExtraDay, a.rules[old].ExtraUntil
 		if days.Off == nil {

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../text.dart';
 import '../widgets.dart';
 import 'frame.dart';
@@ -57,7 +58,7 @@ class _TasksBodyState extends ConsumerState<TasksBody>
   }) => change(f, person: widget.account.shortName, done: done);
 
   Future<void> _edit(BalanceAccount a, [BalanceTask? task]) async {
-    final t = await showDialog<BalanceTask>(
+    final t = await showBalanceDialog<BalanceTask>(
       context: context,
       builder: (_) => _TaskDialog(limits: balanceTaskLimits(a), task: task),
     );
@@ -152,7 +153,6 @@ class _TasksBodyState extends ConsumerState<TasksBody>
           children: [
             ValueRow(
               title: l10n.earnedToday,
-              subtitle: l10n.earnedHint,
               value: balanceTime(l10n, Duration(minutes: earned)),
             ),
           ],

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../widgets.dart';
 
 /// Mola ayarının özeti; kapalıysa null.
@@ -20,7 +21,7 @@ Future<BalanceBreaks?> showBreaksDialog(
   BuildContext context,
   String name,
   BalanceBreaks value,
-) => showDialog<BalanceBreaks>(
+) => showBalanceDialog<BalanceBreaks>(
   context: context,
   builder: (_) => _BreaksDialog(name: name, value: value),
 );

@@ -40,7 +40,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceHint =>
-      'Time is counted while signed in and unlocked. The counter pauses after 5 minutes without input or sound.';
+      'Time runs while the computer is on and unlocked. It stops after 5 minutes without use or sound.';
 
   @override
   String get balanceUnsupported =>
@@ -127,7 +127,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String balanceClockBehindHint(String day) {
-    return 'The counter is waiting on $day. If the clock is right, correct the day; counted time isn\'t lost.';
+    return 'The timer is waiting on $day. If the clock is right, correct the day, no time is lost.';
   }
 
   @override
@@ -146,11 +146,11 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceAdminWarning =>
-      'This person is a Windows administrator and can stop the counter. For the limit to work, change their account to a standard account.';
+      'This person is a Windows administrator and can stop the timer. Change the account to a standard one.';
 
   @override
   String balanceElevationNote(String admins) {
-    return 'While there is a limit, Admin Mode only opens with the password of a Windows administrator account: $admins. Make sure you know its password.';
+    return 'With a limit on, Admin Mode needs the Windows password of one of these accounts: $admins. Make sure you know it.';
   }
 
   @override
@@ -195,7 +195,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceAppLockHint =>
-      'The screen only locks while this app is in front. Whoever unlocks it has 60 seconds to close the app.';
+      'The screen locks when this app comes to the front. Whoever unlocks it has 60 seconds to close the app.';
 
   @override
   String get balanceApplyAgain => 'Apply again today';
@@ -213,15 +213,15 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceDimHint =>
-      'All screens go black. Programs aren\'t closed; the computer can be shut down or the account switched from there.';
+      'The screen goes black, open programs aren\'t closed.';
 
   @override
   String get balanceAppDimHint =>
-      'The screen only goes black while this app is in front. It comes back when another app is opened.';
+      'The screen goes black while this app is in front and comes back in another app.';
 
   @override
   String get balanceSleepHint =>
-      'The computer goes to sleep. If woken, it sleeps again after 60 seconds.';
+      'The computer goes to sleep. If it\'s woken up, it sleeps again after 60 seconds.';
 
   @override
   String balanceAsking(String name) {
@@ -321,17 +321,13 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceNoHours => 'No allowed hours set';
 
   @override
-  String get balanceHoursHint =>
-      'The computer can only be used during the hours you choose';
-
-  @override
   String balanceHoursDialog(String name) {
     return '$name: allowed hours';
   }
 
   @override
   String get balanceHoursNote =>
-      'On the chosen days the computer can only be used during these hours. Days you don\'t choose are unrestricted. The daily limit still applies within these hours.';
+      'On the days you choose, the computer can be used only in these hours. The daily time still applies.';
 
   @override
   String get balanceHoursActionLabel => 'When the hours end';
@@ -380,7 +376,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceSharedHint =>
-      'Others use this account too. When time runs out the screen goes black and opens with the password';
+      'Someone else uses this account too. When time is up the screen goes black and opens with a password.';
 
   @override
   String get balanceSharedParent =>
@@ -398,7 +394,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceShareBody =>
-      'When time is up all screens go black and a password is asked. After entering it you choose how long to keep the computer open. Enter the password once so we know you remember it; it isn\'t stored.';
+      'When time is up the screen goes black and asks for your password. Enter it once to make sure you know it, it isn\'t saved.';
 
   @override
   String get balanceShareTurnOn => 'Turn on';
@@ -408,7 +404,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String balanceShareFirstBody(String name) {
-    return '$name is this computer\'s only administrator account. A limit can\'t be set because no other account could unlock it when time is up.\n\nIf you make the account shared, the screen goes black when time is up and asks for a password. You enter it and continue.';
+    return 'A limit can\'t be set because $name is the only administrator account.\n\nMake the account shared and you can set one. When time is up the screen goes black and you open it with your password.';
   }
 
   @override
@@ -429,7 +425,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String balanceParentNoneAccount(String account) {
-    return 'The black screen opens with the Windows password of $account. You can set a separate password';
+    return 'The Windows password of $account opens the black screen. You can set a separate password.';
   }
 
   @override
@@ -454,7 +450,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceParentRemoteHint =>
-      'Someone who learns the Windows password can\'t change the parent password on this computer. If you lose the phone as well, the password can\'t be reset.';
+      'Someone who knows your Windows password can\'t change the parent password. If you lose your phone too, you can\'t reset it.';
 
   @override
   String get balanceParentRemoteOn => 'Limit resetting to the phone';
@@ -488,7 +484,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceParentForgotBody =>
-      'Reset with a Windows administrator account. Paired phones are notified.';
+      'It\'s reset with a Windows administrator account. Paired phones are told.';
 
   @override
   String get balanceParentForgotRemote =>
@@ -500,14 +496,14 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceSharedAdminWarning =>
-      'While using this account, the person you supervise counts as a Windows administrator and can stop the timer. Giving them their own standard account is the safest option.';
+      'The person you supervise can stop the timer in this account. Create a separate standard account for them.';
 
   @override
   String get balanceChildOnly => 'Don\'t count my time';
 
   @override
   String get balanceChildOnlyHint =>
-      'Time only runs when you hand the computer to someone. If you forget to pick the person, no limits are applied';
+      'Time runs only after you tap \"Hand over\". If you forget, no limit applies.';
 
   @override
   String get balanceDaysSame => 'Same every day';
@@ -535,7 +531,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceSchoolNightHint =>
-      'Ends at 20:30 Sunday to Thursday and at 22:00 on Friday and Saturday. You can change the hours afterwards';
+      'Ends at 20:30 on school nights and 22:00 on Friday and Saturday';
 
   @override
   String get balanceHolidays => 'Holidays';
@@ -548,7 +544,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceHolidayHint =>
-      'On holidays, Saturday\'s time and hours apply. The day before a holiday counts as a Friday, the last day before school as a Sunday. Applied to all accounts';
+      'On holidays Saturday\'s time and hours apply. This is for all accounts.';
 
   @override
   String balanceHolidayLong(int days) {
@@ -559,8 +555,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceHolidayOverlap => 'These days overlap with another holiday';
 
   @override
-  String get balanceKidsHint =>
-      'Your child, or anyone you want to supervise. Their time and limits are their own';
+  String get balanceKidsHint => 'Each person has their own time and limits';
 
   @override
   String get balanceKidAdd => 'Add person';
@@ -572,7 +567,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceKidName => 'Name';
 
   @override
-  String get balanceKidAge => 'Age range (optional)';
+  String get balanceKidAge => 'Age range, optional';
 
   @override
   String get balanceKidNoAge => 'No age range chosen';
@@ -581,6 +576,9 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String balanceKidAgeValue(String age) {
     return 'Age $age';
   }
+
+  @override
+  String get balanceKidWho => 'Who is using it?';
 
   @override
   String balanceKidOf(String account) {
@@ -595,7 +593,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String balanceKidUserHint(String name) {
-    return '$name. Time is recorded to their profile and their limits are applied';
+    return '$name. Their time runs and their limits apply';
   }
 
   @override
@@ -604,29 +602,28 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceKidLimitNote =>
-      'The limit is applied in the account where this person is selected. In a shared account, or if a parent password is set, the black screen opens with the password';
+      'The limit applies in the account where this person is chosen.';
 
   @override
-  String get balanceKidRemoveTitle => 'Delete profile';
+  String get balanceKidRemoveTitle => 'Delete person';
 
   @override
   String get balanceKidRemove => 'Delete';
 
   @override
   String balanceKidRemoveConfirm(String name) {
-    return 'Delete the profile for $name?';
+    return 'Delete $name?';
   }
 
   @override
   String get balanceKidRemoveBody =>
-      'Their limits and usage records are deleted too. Their limits will no longer be applied in the linked account';
+      'Their limits and usage history are deleted too, and you can\'t undo it. Their own Windows account will have no limits.';
 
   @override
   String get balancePreset => 'Suggested settings';
 
   @override
-  String get balancePresetHint =>
-      'Time and hours by age; you can change them later';
+  String get balancePresetHint => 'Time and hours by age';
 
   @override
   String get balancePresetShow => 'Show';
@@ -651,7 +648,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balancePresetNote =>
-      'This is a starting suggestion, not an official rule. It replaces the current daily time and allowed hours; app limits stay.';
+      'These replace the current daily time and allowed hours. You can change them later.';
 
   @override
   String get childTitle => 'My time and rules';
@@ -695,15 +692,15 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get childWhyHours =>
-      'It is outside the allowed hours. That\'s why the screen may go black or lock.';
+      'It\'s outside the allowed hours. The screen may go black or lock.';
 
   @override
   String get childWhyLimit =>
-      'Today\'s time is over. That\'s why the screen may go black or lock. It starts again tomorrow.';
+      'Today\'s time is up and starts again tomorrow. The screen may go black or lock.';
 
   @override
   String childWhyApp(String app) {
-    return 'Today\'s time for $app is over. Other apps stay open.';
+    return 'Today\'s time for $app is up. You can use other apps.';
   }
 
   @override
@@ -714,7 +711,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get childSeenAppsHint =>
-      'App names and times are kept on this computer for 90 days. A parent can see them on their phone by day and as a weekly summary. They aren\'t sent to any server on the internet';
+      'The app\'s name and time stay on this computer for 90 days. Your parent can see them on their phone, they aren\'t sent to the internet.';
 
   @override
   String get childSeenLog => 'Time and rule changes';
@@ -728,7 +725,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get childSeenPhoneHint =>
-      'It can open the computer\'s screen, open windows and files. A notice is shown at the top while the screen is being viewed; it may not appear if a parent allowed hiding it in settings. It can also record the screen to a video; the notice always appears while recording';
+      'It can see and record the screen and open windows and files. A message always shows while recording, but your parent can hide it while only watching.';
 
   @override
   String get childUnseen => 'What digital balance doesn\'t record';
@@ -763,7 +760,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get protectHint =>
-      'The time limit is strong enough that a child can\'t get past it without breaking the computer, but it isn\'t unbreakable. You carry out the steps below; the app doesn\'t change Windows settings.';
+      'Do these steps yourself, the app doesn\'t change Windows settings. No limit is impossible to get around.';
 
   @override
   String get protectDoors => 'Open gaps';
@@ -782,7 +779,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get protectDoorAdminHint =>
-      'A child using this account can stop the service. Make the account standard';
+      'The person using this account can stop the service. Make the account standard';
 
   @override
   String get protectDoorUac =>
@@ -790,7 +787,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get protectDoorUacHint =>
-      'Answering \"Yes\" in the administrator window is enough. You can make it ask for a password with the step below';
+      'Answering \"Yes\" to the admin prompt is enough. Use the step below to ask for a password.';
 
   @override
   String protectDoorUnlimited(String account) {
@@ -799,43 +796,43 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get protectDoorUnlimitedHint =>
-      'If a child can open this account, no limit is applied. Set a limit or don\'t share the account\'s password';
+      'This account has no limit. Set one or don\'t share its password.';
 
   @override
   String get protectSteps => 'To make it stronger';
 
   @override
   String get protectAccount =>
-      'A separate standard account for the child (strongest)';
+      'Create a separate standard account for the child';
 
   @override
   String get protectAccountSteps =>
-      '1. Windows Settings → Accounts → Other users → Add account.\n2. Leave the account type as \"Standard User\".\n3. Use a strong password on your own account and don\'t share it with the child.\n4. Come back to this page and set a limit on the new account or choose the child\'s profile.';
+      '1. Open Windows Settings → Accounts → Other users → Add account.\n2. Leave the account type as \"Standard User\".\n3. Don\'t share your own password with the child.\n4. Come back here and set a limit on the new account.';
 
   @override
   String get protectUac => 'Make Windows permission prompts ask for a password';
 
   @override
   String get protectUacSteps =>
-      'Important on a shared account. If your account has no password, set one first; otherwise this step has no effect.\n1. Type \"cmd\" in Start and choose \"Run as administrator\".\n2. Paste this line:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nTo undo it, use 5 instead of the 1 at the end.';
+      'If your account has no password, set one first.\n1. Type \"cmd\" in Start and choose \"Run as administrator\".\n2. Paste this line:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nTo undo it, use 5 instead of the 1 at the end.';
 
   @override
   String get protectPhone => 'Don\'t pair the child\'s phone';
 
   @override
   String get protectPhoneSteps =>
-      'A paired phone sees everyone\'s usage on this computer and manages it remotely. If the child\'s phone is paired, remove it under Settings → Devices. Use a screen lock on your own phone.';
+      'A paired phone can control this computer. If the child\'s phone is paired, remove it in Settings → Devices, and use a screen lock on your own phone.';
 
   @override
   String get protectSafe => 'Safe Mode and starting another system';
 
   @override
   String get protectSafeSteps =>
-      'In Safe Mode, or in another system started from USB, the limit most likely won\'t work; this wasn\'t tested and sends no notification. A child can get there from Windows\' recovery menu.\n1. Turn on Windows Settings → Privacy & security → Device encryption (or BitLocker) and keep the recovery key to yourself.\n2. Setting a password in the computer\'s BIOS/UEFI makes starting from USB harder. Don\'t forget it; it is hard to recover.';
+      'The limit may not work in Safe Mode or in a system started from USB, and you won\'t be told.\n1. Turn on Windows Settings → Privacy & security → Device encryption and keep the recovery key.\n2. Set a BIOS password. Don\'t forget it, it\'s hard to reset.';
 
   @override
   String get protectAlerts =>
-      'Your phone is notified if the service stays off for more than 3 minutes or a new Windows account is created. Time while the computer is off or asleep isn\'t counted.';
+      'Your phone gets a notification if the limit stops for more than 3 minutes or a new Windows account is created.';
 
   @override
   String get quickTitle => 'Quick actions from the phone';
@@ -845,14 +842,14 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get quickFingerHint =>
-      'For lock now, resume and give time, this phone\'s fingerprint or screen lock is asked for instead of the password. Don\'t turn this on if your child\'s fingerprint is registered on this phone';
+      'Asks for this phone\'s fingerprint or screen lock instead of the password. Don\'t turn it on if your child\'s fingerprint is saved on this phone.';
 
   @override
   String get quickPauseShort => 'Lock now';
 
   @override
   String get quickPauseHint =>
-      'The screen goes black immediately and time doesn\'t run. Ends when you resume or at midnight';
+      'The screen goes black right away and time stops. It ends when you resume it or at midnight.';
 
   @override
   String get quickPaused => 'Locked';
@@ -892,7 +889,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String gateHint(String name) {
-    return 'When a closed app comes to the front in $name, the screen goes black; it comes back when another app is opened. Websites aren\'t affected.';
+    return 'The screen goes black when a closed app is opened in $name. Websites aren\'t affected.';
   }
 
   @override
@@ -900,7 +897,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get gateAllowOnlyHint =>
-      'Apps not in the list don\'t open. The desktop, File Explorer, Settings and Windows\' own tools stay open';
+      'Only the apps in the list open. The desktop, File Explorer and Settings are always open.';
 
   @override
   String get gateAllowed => 'Allowed';
@@ -954,7 +951,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get gateNewHint =>
-      'Apps installed now can open. Apps added later open once you allow them; the child asks from the black screen and the request comes to your phone';
+      'Installed apps open, and new ones need permission. The request comes to your phone.';
 
   @override
   String get gateSuggested => 'Suggested for this age';
@@ -969,7 +966,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get gateAskingHint =>
-      'If you allow it, it opens; if not, it is added to the blocked apps';
+      'If you don\'t allow it, it\'s added to the blocked apps';
 
   @override
   String get gateDeny => 'Block';
@@ -984,11 +981,8 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get categoryTitle => 'App categories';
 
   @override
-  String get categoryNavHint => 'Games, video, chat, study';
-
-  @override
   String get categoryHint =>
-      'Time set on a category is shared by all apps in it. Categories are guessed; if one is wrong, tap the app to correct it. Applies to all accounts. Games and videos opened in a browser count toward the browser\'s time.';
+      'The apps in the category share this time. Tap an app in the wrong category to correct it.';
 
   @override
   String get categoryGame => 'Games';
@@ -1036,7 +1030,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get homeworkNote =>
-      'During these hours only apps in the Study category, File Explorer and Settings open; everything else goes black. If homework needs a browser, set the browser to Study on the App categories page.';
+      'Only apps in the Study category open in these hours. If the browser is needed too, set its category to Study.';
 
   @override
   String get homeworkRemove => 'Remove homework time';
@@ -1087,7 +1081,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get weekOffHint =>
-      'The Digital balance service wasn\'t running while the computer was on. Usage during that time isn\'t in this summary';
+      'Digital balance wasn\'t running then, so usage wasn\'t recorded';
 
   @override
   String get weekDays => 'Days';
@@ -1110,10 +1104,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get breaksTitle => 'Breaks and eye rest';
-
-  @override
-  String get breaksHint =>
-      'Reminder or mandatory break after a long time at the screen';
 
   @override
   String get breaksSet => 'Set up';
@@ -1149,7 +1139,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get breaksForceHint =>
-      'The screen is black during the break; it is announced one minute ahead. The parent password ends the break. When off, there is only a reminder';
+      'The screen goes black during the break, with a notice one minute before';
 
   @override
   String breaksForced(int every, int length) {
@@ -1172,7 +1162,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get taskHint =>
-      'Time earned by finishing tasks. The child says “I\'m done” on the computer; once you approve, the time is added to that day\'s limit.';
+      'The child says \"Done\" and this time is added to the day when you approve.';
 
   @override
   String taskCount(int count) {
@@ -1230,7 +1220,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get taskNoLimit =>
-      'Set a daily time first; earned time is added to it';
+      'Set a daily time first, earned time is added to it';
 
   @override
   String get taskApproveTitle => 'Done';
@@ -1275,11 +1265,11 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get allBalanceMissing =>
-      'Some computers couldn\'t be read; the total may be incomplete.';
+      'Some computers couldn\'t be reached, so the total may be incomplete.';
 
   @override
   String get allBalanceSeparate =>
-      'Accounts with the same name are added up. Each computer has its own limit: when time is up on one, it continues on the other. To limit the total, split the time between computers.';
+      'Each computer has its own time. When it\'s up on one, the other keeps going.';
 
   @override
   String get allBalanceNoReach => 'Unreachable';
@@ -1301,19 +1291,19 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get setupAbsentHint =>
-      'Applies time limits on this computer. Install it only on the computer you want to limit.';
+      'Install it on the computer where you want time limits.';
 
   @override
   String get setupWaiting =>
-      'The earlier limits aren\'t applied right now. Installing moves the settings, profiles and times as they are.';
+      'Your earlier limits aren\'t working now. They all come back once you install it.';
 
   @override
   String get setupStopped =>
-      'Digital balance isn\'t running; limits aren\'t applied. Restart the computer.';
+      'Digital balance isn\'t running, so limits aren\'t applied. Restart the computer.';
 
   @override
   String get setupMismatch =>
-      'Digital balance and the app have incompatible versions; limits aren\'t applied. Update both.';
+      'Limits aren\'t applied because the versions don\'t match. Update Digital balance and the app.';
 
   @override
   String get setupInstallTitle => 'Install Digital balance?';
@@ -1323,12 +1313,12 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String setupInstallBody(String version) {
-    return 'Version $version is downloaded from GitHub, verified and installed. Windows asks for administrator approval.';
+    return 'Version $version is downloaded and installed. Windows asks for your approval.';
   }
 
   @override
   String get setupInstallEffect =>
-      'Installing doesn\'t add new limits; any earlier limits are applied again.';
+      'If you set limits before, they start working again.';
 
   @override
   String get setupUpdateKeeps => 'Limits and times stay.';
@@ -1368,7 +1358,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get setupRemoveBody =>
-      'Limits, profiles and usage times on this computer are deleted. The parent password stays.';
+      'The limits, profiles and usage times on this computer are deleted and you can\'t undo it. The parent password stays.';
 
   @override
   String get setupRemoveYes => 'Remove';
@@ -1377,18 +1367,18 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get setupRemoveFailed => 'Couldn\'t remove Digital balance';
 
   @override
-  String get setupCancelled => 'Not approved; nothing changed.';
+  String get setupCancelled => 'Not approved, nothing changed.';
 
   @override
   String get setupOffline =>
-      'Couldn\'t download. Check the internet connection.';
+      'Couldn\'t download. Check your internet connection.';
 
   @override
   String get setupMissing => 'This version wasn\'t found on the download page.';
 
   @override
   String get setupUntrusted =>
-      'The downloaded file isn\'t the expected one; it wasn\'t installed.';
+      'The downloaded file didn\'t pass the security check, so it wasn\'t installed.';
 
   @override
   String get setupBusy => 'Another installation is in progress.';
@@ -1405,7 +1395,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get phoneChildIntro =>
-      'Once on, only the apps you choose and the phone (calls, emergency calls) can be used. A password is needed to leave.';
+      'Only the apps you choose and the phone can be used, emergency calls always work. Leaving needs the password.';
 
   @override
   String get phoneChildNeedAccess => 'Accessibility permission is needed';
@@ -1439,8 +1429,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get phoneChildTime => 'Time';
 
   @override
-  String get phoneChildTimeHint =>
-      'Only runs while the screen is on; apps close when it ends';
+  String get phoneChildTimeHint => 'Apps close when time is up';
 
   @override
   String get phoneChildNoLimit => 'Unlimited';
@@ -1449,14 +1438,14 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get phoneChildPassword => 'Child mode password';
 
   @override
-  String get phoneChildPasswordSet => 'Set; tap to change';
+  String get phoneChildPasswordSet => 'Tap to change it';
 
   @override
   String get phoneChildPasswordNone => 'Not set';
 
   @override
   String get phoneChildPasswordRule =>
-      '4–12 digits. Choose something different from the phone\'s screen lock.';
+      'Enter 4 to 12 digits. Make it different from the phone\'s screen lock.';
 
   @override
   String get phoneChildPasswordAgain => 'Password again';
@@ -1476,7 +1465,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get phoneChildLimits =>
-      'If you forget the password, start the phone in safe mode and turn off Remote Control\'s accessibility permission. A child who knows this can do it too; the mode isn\'t an unbreakable lock.';
+      'If you forget the password, start the phone in safe mode and turn off Remote Control\'s accessibility permission. A child who knows this can get out too.';
 
   @override
   String get phoneChildGrant => 'Grant';
@@ -1486,7 +1475,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get phoneChildError =>
-      'Something went wrong. Try again; if it keeps happening, restart the app.';
+      'Something went wrong. Try again, and restart the app if it keeps happening.';
 
   @override
   String get personEveryone => 'Everyone';
@@ -1498,9 +1487,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String personPickHint(String device) {
     return 'People on $device';
   }
-
-  @override
-  String get personList => 'People';
 
   @override
   String get personSummary => 'Summary of this computer';
@@ -1609,23 +1595,19 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get earnedToday => 'Time earned today';
 
   @override
-  String get earnedHint => 'From approved tasks';
-
-  @override
   String get profilePerson => 'Person';
 
   @override
   String get profileAccount => 'Windows account';
 
   @override
-  String get linkedAccounts => 'Windows account in use';
+  String get linkedAccounts => 'Their own Windows account';
 
   @override
   String get linkedNone => 'Not selected';
 
   @override
-  String get linkedHint =>
-      'Pick their own account if they have one; time on both counts as one total';
+  String get linkedHint => 'Link it to count their time there too';
 
   @override
   String giveWhere(String device) {
@@ -1719,6 +1701,81 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get quickGiveOther => 'Give another amount';
 
   @override
+  String get lendTitle => 'Someone else uses this account too';
+
+  @override
+  String get lendHint =>
+      'Tap when you hand it over, and their time and rules apply. Your time isn\'t counted.';
+
+  @override
+  String get lendAlone =>
+      'Tap \"Hand over\" when you give it. If you forget, no limits apply';
+
+  @override
+  String lendTotal(String name, String accounts) {
+    return 'Time in $accounts is counted together for $name';
+  }
+
+  @override
+  String get lendWho => 'Who uses this account?';
+
+  @override
+  String get lendWhoHint =>
+      'If they have their own account, choose it, and time on both accounts is counted together.';
+
+  @override
+  String get lendOwnAccount => 'Counted together with their own account';
+
+  @override
+  String get lendNew => 'New person';
+
+  @override
+  String get lendNewHint => 'They have no account on this computer';
+
+  @override
+  String get lendDone => 'set up';
+
+  @override
+  String get lendGive => 'Hand over';
+
+  @override
+  String get lendBack => 'Take back';
+
+  @override
+  String get lendOn => 'handed over';
+
+  @override
+  String get lendOff => 'taken back';
+
+  @override
+  String lendOnKid(String name) {
+    return '$name is using it and their time is running. Taking it back needs the password.';
+  }
+
+  @override
+  String get lendOnHint =>
+      'Time is running and rules apply. Taking it back needs a password';
+
+  @override
+  String lendOffKid(String name) {
+    return 'You\'re using it now and your time isn\'t counted. If you forget to tap when handing it over, no limit applies to $name.';
+  }
+
+  @override
+  String get lendOffHint =>
+      'You\'re using it now and your time isn\'t counted. If you forget to tap when handing it over, no limit applies.';
+
+  @override
+  String get lendStop => 'Are you the only one using this account now?';
+
+  @override
+  String get lendStopBody =>
+      'Your time isn\'t counted and that person\'s rules don\'t apply in this account. The time and rules in their own account stay.';
+
+  @override
+  String get lendStopConfirm => 'Only me';
+
+  @override
   String get supervised => 'People I supervise';
 
   @override
@@ -1728,85 +1785,56 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get personAdded => 'added';
 
   @override
-  String get personAccount => 'Their own Windows account (if any)';
+  String get personAccount => 'Their own Windows account, if any';
 
   @override
-  String get personAccountHint =>
-      'Limits on that account move to this person. When you hand them this computer, time counts as one total.';
+  String get personAccountMoves =>
+      'This account\'s limits, today\'s time and history move to the person.';
+
+  @override
+  String get personAccountDims =>
+      'When time is up the screen goes black instead of locking.';
+
+  @override
+  String get personAccountOld =>
+      'To link an account with a limit, update Digital balance first.';
+
+  @override
+  String get personNoAgeHint =>
+      'Choose an age to get a suggested daily time. Otherwise no limit is set.';
+
+  @override
+  String get personSchool => 'School day';
+
+  @override
+  String get personFree => 'Weekend';
+
+  @override
+  String get personLink => 'Link';
+
+  @override
+  String personLinkTitle(String account, String name) {
+    return 'Link $account to $name?';
+  }
+
+  @override
+  String get personLinkBody =>
+      'This account\'s limits, today\'s time and history move to the person. If both have the same limit, the person\'s stays, and the screen goes black when time is up.';
+
+  @override
+  String get personUnlink => 'Unlink';
+
+  @override
+  String personUnlinkTitle(String account, String name) {
+    return 'Unlink $account from $name?';
+  }
+
+  @override
+  String get personUnlinkBody =>
+      'The person\'s limits no longer apply in this account. Their time and history stay with them.';
 
   @override
   String personAccountOf(String name) {
     return '$name: their own Windows account';
   }
-
-  @override
-  String get balanceKidAgeHint =>
-      'The age stays on this computer and your paired devices and is never sent to the internet. It is used for suggested times.';
-
-  @override
-  String get lendWho => 'Who are you giving this computer to?';
-
-  @override
-  String get lendFirstHint =>
-      'The person\'s time and rules apply, and your own time isn\'t counted. Your password is asked for once, the first time.';
-
-  @override
-  String get lendHint =>
-      'You are using it now and your time isn\'t counted. If you forget to pick the person when handing it over, no limits apply.';
-
-  @override
-  String get lendAccountHint =>
-      'The limits on their own account apply here too';
-
-  @override
-  String get lendConfirm => 'Continue';
-
-  @override
-  String lendOwnLimit(String account) {
-    return '$account has its own limit';
-  }
-
-  @override
-  String lendOwnLimitBody(String name) {
-    return 'From now on, the rules of the person you hand it to apply on this account instead; now $name. No limits apply while you use it.';
-  }
-
-  @override
-  String get lendUsing => 'Someone else has the computer';
-
-  @override
-  String lendUsingBy(String name) {
-    return '$name is using it';
-  }
-
-  @override
-  String get lendUsingHint =>
-      'Their time is running and their rules apply. Taking it back needs a password';
-
-  @override
-  String get lendBack => 'Take it back';
-
-  @override
-  String get lendOn => 'is using it now';
-
-  @override
-  String get lendOff => 'taken back';
-
-  @override
-  String get lendStopTitle => 'I hand this account to others';
-
-  @override
-  String get lendStopHint => 'Turn this off and the account is only yours';
-
-  @override
-  String lendStop(String account) {
-    return 'Stop handing over $account?';
-  }
-
-  @override
-  String get lendStopBody =>
-      'The rules of the people you supervise won\'t apply on this account. Their profiles, time and own accounts stay.';
-
-  @override
-  String get lendStopConfirm => 'Turn off';
 }

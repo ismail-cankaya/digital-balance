@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../host.dart';
 import '../l10n.dart';
+import '../motion.dart';
 import '../text.dart';
 import '../wheel.dart';
 import '../widgets.dart';
@@ -240,7 +241,7 @@ class ChildModePage extends ConsumerWidget {
                               ? l10n.phoneChildPasswordSet
                               : l10n.phoneChildPasswordNone,
                           onTap: () async {
-                            await showDialog<void>(
+                            await showBalanceDialog<void>(
                               context: context,
                               builder: (_) => const _PasswordDialog(),
                             );

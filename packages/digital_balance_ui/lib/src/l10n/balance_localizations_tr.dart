@@ -40,7 +40,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceHint =>
-      'Oturum açık ve kilitsizken geçen süre sayılır. 5 dakika dokunulmaz ve ses çalmazsa sayaç durur.';
+      'Bilgisayar açık ve kilitsizken süre işler. 5 dakika dokunulmaz ve ses çalmazsa durur.';
 
   @override
   String get balanceUnsupported =>
@@ -127,7 +127,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String balanceClockBehindHint(String day) {
-    return 'Sayaç $day gününde bekliyor. Saat doğruysa günü düzeltin; sayılan süre kaybolmaz.';
+    return 'Sayaç $day gününde bekliyor. Saat doğruysa günü düzeltin, süre kaybolmaz.';
   }
 
   @override
@@ -146,11 +146,11 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceAdminWarning =>
-      'Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Sınırın işe yaraması için hesabını standart hesaba çevirin.';
+      'Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Hesabını standart hesaba çevirin.';
 
   @override
   String balanceElevationNote(String admins) {
-    return 'Sınır varken Yönetici Modu yalnız bir Windows yönetici hesabının parolasıyla açılır: $admins. Parolasını bildiğinizden emin olun.';
+    return 'Sınır varken Yönetici Modu için şu hesaplardan birinin Windows parolası gerekir: $admins. Parolayı bildiğinizden emin olun.';
   }
 
   @override
@@ -195,7 +195,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceAppLockHint =>
-      'Ekran yalnız bu uygulama öndeyken kilitlenir. Kilidi açan kişinin uygulamayı kapatmak için 60 saniyesi olur.';
+      'Bu uygulama öne gelince ekran kilitlenir. Kilidi açan kişinin kapatmak için 60 saniyesi olur.';
 
   @override
   String get balanceApplyAgain => 'Bugün yeniden uygula';
@@ -212,12 +212,11 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceActionSleep => 'Uyut';
 
   @override
-  String get balanceDimHint =>
-      'Bütün ekranlar kararır. Programlar kapanmaz; bilgisayar oradan kapatılabilir ya da hesap değiştirilebilir.';
+  String get balanceDimHint => 'Ekran kararır, açık programlar kapanmaz.';
 
   @override
   String get balanceAppDimHint =>
-      'Ekran yalnız bu uygulama öndeyken kararır. Başka uygulamaya geçilince açılır.';
+      'Bu uygulama öndeyken ekran kararır, başka uygulamaya geçince açılır.';
 
   @override
   String get balanceSleepHint =>
@@ -320,17 +319,13 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceNoHours => 'Kullanım saati yok';
 
   @override
-  String get balanceHoursHint =>
-      'Bilgisayar yalnız seçtiğiniz saatlerde kullanılır';
-
-  @override
   String balanceHoursDialog(String name) {
     return '$name: kullanım saatleri';
   }
 
   @override
   String get balanceHoursNote =>
-      'Seçilen günlerde bilgisayar yalnız bu saatlerde kullanılır. Seçilmeyen gün serbesttir. Günlük sınır bu saatlerin içinde de geçerlidir.';
+      'Bilgisayar seçtiğiniz günlerde yalnız bu saatlerde kullanılır. Günlük süre yine geçerlidir.';
 
   @override
   String get balanceHoursActionLabel => 'Saat dolunca';
@@ -379,7 +374,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceSharedHint =>
-      'Bu hesabı başkaları da kullanıyor. Süre dolunca ekran kararır, parolayla açılır';
+      'Bu hesabı başkası da kullanıyor. Süre dolunca ekran kararır, parolayla açılır.';
 
   @override
   String get balanceSharedParent =>
@@ -397,7 +392,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceShareBody =>
-      'Süre dolunca bütün ekranlar kararır ve parola sorulur. Parolayı yazınca ne kadar açık kalacağını seçersiniz. Parolayı bildiğinizden emin olmak için bir kez girin; saklanmaz.';
+      'Süre dolunca ekran kararır ve parolanız sorulur. Parolanızı bildiğinizden emin olmak için bir kez girin, saklanmaz.';
 
   @override
   String get balanceShareTurnOn => 'Aç';
@@ -407,7 +402,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String balanceShareFirstBody(String name) {
-    return '$name bu bilgisayarın tek yönetici hesabı. Sınır dolunca kilidi açacak başka hesap olmadığından sınır konamıyor.\n\nHesabı ortak yaparsanız süre dolunca ekran kararır ve parola sorar. Parolayı siz yazar, devam edersiniz.';
+    return '$name tek yönetici hesabı olduğu için sınır konamıyor.\n\nHesabı ortak yaparsanız sınır koyabilirsiniz. Süre dolunca ekran kararır, parolanızla açarsınız.';
   }
 
   @override
@@ -428,7 +423,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String balanceParentNoneAccount(String account) {
-    return 'Kararan ekranı $account hesabının Windows parolası açar. Ayrı bir parola koyabilirsiniz';
+    return 'Kararan ekranı $account hesabının Windows parolası açar. İsterseniz ayrı bir parola koyun.';
   }
 
   @override
@@ -451,7 +446,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceParentRemoteHint =>
-      'Windows parolasını öğrenen biri bu bilgisayardan ebeveyn parolasını değiştiremez. Telefonu da kaybederseniz parola sıfırlanamaz.';
+      'Windows parolanızı bilen biri ebeveyn parolasını değiştiremez. Telefonunuzu da kaybederseniz parolayı sıfırlayamazsınız.';
 
   @override
   String get balanceParentRemoteOn => 'Sıfırlamayı telefonla sınırla';
@@ -497,14 +492,14 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceSharedAdminWarning =>
-      'Denetlenen kişi bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.';
+      'Denetlediğiniz kişi bu hesapta sayacı durdurabilir. Ona ayrı bir standart hesap açın.';
 
   @override
   String get balanceChildOnly => 'Benim sürem sayılmasın';
 
   @override
   String get balanceChildOnlyHint =>
-      'Süre yalnız bilgisayarı birine verdiğinizde işler. Verirken kişiyi seçmeyi unutursanız sınırlar uygulanmaz';
+      'Süre yalnız \"Birine ver\"e dokununca işler. Dokunmayı unutursanız sınır uygulanmaz.';
 
   @override
   String get balanceDaysSame => 'Her gün aynı';
@@ -532,7 +527,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceSchoolNightHint =>
-      'Pazardan perşembeye 20:30\'da, cuma ve cumartesi 22:00\'de biter. Saatleri sonra değiştirebilirsiniz';
+      'Okul akşamı 20:30\'da, cuma ve cumartesi 22:00\'de biter';
 
   @override
   String get balanceHolidays => 'Tatiller';
@@ -545,7 +540,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceHolidayHint =>
-      'Tatil günlerinde cumartesinin süresi ve saatleri geçer. Tatilden önceki gün cuma, okuldan önceki son gün pazar gibi sayılır. Bütün hesaplara uygulanır';
+      'Tatilde cumartesinin süresi ve saatleri geçer. Bütün hesaplara uygulanır.';
 
   @override
   String balanceHolidayLong(int days) {
@@ -556,8 +551,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceHolidayOverlap => 'Bu günler başka bir tatille çakışıyor';
 
   @override
-  String get balanceKidsHint =>
-      'Çocuğunuz ya da denetlemek istediğiniz biri. Süresi ve sınırları kendine aittir';
+  String get balanceKidsHint => 'Her kişinin süresi ve sınırları ayrıdır';
 
   @override
   String get balanceKidAdd => 'Kişi ekle';
@@ -569,7 +563,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceKidName => 'Adı';
 
   @override
-  String get balanceKidAge => 'Yaş aralığı (isteğe bağlı)';
+  String get balanceKidAge => 'Yaş aralığı, isteğe bağlı';
 
   @override
   String get balanceKidNoAge => 'Yaş aralığı seçilmedi';
@@ -580,19 +574,22 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   }
 
   @override
+  String get balanceKidWho => 'Kim kullanıyor?';
+
+  @override
   String balanceKidOf(String account) {
     return '$account hesabını kim kullanıyor?';
   }
 
   @override
-  String get balanceKidNone => 'Hiçbiri';
+  String get balanceKidNone => 'Kimse';
 
   @override
   String get balanceKidUser => 'Hesabı kullanan kişi';
 
   @override
   String balanceKidUserHint(String name) {
-    return '$name. Süre onun profiline yazılır ve onun sınırları uygulanır';
+    return '$name. Onun süresi işler ve onun sınırları uygulanır';
   }
 
   @override
@@ -601,29 +598,28 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceKidLimitNote =>
-      'Sınır, bu kişinin seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır';
+      'Sınır, bu kişinin seçildiği hesapta uygulanır.';
 
   @override
-  String get balanceKidRemoveTitle => 'Profili sil';
+  String get balanceKidRemoveTitle => 'Kişiyi sil';
 
   @override
   String get balanceKidRemove => 'Sil';
 
   @override
   String balanceKidRemoveConfirm(String name) {
-    return '$name profili silinsin mi?';
+    return '$name silinsin mi?';
   }
 
   @override
   String get balanceKidRemoveBody =>
-      'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu kişinin sınırları artık uygulanmaz';
+      'Sınırları ve kullanım kaydı da silinir, geri alamazsınız. Kendi Windows hesabında sınır kalmaz.';
 
   @override
   String get balancePreset => 'Önerilen ayarlar';
 
   @override
-  String get balancePresetHint =>
-      'Yaşına göre süre ve saat; sonra değiştirebilirsiniz';
+  String get balancePresetHint => 'Yaşına göre süre ve saat';
 
   @override
   String get balancePresetShow => 'Göster';
@@ -648,7 +644,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balancePresetNote =>
-      'Bu bir başlangıç önerisidir, resmî kural değildir. Şimdiki günlük süre ve kullanım saatleri bunlarla değişir; uygulama sınırları kalır.';
+      'Şimdiki günlük süre ve kullanım saatleri bunlarla değişir. Sonra istediğiniz gibi düzenleyebilirsiniz.';
 
   @override
   String get childTitle => 'Sürem ve kurallarım';
@@ -692,15 +688,15 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get childWhyHours =>
-      'Şimdi kullanım saati değil. Ekran bu yüzden kararabilir ya da kilitlenebilir.';
+      'Şimdi kullanım saati değil. Ekran kararabilir ya da kilitlenebilir.';
 
   @override
   String get childWhyLimit =>
-      'Bugünkü süre bitti. Ekran bu yüzden kararabilir ya da kilitlenebilir. Yarın yeniden başlar.';
+      'Bugünkü süre bitti, yarın yeniden başlar. Ekran kararabilir ya da kilitlenebilir.';
 
   @override
   String childWhyApp(String app) {
-    return '$app için bugünkü süre bitti. Başka uygulamalar açık kalır.';
+    return '$app için bugünkü süre bitti. Başka uygulamaları kullanabilirsin.';
   }
 
   @override
@@ -711,7 +707,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get childSeenAppsHint =>
-      'Uygulamanın adı ve süresi bu bilgisayarda 90 gün tutulur. Ebeveyn telefonundan gün gün ve haftalık özet olarak görebilir. İnternetteki bir sunucuya gönderilmez';
+      'Uygulamanın adı ve süresi bu bilgisayarda 90 gün kalır. Ebeveynin telefonundan görebilir, internete gönderilmez.';
 
   @override
   String get childSeenLog => 'Süre ve kural değişiklikleri';
@@ -725,7 +721,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get childSeenPhoneHint =>
-      'Bilgisayarın ekranını, açık pencerelerini ve dosyalarını açabilir. Ekran izlenirken üstte bir yazı çıkar; ebeveyn ayardan gizlemeye izin verdiyse çıkmayabilir. Ekranı videoya da kaydedebilir; kaydederken yazı her zaman çıkar';
+      'Ekranı görüp kaydedebilir, pencereleri ve dosyaları açabilir. Kaydederken üstte hep bir yazı çıkar, izlerken ebeveynin yazıyı gizleyebilir.';
 
   @override
   String get childUnseen => 'Dijital dengenin kaydetmedikleri';
@@ -754,7 +750,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get protectHint =>
-      'Süre sınırı çocuğun bilgisayarı bozmadan aşamayacağı kadar sağlamdır, kırılmaz değildir. Aşağıdaki adımları siz uygularsınız; uygulama Windows ayarlarını değiştirmez.';
+      'Bu adımları siz yapın, uygulama Windows ayarlarını değiştirmez. Hiçbir sınır yüzde yüz aşılmaz değildir.';
 
   @override
   String get protectDoors => 'Açık kapılar';
@@ -772,14 +768,14 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get protectDoorAdminHint =>
-      'Bu hesabı kullanan çocuk hizmeti durdurabilir. Hesabı standart yapın';
+      'Bu hesabı kullanan kişi hizmeti durdurabilir. Hesabı standart yapın';
 
   @override
   String get protectDoorUac => 'Windows izni şifre sormuyor';
 
   @override
   String get protectDoorUacHint =>
-      'Yönetici penceresinde \"Evet\" demek yetiyor. Aşağıdaki adımla şifre sordurabilirsiniz';
+      'Yönetici sorusuna \"Evet\" demek yetiyor. Aşağıdaki adımla parola sordurun.';
 
   @override
   String protectDoorUnlimited(String account) {
@@ -788,42 +784,42 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get protectDoorUnlimitedHint =>
-      'Çocuk bu hesabı açabiliyorsa sınır uygulanmaz. Sınır koyun ya da hesabın parolasını paylaşmayın';
+      'Bu hesapta sınır yok. Sınır koyun ya da parolasını kimseyle paylaşmayın.';
 
   @override
   String get protectSteps => 'Daha sağlam yapmak için';
 
   @override
-  String get protectAccount => 'Çocuğa ayrı standart hesap (en sağlamı)';
+  String get protectAccount => 'Çocuğa ayrı standart hesap açın';
 
   @override
   String get protectAccountSteps =>
-      '1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi hesabınızda güçlü bir parola olsun; çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun ya da çocuğun profilini seçin.';
+      '1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle\'yi açın.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi parolanızı çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun.';
 
   @override
   String get protectUac => 'Windows izni şifre sorsun';
 
   @override
   String get protectUacSteps =>
-      'Ortak hesapta önemlidir. Hesabınızın parolası yoksa önce parola koyun; yoksa bu adım işe yaramaz.\n1. Başlat\'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.';
+      'Hesabınızın parolası yoksa önce parola koyun.\n1. Başlat\'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.';
 
   @override
   String get protectPhone => 'Çocuğun telefonunu eşleştirmeyin';
 
   @override
   String get protectPhoneSteps =>
-      'Eşleşmiş telefon bu bilgisayarın herkesin kullanımını görür ve uzaktan yönetir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar\'dan kaldırın. Kendi telefonunuzda ekran kilidi olsun.';
+      'Eşleşmiş telefon bu bilgisayarı yönetebilir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar\'dan kaldırın, kendi telefonunuza ekran kilidi koyun.';
 
   @override
   String get protectSafe => 'Güvenli Mod ve başka sistemle açma';
 
   @override
   String get protectSafeSteps =>
-      'Güvenli Mod\'da ya da USB\'den açılan başka bir sistemde sınır büyük olasılıkla çalışmaz; denenmedi ve bildirimi de gelmez. Çocuk buraya Windows\'un kurtarma menüsünden ulaşabilir.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi (ya da BitLocker) açık olsun ve kurtarma anahtarını kendinize saklayın.\n2. Bilgisayarın BIOS/UEFI ayarına parola koymak USB\'den açmayı zorlaştırır. Parolayı unutmayın; kurtarması zordur.';
+      'Güvenli Mod\'da ya da USB\'den açılan bir sistemde sınır çalışmayabilir, haber de gelmez.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi\'ni açın, kurtarma anahtarını saklayın.\n2. BIOS\'a parola koyun. Bu parolayı unutmayın, sıfırlaması zordur.';
 
   @override
   String get protectAlerts =>
-      'Hizmet 3 dakikadan uzun kapalı kalırsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir. Bilgisayarın kapalı ya da uykuda olduğu süre sayılmaz.';
+      'Sınır 3 dakikadan uzun çalışmazsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir.';
 
   @override
   String get quickTitle => 'Telefondan hızlı işlemler';
@@ -833,14 +829,14 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get quickFingerHint =>
-      'Şimdi kilitle, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın';
+      'Parola yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın.';
 
   @override
   String get quickPauseShort => 'Şimdi kilitle';
 
   @override
   String get quickPauseHint =>
-      'Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter';
+      'Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter.';
 
   @override
   String get quickPaused => 'Kilitli';
@@ -880,7 +876,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String gateHint(String name) {
-    return '$name hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.';
+    return '$name hesabında kapalı bir uygulama açılınca ekran kararır. Web siteleri bundan etkilenmez.';
   }
 
   @override
@@ -888,7 +884,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get gateAllowOnlyHint =>
-      'Listede olmayan uygulama açılmaz. Masaüstü, Dosya Gezgini, Ayarlar ve Windows\'un kendi araçları açık kalır';
+      'Yalnız listedeki uygulamalar açılır. Masaüstü, Dosya Gezgini ve Ayarlar hep açıktır.';
 
   @override
   String get gateAllowed => 'İzinli';
@@ -942,7 +938,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get gateNewHint =>
-      'Şu an yüklü olanlar açılır. Sonradan gelen uygulama siz izin verince açılır; çocuk kararan ekrandan izin ister, istek telefonunuza gelir';
+      'Yüklü uygulamalar açılır, yenileri için izin istenir. İstek telefonunuza gelir.';
 
   @override
   String get gateSuggested => 'Bu yaş için önerilir';
@@ -956,8 +952,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   }
 
   @override
-  String get gateAskingHint =>
-      'İzin verirseniz açılır, vermezseniz engellilere girer';
+  String get gateAskingHint => 'İzin vermezseniz engellilere girer';
 
   @override
   String get gateDeny => 'Engelle';
@@ -972,11 +967,8 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get categoryTitle => 'Uygulama kategorileri';
 
   @override
-  String get categoryNavHint => 'Oyun, video, sohbet, ders';
-
-  @override
   String get categoryHint =>
-      'Kategoriye konan süre, o kategorideki bütün uygulamalarda ortaktır. Kategoriler tahmin edilir; yanlışsa uygulamaya dokunup düzeltin. Bütün hesaplar için geçerlidir. Tarayıcıda açılan oyun ve videolar tarayıcının süresine sayılır.';
+      'Bu süreyi kategorideki uygulamalar birlikte kullanır. Yanlış kategorideki uygulamaya dokunup düzeltebilirsiniz.';
 
   @override
   String get categoryGame => 'Oyunlar';
@@ -1025,7 +1017,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get homeworkNote =>
-      'Bu saatlerde yalnız kategorisi Ders olan uygulamalar, Dosya Gezgini ve Ayarlar açılır; kalanı kararır. Ödev için tarayıcı gerekiyorsa Uygulama kategorileri sayfasında tarayıcıyı Ders yapın.';
+      'Bu saatlerde yalnız Ders kategorisindeki uygulamalar açılır. Tarayıcı da gerekiyorsa kategorisini Ders yapın.';
 
   @override
   String get homeworkRemove => 'Ödev saatini kaldır';
@@ -1076,7 +1068,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get weekOffHint =>
-      'Bilgisayar açıkken Dijital denge hizmeti çalışmadı. O sıradaki kullanım bu özette yok';
+      'Bu sırada Dijital denge çalışmadı, kullanım kaydedilmedi';
 
   @override
   String get weekDays => 'Günler';
@@ -1099,10 +1091,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get breaksTitle => 'Mola ve göz dinlendirme';
-
-  @override
-  String get breaksHint =>
-      'Uzun süre ekran başında kalınca hatırlatma ya da zorunlu mola';
 
   @override
   String get breaksSet => 'Ayarla';
@@ -1138,7 +1126,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get breaksForceHint =>
-      'Mola boyunca ekran kararır; bir dakika önce haber verilir. Ebeveyn şifresi molayı bitirir. Kapalıysa yalnız hatırlatılır';
+      'Mola boyunca ekran kararır, bir dakika önce haber verilir';
 
   @override
   String breaksForced(int every, int length) {
@@ -1161,7 +1149,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get taskHint =>
-      'Görev bitince kazanılan süre. Çocuk bilgisayarda “Bitirdim” der; süre siz onaylayınca o günün sınırına eklenir.';
+      'Çocuk \"Bitirdim\" der, siz onaylayınca bu süre o güne eklenir.';
 
   @override
   String taskCount(int count) {
@@ -1213,7 +1201,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get taskNoLimit =>
-      'Önce günlük süre koyun; kazanılan süre ona eklenir';
+      'Önce günlük süre koyun, kazanılan süre ona eklenir';
 
   @override
   String get taskApproveTitle => 'Yapıldı';
@@ -1258,11 +1246,11 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get allBalanceMissing =>
-      'Bilgisayarların bazılarından bilgi alınamadı; toplam eksik olabilir.';
+      'Bazı bilgisayarlardan bilgi alınamadı, toplam eksik olabilir.';
 
   @override
   String get allBalanceSeparate =>
-      'Aynı adlı hesaplar toplanır. Her bilgisayarın sınırı ayrıdır: birinde süre dolunca ötekinde işlemeye devam eder. Toplamı sınırlamak için süreyi bilgisayarlar arasında bölün.';
+      'Her bilgisayarın süresi ayrıdır. Birinde süre dolunca ötekinde işlemeye devam eder.';
 
   @override
   String get allBalanceNoReach => 'Ulaşılamadı';
@@ -1283,20 +1271,19 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get setupAbsent => 'Dijital denge bu bilgisayarda kurulu değil';
 
   @override
-  String get setupAbsentHint =>
-      'Süre sınırlarını bu bilgisayarda uygular. Yalnız sınır konacak bilgisayara kurun.';
+  String get setupAbsentHint => 'Süre sınırı koyacağınız bilgisayara kurun.';
 
   @override
   String get setupWaiting =>
-      'Önceki sınırlar şu anda uygulanmıyor. Kurunca ayarlar, profiller ve süreler olduğu gibi taşınır.';
+      'Önceki sınırlar şu an çalışmıyor. Kurunca hepsi geri gelir.';
 
   @override
   String get setupStopped =>
-      'Dijital denge çalışmıyor; sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.';
+      'Dijital denge çalışmıyor, sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.';
 
   @override
   String get setupMismatch =>
-      'Dijital denge ile uygulamanın sürümleri uyuşmuyor; sınırlar uygulanmıyor. İkisini de güncelleyin.';
+      'Sürümler uyuşmadığı için sınırlar uygulanmıyor. Dijital dengeyi ve uygulamayı güncelleyin.';
 
   @override
   String get setupInstallTitle => 'Dijital denge kurulsun mu?';
@@ -1306,12 +1293,12 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String setupInstallBody(String version) {
-    return 'Sürüm $version GitHub\'dan indirilir, doğrulanır ve kurulur. Windows yönetici onayı sorar.';
+    return 'Sürüm $version indirilip kurulur. Windows onayınızı ister.';
   }
 
   @override
   String get setupInstallEffect =>
-      'Kurmak yeni sınır koymaz; önceden konmuş sınırlar varsa yeniden uygulanır.';
+      'Önceden koyduğunuz sınırlar varsa yeniden çalışır.';
 
   @override
   String get setupUpdateKeeps => 'Sınırlar ve süreler kalır.';
@@ -1351,7 +1338,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get setupRemoveBody =>
-      'Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir. Ebeveyn parolası kalır.';
+      'Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir, geri alamazsınız. Ebeveyn parolası kalır.';
 
   @override
   String get setupRemoveYes => 'Kaldır';
@@ -1360,16 +1347,17 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get setupRemoveFailed => 'Dijital denge kaldırılamadı';
 
   @override
-  String get setupCancelled => 'Onay verilmedi; bir şey değişmedi.';
+  String get setupCancelled => 'Onay verilmedi, bir şey değişmedi.';
 
   @override
-  String get setupOffline => 'İndirilemedi. İnternet bağlantısını denetleyin.';
+  String get setupOffline => 'İndirilemedi. İnternet bağlantınıza bakın.';
 
   @override
   String get setupMissing => 'Bu sürüm indirme sayfasında bulunamadı.';
 
   @override
-  String get setupUntrusted => 'İnen dosya beklenen dosya değil; kurulmadı.';
+  String get setupUntrusted =>
+      'İndirilen dosya güvenlik kontrolünden geçmedi, kurulmadı.';
 
   @override
   String get setupBusy => 'Başka bir kurulum sürüyor.';
@@ -1386,7 +1374,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get phoneChildIntro =>
-      'Açınca yalnız seçtiğiniz uygulamalar ve telefon (aramalar, acil arama) kullanılabilir. Çıkmak için parola gerekir.';
+      'Yalnız seçtiğiniz uygulamalar ve telefon kullanılabilir, acil arama hep açıktır. Çıkmak için parola gerekir.';
 
   @override
   String get phoneChildNeedAccess => 'Erişilebilirlik izni gerekiyor';
@@ -1419,8 +1407,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get phoneChildTime => 'Süre';
 
   @override
-  String get phoneChildTimeHint =>
-      'Yalnız ekran açıkken işler; bitince uygulamalar kapanır';
+  String get phoneChildTimeHint => 'Süre bitince uygulamalar kapanır';
 
   @override
   String get phoneChildNoLimit => 'Sınırsız';
@@ -1429,14 +1416,14 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get phoneChildPassword => 'Çocuk modu parolası';
 
   @override
-  String get phoneChildPasswordSet => 'Belirlendi; değiştirmek için dokunun';
+  String get phoneChildPasswordSet => 'Değiştirmek için dokunun';
 
   @override
   String get phoneChildPasswordNone => 'Belirlenmedi';
 
   @override
   String get phoneChildPasswordRule =>
-      '4–12 rakam. Telefonun ekran kilidinden farklı seçin.';
+      '4 ile 12 arası rakam girin. Telefonun ekran kilidinden farklı olsun.';
 
   @override
   String get phoneChildPasswordAgain => 'Parola yeniden';
@@ -1456,7 +1443,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get phoneChildLimits =>
-      'Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol\'ün erişilebilirlik iznini kapatın. Bu yolu bilen bir çocuk da kullanabilir; mod kesin bir kilit değildir.';
+      'Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol\'ün erişilebilirlik iznini kapatın. Bunu bilen bir çocuk da çıkabilir.';
 
   @override
   String get phoneChildGrant => 'Ver';
@@ -1466,7 +1453,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get phoneChildError =>
-      'Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.';
+      'Bir hata oluştu. Yeniden deneyin, düzelmezse uygulamayı yeniden başlatın.';
 
   @override
   String get personEveryone => 'Herkes';
@@ -1478,9 +1465,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String personPickHint(String device) {
     return '$device üzerindeki kişiler';
   }
-
-  @override
-  String get personList => 'Kişiler';
 
   @override
   String get personSummary => 'Bu bilgisayarın özeti';
@@ -1589,23 +1573,19 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get earnedToday => 'Bugün kazanılan süre';
 
   @override
-  String get earnedHint => 'Onaylanan görevlerden';
-
-  @override
   String get profilePerson => 'Kişi';
 
   @override
   String get profileAccount => 'Windows hesabı';
 
   @override
-  String get linkedAccounts => 'Kullandığı Windows hesabı';
+  String get linkedAccounts => 'Kendi Windows hesabı';
 
   @override
   String get linkedNone => 'Seçilmedi';
 
   @override
-  String get linkedHint =>
-      'Kendi hesabı varsa seçin; iki hesapta geçen süre tek toplam olur';
+  String get linkedHint => 'Bağlarsanız o hesaptaki süresi de sayılır';
 
   @override
   String giveWhere(String device) {
@@ -1699,6 +1679,81 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get quickGiveOther => 'Başka süre ver';
 
   @override
+  String get lendTitle => 'Bu hesabı başkası da kullanıyor';
+
+  @override
+  String get lendHint =>
+      'Verirken dokunun, onun süresi ve kuralları geçer. Sizin süreniz sayılmaz.';
+
+  @override
+  String get lendAlone =>
+      'Verirken \"Birine ver\"e dokunun. Unutursanız sınır uygulanmaz';
+
+  @override
+  String lendTotal(String name, String accounts) {
+    return '$accounts hesaplarındaki süre $name için birlikte sayılır';
+  }
+
+  @override
+  String get lendWho => 'Bu hesabı kim kullanıyor?';
+
+  @override
+  String get lendWhoHint =>
+      'Kendi hesabı da varsa onu seçin, süresi iki hesapta birlikte sayılır.';
+
+  @override
+  String get lendOwnAccount => 'Kendi hesabıyla birlikte sayılır';
+
+  @override
+  String get lendNew => 'Yeni kişi';
+
+  @override
+  String get lendNewHint => 'Bu bilgisayarda kendi hesabı yok';
+
+  @override
+  String get lendDone => 'kuruldu';
+
+  @override
+  String get lendGive => 'Birine ver';
+
+  @override
+  String get lendBack => 'Geri al';
+
+  @override
+  String get lendOn => 'verildi';
+
+  @override
+  String get lendOff => 'geri alındı';
+
+  @override
+  String lendOnKid(String name) {
+    return '$name kullanıyor, onun süresi işliyor. Geri almak parola ister.';
+  }
+
+  @override
+  String get lendOnHint =>
+      'Süre işliyor, kurallar geçerli. Geri almak parola ister';
+
+  @override
+  String lendOffKid(String name) {
+    return 'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız $name için sınır uygulanmaz.';
+  }
+
+  @override
+  String get lendOffHint =>
+      'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız sınır uygulanmaz.';
+
+  @override
+  String get lendStop => 'Hesabı artık yalnız siz mi kullanıyorsunuz?';
+
+  @override
+  String get lendStopBody =>
+      'Süreniz sayılmaz ve bu hesapta o kişinin kuralları uygulanmaz. Kendi hesabındaki süresi ve kuralları kalır.';
+
+  @override
+  String get lendStopConfirm => 'Yalnız ben';
+
+  @override
   String get supervised => 'Denetlediklerim';
 
   @override
@@ -1708,85 +1763,55 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get personAdded => 'eklendi';
 
   @override
-  String get personAccount => 'Kendi Windows hesabı (varsa)';
+  String get personAccount => 'Kendi Windows hesabı, varsa';
 
   @override
-  String get personAccountHint =>
-      'O hesaptaki sınırları bu kişiye taşınır. Bu bilgisayarı ona verdiğinizde de süre tek toplam olur.';
+  String get personAccountMoves =>
+      'Bu hesabın sınırları, bugünkü süresi ve kaydı kişiye geçer.';
+
+  @override
+  String get personAccountDims => 'Süre dolunca ekran kilitlenmez, kararır.';
+
+  @override
+  String get personAccountOld =>
+      'Sınırı olan hesabı bağlamak için önce Dijital dengeyi güncelleyin.';
+
+  @override
+  String get personNoAgeHint =>
+      'Yaş seçerseniz günlük süre önerilir. Seçmezseniz sınır konmaz.';
+
+  @override
+  String get personSchool => 'Okul günü';
+
+  @override
+  String get personFree => 'Hafta sonu';
+
+  @override
+  String get personLink => 'Bağla';
+
+  @override
+  String personLinkTitle(String account, String name) {
+    return '$account hesabı $name için bağlansın mı?';
+  }
+
+  @override
+  String get personLinkBody =>
+      'Bu hesabın sınırları, bugünkü süresi ve kaydı kişiye geçer. Aynı sınır ikisinde de varsa kişininki kalır, süre dolunca ekran kararır.';
+
+  @override
+  String get personUnlink => 'Ayır';
+
+  @override
+  String personUnlinkTitle(String account, String name) {
+    return '$account hesabı $name kişisinden ayrılsın mı?';
+  }
+
+  @override
+  String get personUnlinkBody =>
+      'Kişinin sınırları bu hesapta artık uygulanmaz. Süresi ve kaydı kişide kalır.';
 
   @override
   String personAccountOf(String name) {
     return '$name: kendi Windows hesabı';
   }
-
-  @override
-  String get balanceKidAgeHint =>
-      'Yaş yalnız bu bilgisayarda ve eşleşmiş cihazlarınızda durur, internete gönderilmez. Önerilen süreler için kullanılır.';
-
-  @override
-  String get lendWho => 'Bu bilgisayarı kime veriyorsun?';
-
-  @override
-  String get lendFirstHint =>
-      'Seçtiğiniz kişinin süresi ve kuralları geçer, sizin süreniz sayılmaz. İlk seferde parolanız bir kez sorulur.';
-
-  @override
-  String get lendHint =>
-      'Şu an siz kullanıyorsunuz, süreniz sayılmıyor. Verirken kişiyi seçmeyi unutursanız sınır uygulanmaz.';
-
-  @override
-  String get lendAccountHint =>
-      'Kendi hesabındaki sınırlar bu hesapta da geçer';
-
-  @override
-  String get lendConfirm => 'Devam et';
-
-  @override
-  String lendOwnLimit(String account) {
-    return '$account hesabının kendi sınırı var';
-  }
-
-  @override
-  String lendOwnLimitBody(String name) {
-    return 'Bundan sonra bu hesapta onun yerine verdiğiniz kişinin kuralları geçer; şimdi $name. Siz kullanırken sınır uygulanmaz.';
-  }
-
-  @override
-  String get lendUsing => 'Bilgisayar başkasında';
-
-  @override
-  String lendUsingBy(String name) {
-    return '$name kullanıyor';
-  }
-
-  @override
-  String get lendUsingHint =>
-      'Süresi işliyor, kuralları geçerli. Geri almak parola ister';
-
-  @override
-  String get lendBack => 'Geri al';
-
-  @override
-  String get lendOn => 'artık kullanıyor';
-
-  @override
-  String get lendOff => 'geri alındı';
-
-  @override
-  String get lendStopTitle => 'Bu hesabı başkasına veriyorum';
-
-  @override
-  String get lendStopHint => 'Kapatırsanız hesap yalnız sizin olur';
-
-  @override
-  String lendStop(String account) {
-    return '$account hesabı artık verilmesin mi?';
-  }
-
-  @override
-  String get lendStopBody =>
-      'Denetlediğiniz kişilerin kuralları bu hesapta uygulanmaz. Profilleri, süreleri ve kendi hesapları kalır.';
-
-  @override
-  String get lendStopConfirm => 'Kapat';
 }

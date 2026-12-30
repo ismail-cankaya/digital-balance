@@ -853,6 +853,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.quickKey,
     this.categorized,
     this.hasWeek = false,
+    this.canAdopt = false,
     this.giveMax = 60,
     this.engine,
   });
@@ -879,6 +880,9 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
   /// Bütün hesaplara ortak tatiller; null: 5.6.3 öncesi bilgisayar, günlere ayrı süre de konmaz.
   final List<BalanceHoliday>? holidays;
 
+  /// Hesap, sınırları ve süresiyle bir kişiye geçebilir (motor 1.3).
+  final bool canAdopt;
+
   /// Çocuk profilleri; null: 5.6.4 öncesi bilgisayar.
   List<BalanceAccount>? get kids => any((a) => a.profile != null)
       ? [
@@ -903,6 +907,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
         _ => null,
       },
       hasWeek: m['week'] == true,
+      canAdopt: m['adopt'] == true,
       giveMax: switch (m['giveMax']) {
         final int n when n >= 60 => n,
         _ => 60,
@@ -1067,6 +1072,15 @@ abstract interface class BalanceApi {
 
   /// Windows hesabını çocuğa bağlar; boş [kid] ayırır.
   Future<BalanceList> profile(String sid, String kid);
+
+  /// Windows hesabını kişiye bağlar; hesabın sınırları, bugünkü süresi ve kaydı tek işlemde kişiye
+  /// geçer. [kid] yoksa [name] ile yeni kişi açılır. Yalnız [BalanceList.canAdopt] ise.
+  Future<BalanceList> adopt(
+    String sid, {
+    String? kid,
+    String name = '',
+    String age = '',
+  });
 
   /// Ebeveyn parolasını koyar, değiştirir, boş [password] ile kaldırır; null: değişmez. Yönetici
   /// Modu istemez: kanıt [current] ya da [account] ile [windowsPassword].
@@ -1277,6 +1291,16 @@ class BalanceClient implements BalanceApi {
   @override
   Future<BalanceList> profile(String sid, String kid) =>
       _call('balance.profile', {'sid': sid, 'profile': kid});
+  @override
+  Future<BalanceList> adopt(
+    String sid, {
+    String? kid,
+    String name = '',
+    String age = '',
+  }) => _call('balance.adopt', {
+    'sid': sid,
+    if (kid != null) 'profile': kid else ...{'name': name, 'age': age},
+  });
   @override
   Future<BalanceList> password({
     String? password,

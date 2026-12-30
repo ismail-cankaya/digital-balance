@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n.dart';
+import 'motion.dart';
 import 'text.dart';
 import 'widgets.dart';
 
@@ -406,7 +407,7 @@ Future<int?> pickDuration(
   String? none,
 }) {
   var value = minutes.clamp(1, max);
-  return showDialog<int>(
+  return showBalanceDialog<int>(
     context: context,
     builder: (_) => _WheelDialog<int>(
       title: title,
@@ -430,7 +431,7 @@ Future<TimeOfDay?> pickClock(
   final l10n = balanceL10n(context);
   var hour = initial.hour, minute = initial.minute;
   String two(int v) => v.toString().padLeft(2, '0');
-  return showDialog<TimeOfDay>(
+  return showBalanceDialog<TimeOfDay>(
     context: context,
     builder: (_) => _WheelDialog<TimeOfDay>(
       title: title ?? l10n.balanceHoursLabel,
@@ -474,7 +475,7 @@ Future<DateTime?> pickDate(
   required DateTime last,
 }) {
   var value = initial;
-  return showDialog<DateTime>(
+  return showBalanceDialog<DateTime>(
     context: context,
     builder: (_) => _WheelDialog<DateTime>(
       title: title,

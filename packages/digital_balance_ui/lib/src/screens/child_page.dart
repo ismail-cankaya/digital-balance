@@ -7,9 +7,9 @@ import '../model.dart';
 import '../state.dart';
 import '../text.dart';
 import '../widgets.dart';
-import 'tasks.dart';
 import 'breaks.dart';
 import 'day_limits.dart';
+import 'tasks.dart';
 import 'week_page.dart';
 
 /// Ekrandaki kişinin sayfası: kalan süresi, kuralları ve neyin görüldüğü.

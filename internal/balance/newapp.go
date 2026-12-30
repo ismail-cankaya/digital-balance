@@ -169,7 +169,7 @@ func (s store) saveKnown(sid string, keys []string) error {
 }
 
 func (s store) loadNewApps(accounts map[string]*account) (err error) {
-	rows, err := s.db.Query(`SELECT sid, app FROM balance_known_apps`)
+	rows, err := s.r.Query(`SELECT sid, app FROM balance_known_apps`)
 	if err != nil {
 		return err
 	}
@@ -186,7 +186,7 @@ func (s store) loadNewApps(accounts map[string]*account) (err error) {
 	if err := rows.Err(); err != nil {
 		return err
 	}
-	asks, err := s.db.Query(`SELECT id, sid, app, name, keys, at FROM balance_app_asks ORDER BY id`)
+	asks, err := s.r.Query(`SELECT id, sid, app, name, keys, at FROM balance_app_asks ORDER BY id`)
 	if err != nil {
 		return err
 	}

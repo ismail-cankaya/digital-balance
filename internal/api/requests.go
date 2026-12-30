@@ -41,7 +41,8 @@ type params struct {
 	Exempt     *bool        `json:"exempt"`
 	Shared     *bool        `json:"shared"`
 	On         *bool        `json:"on"` // balance.childOnly
-	// Name ve Age balance.kidSave'in, Profile balance.profile ve balance.childOn'un.
+	// Name ve Age balance.kidSave ile balance.adopt'un, Profile balance.profile, balance.adopt ve
+	// balance.childOn'un.
 	Name    string `json:"name"`
 	Age     string `json:"age"`
 	Profile string `json:"profile"`
@@ -58,7 +59,7 @@ var (
 )
 
 // methods Yönetici Modu isteyenler dahil bütün isteklerdir.
-var methods = set("balance.align", "balance.answer", "balance.appAnswer", "balance.ask", "balance.breaks", "balance.category", "balance.childOff", "balance.childOn", "balance.childOnly", "balance.exempt", "balance.gate", "balance.gateApp", "balance.get", "balance.holidays", "balance.homework", "balance.hours", "balance.kidRemove", "balance.kidSave", "balance.profile", "balance.remove", "balance.save", "balance.share", "balance.skip", "balance.taskAnswer", "balance.taskDone", "balance.taskRemove", "balance.taskSave", "balance.week")
+var methods = set("balance.adopt", "balance.align", "balance.answer", "balance.appAnswer", "balance.ask", "balance.breaks", "balance.category", "balance.childOff", "balance.childOn", "balance.childOnly", "balance.exempt", "balance.gate", "balance.gateApp", "balance.get", "balance.holidays", "balance.homework", "balance.hours", "balance.kidRemove", "balance.kidSave", "balance.profile", "balance.remove", "balance.save", "balance.share", "balance.skip", "balance.taskAnswer", "balance.taskDone", "balance.taskRemove", "balance.taskSave", "balance.week")
 
 func set(ms ...string) map[string]bool {
 	out := map[string]bool{}
@@ -151,6 +152,8 @@ func (s *Service) request(ctx context.Context, from contract.From, method string
 		err = b.RemoveKid(p.SID)
 	case "balance.profile":
 		err = b.SetProfile(p.SID, p.Profile)
+	case "balance.adopt":
+		err = b.Adopt(p.SID, p.Profile, p.Name, p.Age)
 	case "balance.gate":
 		err = b.SetGate(ctx, p.SID, p.Mode)
 	case "balance.taskSave":
@@ -252,7 +255,7 @@ func (s *Service) state(from contract.From) (any, *contract.Error) {
 	for _, x := range b.Categorized() {
 		categories = append(categories, map[string]any{"id": x.Keys[0], "name": x.Name, "category": x.Category})
 	}
-	out["categories"], out["week"], out["giveMax"] = categories, true, balance.MaxExtra
+	out["categories"], out["week"], out["giveMax"], out["adopt"] = categories, true, balance.MaxExtra, true
 	holidays := []holiday{}
 	for _, h := range b.Holidays() {
 		holidays = append(holidays, holiday(h))

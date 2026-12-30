@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'host.dart';
 import 'l10n.dart';
+import 'motion.dart';
 
 /// Ayarı kaydeder; kaydedilemezse nedeni bildirimle gösterir. Kaydedildiyse true.
 Future<bool> saveSetting(
@@ -55,7 +56,7 @@ Future<bool> confirmDialog(
   String? cancelLabel,
 }) async {
   final l10n = balanceL10n(context);
-  final ok = await showDialog<bool>(
+  final ok = await showBalanceDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       title: Text(title),

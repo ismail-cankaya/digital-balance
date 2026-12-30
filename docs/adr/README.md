@@ -12,3 +12,4 @@ Dizin `index.sh` ile üretilir.
 | [0006](0006-screens-package.md) | Ekranlar pakettir, uygulamadan dar bir arayüz ister |
 | [0007](0007-phone-child-mode.md) | Telefonun çocuk modu bir Flutter eklentisidir |
 | [0008](0008-install-from-app.md) | Uygulamadan sabit sürüm ve özetle kurulur |
+| [0009](0009-move-account-to-person.md) | Hesap kişiye tek işlemde geçer |

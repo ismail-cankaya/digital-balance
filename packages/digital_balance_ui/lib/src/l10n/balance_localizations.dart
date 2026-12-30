@@ -155,7 +155,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceHint.
   ///
   /// In tr, this message translates to:
-  /// **'Oturum açık ve kilitsizken geçen süre sayılır. 5 dakika dokunulmaz ve ses çalmazsa sayaç durur.'**
+  /// **'Bilgisayar açık ve kilitsizken süre işler. 5 dakika dokunulmaz ve ses çalmazsa durur.'**
   String get balanceHint;
 
   /// No description provided for @balanceUnsupported.
@@ -299,7 +299,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceClockBehindHint.
   ///
   /// In tr, this message translates to:
-  /// **'Sayaç {day} gününde bekliyor. Saat doğruysa günü düzeltin; sayılan süre kaybolmaz.'**
+  /// **'Sayaç {day} gününde bekliyor. Saat doğruysa günü düzeltin, süre kaybolmaz.'**
   String balanceClockBehindHint(String day);
 
   /// No description provided for @balanceAlign.
@@ -329,13 +329,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceAdminWarning.
   ///
   /// In tr, this message translates to:
-  /// **'Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Sınırın işe yaraması için hesabını standart hesaba çevirin.'**
+  /// **'Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Hesabını standart hesaba çevirin.'**
   String get balanceAdminWarning;
 
   /// No description provided for @balanceElevationNote.
   ///
   /// In tr, this message translates to:
-  /// **'Sınır varken Yönetici Modu yalnız bir Windows yönetici hesabının parolasıyla açılır: {admins}. Parolasını bildiğinizden emin olun.'**
+  /// **'Sınır varken Yönetici Modu için şu hesaplardan birinin Windows parolası gerekir: {admins}. Parolayı bildiğinizden emin olun.'**
   String balanceElevationNote(String admins);
 
   /// No description provided for @balanceSave.
@@ -413,7 +413,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceAppLockHint.
   ///
   /// In tr, this message translates to:
-  /// **'Ekran yalnız bu uygulama öndeyken kilitlenir. Kilidi açan kişinin uygulamayı kapatmak için 60 saniyesi olur.'**
+  /// **'Bu uygulama öne gelince ekran kilitlenir. Kilidi açan kişinin kapatmak için 60 saniyesi olur.'**
   String get balanceAppLockHint;
 
   /// No description provided for @balanceApplyAgain.
@@ -443,13 +443,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceDimHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bütün ekranlar kararır. Programlar kapanmaz; bilgisayar oradan kapatılabilir ya da hesap değiştirilebilir.'**
+  /// **'Ekran kararır, açık programlar kapanmaz.'**
   String get balanceDimHint;
 
   /// No description provided for @balanceAppDimHint.
   ///
   /// In tr, this message translates to:
-  /// **'Ekran yalnız bu uygulama öndeyken kararır. Başka uygulamaya geçilince açılır.'**
+  /// **'Bu uygulama öndeyken ekran kararır, başka uygulamaya geçince açılır.'**
   String get balanceAppDimHint;
 
   /// No description provided for @balanceSleepHint.
@@ -608,12 +608,6 @@ abstract class BalanceLocalizations {
   /// **'Kullanım saati yok'**
   String get balanceNoHours;
 
-  /// No description provided for @balanceHoursHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bilgisayar yalnız seçtiğiniz saatlerde kullanılır'**
-  String get balanceHoursHint;
-
   /// No description provided for @balanceHoursDialog.
   ///
   /// In tr, this message translates to:
@@ -623,7 +617,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceHoursNote.
   ///
   /// In tr, this message translates to:
-  /// **'Seçilen günlerde bilgisayar yalnız bu saatlerde kullanılır. Seçilmeyen gün serbesttir. Günlük sınır bu saatlerin içinde de geçerlidir.'**
+  /// **'Bilgisayar seçtiğiniz günlerde yalnız bu saatlerde kullanılır. Günlük süre yine geçerlidir.'**
   String get balanceHoursNote;
 
   /// No description provided for @balanceHoursActionLabel.
@@ -713,7 +707,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceSharedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hesabı başkaları da kullanıyor. Süre dolunca ekran kararır, parolayla açılır'**
+  /// **'Bu hesabı başkası da kullanıyor. Süre dolunca ekran kararır, parolayla açılır.'**
   String get balanceSharedHint;
 
   /// No description provided for @balanceSharedParent.
@@ -737,7 +731,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceShareBody.
   ///
   /// In tr, this message translates to:
-  /// **'Süre dolunca bütün ekranlar kararır ve parola sorulur. Parolayı yazınca ne kadar açık kalacağını seçersiniz. Parolayı bildiğinizden emin olmak için bir kez girin; saklanmaz.'**
+  /// **'Süre dolunca ekran kararır ve parolanız sorulur. Parolanızı bildiğinizden emin olmak için bir kez girin, saklanmaz.'**
   String get balanceShareBody;
 
   /// No description provided for @balanceShareTurnOn.
@@ -755,7 +749,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceShareFirstBody.
   ///
   /// In tr, this message translates to:
-  /// **'{name} bu bilgisayarın tek yönetici hesabı. Sınır dolunca kilidi açacak başka hesap olmadığından sınır konamıyor.\n\nHesabı ortak yaparsanız süre dolunca ekran kararır ve parola sorar. Parolayı siz yazar, devam edersiniz.'**
+  /// **'{name} tek yönetici hesabı olduğu için sınır konamıyor.\n\nHesabı ortak yaparsanız sınır koyabilirsiniz. Süre dolunca ekran kararır, parolanızla açarsınız.'**
   String balanceShareFirstBody(String name);
 
   /// No description provided for @balanceShareMake.
@@ -791,7 +785,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceParentNoneAccount.
   ///
   /// In tr, this message translates to:
-  /// **'Kararan ekranı {account} hesabının Windows parolası açar. Ayrı bir parola koyabilirsiniz'**
+  /// **'Kararan ekranı {account} hesabının Windows parolası açar. İsterseniz ayrı bir parola koyun.'**
   String balanceParentNoneAccount(String account);
 
   /// No description provided for @balanceParentIsSet.
@@ -833,7 +827,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceParentRemoteHint.
   ///
   /// In tr, this message translates to:
-  /// **'Windows parolasını öğrenen biri bu bilgisayardan ebeveyn parolasını değiştiremez. Telefonu da kaybederseniz parola sıfırlanamaz.'**
+  /// **'Windows parolanızı bilen biri ebeveyn parolasını değiştiremez. Telefonunuzu da kaybederseniz parolayı sıfırlayamazsınız.'**
   String get balanceParentRemoteHint;
 
   /// No description provided for @balanceParentRemoteOn.
@@ -917,7 +911,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceSharedAdminWarning.
   ///
   /// In tr, this message translates to:
-  /// **'Denetlenen kişi bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.'**
+  /// **'Denetlediğiniz kişi bu hesapta sayacı durdurabilir. Ona ayrı bir standart hesap açın.'**
   String get balanceSharedAdminWarning;
 
   /// No description provided for @balanceChildOnly.
@@ -929,7 +923,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceChildOnlyHint.
   ///
   /// In tr, this message translates to:
-  /// **'Süre yalnız bilgisayarı birine verdiğinizde işler. Verirken kişiyi seçmeyi unutursanız sınırlar uygulanmaz'**
+  /// **'Süre yalnız \"Birine ver\"e dokununca işler. Dokunmayı unutursanız sınır uygulanmaz.'**
   String get balanceChildOnlyHint;
 
   /// No description provided for @balanceDaysSame.
@@ -983,7 +977,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceSchoolNightHint.
   ///
   /// In tr, this message translates to:
-  /// **'Pazardan perşembeye 20:30\'da, cuma ve cumartesi 22:00\'de biter. Saatleri sonra değiştirebilirsiniz'**
+  /// **'Okul akşamı 20:30\'da, cuma ve cumartesi 22:00\'de biter'**
   String get balanceSchoolNightHint;
 
   /// No description provided for @balanceHolidays.
@@ -1007,7 +1001,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceHolidayHint.
   ///
   /// In tr, this message translates to:
-  /// **'Tatil günlerinde cumartesinin süresi ve saatleri geçer. Tatilden önceki gün cuma, okuldan önceki son gün pazar gibi sayılır. Bütün hesaplara uygulanır'**
+  /// **'Tatilde cumartesinin süresi ve saatleri geçer. Bütün hesaplara uygulanır.'**
   String get balanceHolidayHint;
 
   /// No description provided for @balanceHolidayLong.
@@ -1025,7 +1019,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidsHint.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuğunuz ya da denetlemek istediğiniz biri. Süresi ve sınırları kendine aittir'**
+  /// **'Her kişinin süresi ve sınırları ayrıdır'**
   String get balanceKidsHint;
 
   /// No description provided for @balanceKidAdd.
@@ -1049,7 +1043,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidAge.
   ///
   /// In tr, this message translates to:
-  /// **'Yaş aralığı (isteğe bağlı)'**
+  /// **'Yaş aralığı, isteğe bağlı'**
   String get balanceKidAge;
 
   /// No description provided for @balanceKidNoAge.
@@ -1064,6 +1058,12 @@ abstract class BalanceLocalizations {
   /// **'{age} yaş'**
   String balanceKidAgeValue(String age);
 
+  /// No description provided for @balanceKidWho.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kim kullanıyor?'**
+  String get balanceKidWho;
+
   /// No description provided for @balanceKidOf.
   ///
   /// In tr, this message translates to:
@@ -1073,7 +1073,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidNone.
   ///
   /// In tr, this message translates to:
-  /// **'Hiçbiri'**
+  /// **'Kimse'**
   String get balanceKidNone;
 
   /// No description provided for @balanceKidUser.
@@ -1085,7 +1085,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidUserHint.
   ///
   /// In tr, this message translates to:
-  /// **'{name}. Süre onun profiline yazılır ve onun sınırları uygulanır'**
+  /// **'{name}. Onun süresi işler ve onun sınırları uygulanır'**
   String balanceKidUserHint(String name);
 
   /// No description provided for @balanceKidUserNone.
@@ -1097,13 +1097,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidLimitNote.
   ///
   /// In tr, this message translates to:
-  /// **'Sınır, bu kişinin seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır'**
+  /// **'Sınır, bu kişinin seçildiği hesapta uygulanır.'**
   String get balanceKidLimitNote;
 
   /// No description provided for @balanceKidRemoveTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Profili sil'**
+  /// **'Kişiyi sil'**
   String get balanceKidRemoveTitle;
 
   /// No description provided for @balanceKidRemove.
@@ -1115,13 +1115,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidRemoveConfirm.
   ///
   /// In tr, this message translates to:
-  /// **'{name} profili silinsin mi?'**
+  /// **'{name} silinsin mi?'**
   String balanceKidRemoveConfirm(String name);
 
   /// No description provided for @balanceKidRemoveBody.
   ///
   /// In tr, this message translates to:
-  /// **'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu kişinin sınırları artık uygulanmaz'**
+  /// **'Sınırları ve kullanım kaydı da silinir, geri alamazsınız. Kendi Windows hesabında sınır kalmaz.'**
   String get balanceKidRemoveBody;
 
   /// No description provided for @balancePreset.
@@ -1133,7 +1133,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balancePresetHint.
   ///
   /// In tr, this message translates to:
-  /// **'Yaşına göre süre ve saat; sonra değiştirebilirsiniz'**
+  /// **'Yaşına göre süre ve saat'**
   String get balancePresetHint;
 
   /// No description provided for @balancePresetShow.
@@ -1169,7 +1169,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balancePresetNote.
   ///
   /// In tr, this message translates to:
-  /// **'Bu bir başlangıç önerisidir, resmî kural değildir. Şimdiki günlük süre ve kullanım saatleri bunlarla değişir; uygulama sınırları kalır.'**
+  /// **'Şimdiki günlük süre ve kullanım saatleri bunlarla değişir. Sonra istediğiniz gibi düzenleyebilirsiniz.'**
   String get balancePresetNote;
 
   /// No description provided for @childTitle.
@@ -1247,19 +1247,19 @@ abstract class BalanceLocalizations {
   /// No description provided for @childWhyHours.
   ///
   /// In tr, this message translates to:
-  /// **'Şimdi kullanım saati değil. Ekran bu yüzden kararabilir ya da kilitlenebilir.'**
+  /// **'Şimdi kullanım saati değil. Ekran kararabilir ya da kilitlenebilir.'**
   String get childWhyHours;
 
   /// No description provided for @childWhyLimit.
   ///
   /// In tr, this message translates to:
-  /// **'Bugünkü süre bitti. Ekran bu yüzden kararabilir ya da kilitlenebilir. Yarın yeniden başlar.'**
+  /// **'Bugünkü süre bitti, yarın yeniden başlar. Ekran kararabilir ya da kilitlenebilir.'**
   String get childWhyLimit;
 
   /// No description provided for @childWhyApp.
   ///
   /// In tr, this message translates to:
-  /// **'{app} için bugünkü süre bitti. Başka uygulamalar açık kalır.'**
+  /// **'{app} için bugünkü süre bitti. Başka uygulamaları kullanabilirsin.'**
   String childWhyApp(String app);
 
   /// No description provided for @childSeen.
@@ -1277,7 +1277,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @childSeenAppsHint.
   ///
   /// In tr, this message translates to:
-  /// **'Uygulamanın adı ve süresi bu bilgisayarda 90 gün tutulur. Ebeveyn telefonundan gün gün ve haftalık özet olarak görebilir. İnternetteki bir sunucuya gönderilmez'**
+  /// **'Uygulamanın adı ve süresi bu bilgisayarda 90 gün kalır. Ebeveynin telefonundan görebilir, internete gönderilmez.'**
   String get childSeenAppsHint;
 
   /// No description provided for @childSeenLog.
@@ -1301,7 +1301,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @childSeenPhoneHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bilgisayarın ekranını, açık pencerelerini ve dosyalarını açabilir. Ekran izlenirken üstte bir yazı çıkar; ebeveyn ayardan gizlemeye izin verdiyse çıkmayabilir. Ekranı videoya da kaydedebilir; kaydederken yazı her zaman çıkar'**
+  /// **'Ekranı görüp kaydedebilir, pencereleri ve dosyaları açabilir. Kaydederken üstte hep bir yazı çıkar, izlerken ebeveynin yazıyı gizleyebilir.'**
   String get childSeenPhoneHint;
 
   /// No description provided for @childUnseen.
@@ -1349,7 +1349,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectHint.
   ///
   /// In tr, this message translates to:
-  /// **'Süre sınırı çocuğun bilgisayarı bozmadan aşamayacağı kadar sağlamdır, kırılmaz değildir. Aşağıdaki adımları siz uygularsınız; uygulama Windows ayarlarını değiştirmez.'**
+  /// **'Bu adımları siz yapın, uygulama Windows ayarlarını değiştirmez. Hiçbir sınır yüzde yüz aşılmaz değildir.'**
   String get protectHint;
 
   /// No description provided for @protectDoors.
@@ -1379,7 +1379,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectDoorAdminHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hesabı kullanan çocuk hizmeti durdurabilir. Hesabı standart yapın'**
+  /// **'Bu hesabı kullanan kişi hizmeti durdurabilir. Hesabı standart yapın'**
   String get protectDoorAdminHint;
 
   /// No description provided for @protectDoorUac.
@@ -1391,7 +1391,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectDoorUacHint.
   ///
   /// In tr, this message translates to:
-  /// **'Yönetici penceresinde \"Evet\" demek yetiyor. Aşağıdaki adımla şifre sordurabilirsiniz'**
+  /// **'Yönetici sorusuna \"Evet\" demek yetiyor. Aşağıdaki adımla parola sordurun.'**
   String get protectDoorUacHint;
 
   /// No description provided for @protectDoorUnlimited.
@@ -1403,7 +1403,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectDoorUnlimitedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuk bu hesabı açabiliyorsa sınır uygulanmaz. Sınır koyun ya da hesabın parolasını paylaşmayın'**
+  /// **'Bu hesapta sınır yok. Sınır koyun ya da parolasını kimseyle paylaşmayın.'**
   String get protectDoorUnlimitedHint;
 
   /// No description provided for @protectSteps.
@@ -1415,13 +1415,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectAccount.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuğa ayrı standart hesap (en sağlamı)'**
+  /// **'Çocuğa ayrı standart hesap açın'**
   String get protectAccount;
 
   /// No description provided for @protectAccountSteps.
   ///
   /// In tr, this message translates to:
-  /// **'1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi hesabınızda güçlü bir parola olsun; çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun ya da çocuğun profilini seçin.'**
+  /// **'1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle\'yi açın.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi parolanızı çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun.'**
   String get protectAccountSteps;
 
   /// No description provided for @protectUac.
@@ -1433,7 +1433,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectUacSteps.
   ///
   /// In tr, this message translates to:
-  /// **'Ortak hesapta önemlidir. Hesabınızın parolası yoksa önce parola koyun; yoksa bu adım işe yaramaz.\n1. Başlat\'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.'**
+  /// **'Hesabınızın parolası yoksa önce parola koyun.\n1. Başlat\'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.'**
   String get protectUacSteps;
 
   /// No description provided for @protectPhone.
@@ -1445,7 +1445,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectPhoneSteps.
   ///
   /// In tr, this message translates to:
-  /// **'Eşleşmiş telefon bu bilgisayarın herkesin kullanımını görür ve uzaktan yönetir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar\'dan kaldırın. Kendi telefonunuzda ekran kilidi olsun.'**
+  /// **'Eşleşmiş telefon bu bilgisayarı yönetebilir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar\'dan kaldırın, kendi telefonunuza ekran kilidi koyun.'**
   String get protectPhoneSteps;
 
   /// No description provided for @protectSafe.
@@ -1457,13 +1457,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectSafeSteps.
   ///
   /// In tr, this message translates to:
-  /// **'Güvenli Mod\'da ya da USB\'den açılan başka bir sistemde sınır büyük olasılıkla çalışmaz; denenmedi ve bildirimi de gelmez. Çocuk buraya Windows\'un kurtarma menüsünden ulaşabilir.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi (ya da BitLocker) açık olsun ve kurtarma anahtarını kendinize saklayın.\n2. Bilgisayarın BIOS/UEFI ayarına parola koymak USB\'den açmayı zorlaştırır. Parolayı unutmayın; kurtarması zordur.'**
+  /// **'Güvenli Mod\'da ya da USB\'den açılan bir sistemde sınır çalışmayabilir, haber de gelmez.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi\'ni açın, kurtarma anahtarını saklayın.\n2. BIOS\'a parola koyun. Bu parolayı unutmayın, sıfırlaması zordur.'**
   String get protectSafeSteps;
 
   /// No description provided for @protectAlerts.
   ///
   /// In tr, this message translates to:
-  /// **'Hizmet 3 dakikadan uzun kapalı kalırsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir. Bilgisayarın kapalı ya da uykuda olduğu süre sayılmaz.'**
+  /// **'Sınır 3 dakikadan uzun çalışmazsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir.'**
   String get protectAlerts;
 
   /// No description provided for @quickTitle.
@@ -1481,7 +1481,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @quickFingerHint.
   ///
   /// In tr, this message translates to:
-  /// **'Şimdi kilitle, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın'**
+  /// **'Parola yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın.'**
   String get quickFingerHint;
 
   /// No description provided for @quickPauseShort.
@@ -1493,7 +1493,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @quickPauseHint.
   ///
   /// In tr, this message translates to:
-  /// **'Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter'**
+  /// **'Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter.'**
   String get quickPauseHint;
 
   /// No description provided for @quickPaused.
@@ -1559,7 +1559,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @gateHint.
   ///
   /// In tr, this message translates to:
-  /// **'{name} hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.'**
+  /// **'{name} hesabında kapalı bir uygulama açılınca ekran kararır. Web siteleri bundan etkilenmez.'**
   String gateHint(String name);
 
   /// No description provided for @gateAllowOnly.
@@ -1571,7 +1571,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @gateAllowOnlyHint.
   ///
   /// In tr, this message translates to:
-  /// **'Listede olmayan uygulama açılmaz. Masaüstü, Dosya Gezgini, Ayarlar ve Windows\'un kendi araçları açık kalır'**
+  /// **'Yalnız listedeki uygulamalar açılır. Masaüstü, Dosya Gezgini ve Ayarlar hep açıktır.'**
   String get gateAllowOnlyHint;
 
   /// No description provided for @gateAllowed.
@@ -1673,7 +1673,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @gateNewHint.
   ///
   /// In tr, this message translates to:
-  /// **'Şu an yüklü olanlar açılır. Sonradan gelen uygulama siz izin verince açılır; çocuk kararan ekrandan izin ister, istek telefonunuza gelir'**
+  /// **'Yüklü uygulamalar açılır, yenileri için izin istenir. İstek telefonunuza gelir.'**
   String get gateNewHint;
 
   /// No description provided for @gateSuggested.
@@ -1697,7 +1697,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @gateAskingHint.
   ///
   /// In tr, this message translates to:
-  /// **'İzin verirseniz açılır, vermezseniz engellilere girer'**
+  /// **'İzin vermezseniz engellilere girer'**
   String get gateAskingHint;
 
   /// No description provided for @gateDeny.
@@ -1724,16 +1724,10 @@ abstract class BalanceLocalizations {
   /// **'Uygulama kategorileri'**
   String get categoryTitle;
 
-  /// No description provided for @categoryNavHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Oyun, video, sohbet, ders'**
-  String get categoryNavHint;
-
   /// No description provided for @categoryHint.
   ///
   /// In tr, this message translates to:
-  /// **'Kategoriye konan süre, o kategorideki bütün uygulamalarda ortaktır. Kategoriler tahmin edilir; yanlışsa uygulamaya dokunup düzeltin. Bütün hesaplar için geçerlidir. Tarayıcıda açılan oyun ve videolar tarayıcının süresine sayılır.'**
+  /// **'Bu süreyi kategorideki uygulamalar birlikte kullanır. Yanlış kategorideki uygulamaya dokunup düzeltebilirsiniz.'**
   String get categoryHint;
 
   /// No description provided for @categoryGame.
@@ -1823,7 +1817,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @homeworkNote.
   ///
   /// In tr, this message translates to:
-  /// **'Bu saatlerde yalnız kategorisi Ders olan uygulamalar, Dosya Gezgini ve Ayarlar açılır; kalanı kararır. Ödev için tarayıcı gerekiyorsa Uygulama kategorileri sayfasında tarayıcıyı Ders yapın.'**
+  /// **'Bu saatlerde yalnız Ders kategorisindeki uygulamalar açılır. Tarayıcı da gerekiyorsa kategorisini Ders yapın.'**
   String get homeworkNote;
 
   /// No description provided for @homeworkRemove.
@@ -1907,7 +1901,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @weekOffHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bilgisayar açıkken Dijital denge hizmeti çalışmadı. O sıradaki kullanım bu özette yok'**
+  /// **'Bu sırada Dijital denge çalışmadı, kullanım kaydedilmedi'**
   String get weekOffHint;
 
   /// No description provided for @weekDays.
@@ -1945,12 +1939,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Mola ve göz dinlendirme'**
   String get breaksTitle;
-
-  /// No description provided for @breaksHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uzun süre ekran başında kalınca hatırlatma ya da zorunlu mola'**
-  String get breaksHint;
 
   /// No description provided for @breaksSet.
   ///
@@ -2009,7 +1997,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @breaksForceHint.
   ///
   /// In tr, this message translates to:
-  /// **'Mola boyunca ekran kararır; bir dakika önce haber verilir. Ebeveyn şifresi molayı bitirir. Kapalıysa yalnız hatırlatılır'**
+  /// **'Mola boyunca ekran kararır, bir dakika önce haber verilir'**
   String get breaksForceHint;
 
   /// No description provided for @breaksForced.
@@ -2045,7 +2033,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @taskHint.
   ///
   /// In tr, this message translates to:
-  /// **'Görev bitince kazanılan süre. Çocuk bilgisayarda “Bitirdim” der; süre siz onaylayınca o günün sınırına eklenir.'**
+  /// **'Çocuk \"Bitirdim\" der, siz onaylayınca bu süre o güne eklenir.'**
   String get taskHint;
 
   /// No description provided for @taskCount.
@@ -2135,7 +2123,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @taskNoLimit.
   ///
   /// In tr, this message translates to:
-  /// **'Önce günlük süre koyun; kazanılan süre ona eklenir'**
+  /// **'Önce günlük süre koyun, kazanılan süre ona eklenir'**
   String get taskNoLimit;
 
   /// No description provided for @taskApproveTitle.
@@ -2207,13 +2195,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @allBalanceMissing.
   ///
   /// In tr, this message translates to:
-  /// **'Bilgisayarların bazılarından bilgi alınamadı; toplam eksik olabilir.'**
+  /// **'Bazı bilgisayarlardan bilgi alınamadı, toplam eksik olabilir.'**
   String get allBalanceMissing;
 
   /// No description provided for @allBalanceSeparate.
   ///
   /// In tr, this message translates to:
-  /// **'Aynı adlı hesaplar toplanır. Her bilgisayarın sınırı ayrıdır: birinde süre dolunca ötekinde işlemeye devam eder. Toplamı sınırlamak için süreyi bilgisayarlar arasında bölün.'**
+  /// **'Her bilgisayarın süresi ayrıdır. Birinde süre dolunca ötekinde işlemeye devam eder.'**
   String get allBalanceSeparate;
 
   /// No description provided for @allBalanceNoReach.
@@ -2255,25 +2243,25 @@ abstract class BalanceLocalizations {
   /// No description provided for @setupAbsentHint.
   ///
   /// In tr, this message translates to:
-  /// **'Süre sınırlarını bu bilgisayarda uygular. Yalnız sınır konacak bilgisayara kurun.'**
+  /// **'Süre sınırı koyacağınız bilgisayara kurun.'**
   String get setupAbsentHint;
 
   /// No description provided for @setupWaiting.
   ///
   /// In tr, this message translates to:
-  /// **'Önceki sınırlar şu anda uygulanmıyor. Kurunca ayarlar, profiller ve süreler olduğu gibi taşınır.'**
+  /// **'Önceki sınırlar şu an çalışmıyor. Kurunca hepsi geri gelir.'**
   String get setupWaiting;
 
   /// No description provided for @setupStopped.
   ///
   /// In tr, this message translates to:
-  /// **'Dijital denge çalışmıyor; sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.'**
+  /// **'Dijital denge çalışmıyor, sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.'**
   String get setupStopped;
 
   /// No description provided for @setupMismatch.
   ///
   /// In tr, this message translates to:
-  /// **'Dijital denge ile uygulamanın sürümleri uyuşmuyor; sınırlar uygulanmıyor. İkisini de güncelleyin.'**
+  /// **'Sürümler uyuşmadığı için sınırlar uygulanmıyor. Dijital dengeyi ve uygulamayı güncelleyin.'**
   String get setupMismatch;
 
   /// No description provided for @setupInstallTitle.
@@ -2291,13 +2279,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @setupInstallBody.
   ///
   /// In tr, this message translates to:
-  /// **'Sürüm {version} GitHub\'dan indirilir, doğrulanır ve kurulur. Windows yönetici onayı sorar.'**
+  /// **'Sürüm {version} indirilip kurulur. Windows onayınızı ister.'**
   String setupInstallBody(String version);
 
   /// No description provided for @setupInstallEffect.
   ///
   /// In tr, this message translates to:
-  /// **'Kurmak yeni sınır koymaz; önceden konmuş sınırlar varsa yeniden uygulanır.'**
+  /// **'Önceden koyduğunuz sınırlar varsa yeniden çalışır.'**
   String get setupInstallEffect;
 
   /// No description provided for @setupUpdateKeeps.
@@ -2363,7 +2351,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @setupRemoveBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir. Ebeveyn parolası kalır.'**
+  /// **'Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir, geri alamazsınız. Ebeveyn parolası kalır.'**
   String get setupRemoveBody;
 
   /// No description provided for @setupRemoveYes.
@@ -2381,13 +2369,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @setupCancelled.
   ///
   /// In tr, this message translates to:
-  /// **'Onay verilmedi; bir şey değişmedi.'**
+  /// **'Onay verilmedi, bir şey değişmedi.'**
   String get setupCancelled;
 
   /// No description provided for @setupOffline.
   ///
   /// In tr, this message translates to:
-  /// **'İndirilemedi. İnternet bağlantısını denetleyin.'**
+  /// **'İndirilemedi. İnternet bağlantınıza bakın.'**
   String get setupOffline;
 
   /// No description provided for @setupMissing.
@@ -2399,7 +2387,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @setupUntrusted.
   ///
   /// In tr, this message translates to:
-  /// **'İnen dosya beklenen dosya değil; kurulmadı.'**
+  /// **'İndirilen dosya güvenlik kontrolünden geçmedi, kurulmadı.'**
   String get setupUntrusted;
 
   /// No description provided for @setupBusy.
@@ -2429,7 +2417,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @phoneChildIntro.
   ///
   /// In tr, this message translates to:
-  /// **'Açınca yalnız seçtiğiniz uygulamalar ve telefon (aramalar, acil arama) kullanılabilir. Çıkmak için parola gerekir.'**
+  /// **'Yalnız seçtiğiniz uygulamalar ve telefon kullanılabilir, acil arama hep açıktır. Çıkmak için parola gerekir.'**
   String get phoneChildIntro;
 
   /// No description provided for @phoneChildNeedAccess.
@@ -2477,7 +2465,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @phoneChildTimeHint.
   ///
   /// In tr, this message translates to:
-  /// **'Yalnız ekran açıkken işler; bitince uygulamalar kapanır'**
+  /// **'Süre bitince uygulamalar kapanır'**
   String get phoneChildTimeHint;
 
   /// No description provided for @phoneChildNoLimit.
@@ -2495,7 +2483,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @phoneChildPasswordSet.
   ///
   /// In tr, this message translates to:
-  /// **'Belirlendi; değiştirmek için dokunun'**
+  /// **'Değiştirmek için dokunun'**
   String get phoneChildPasswordSet;
 
   /// No description provided for @phoneChildPasswordNone.
@@ -2507,7 +2495,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @phoneChildPasswordRule.
   ///
   /// In tr, this message translates to:
-  /// **'4–12 rakam. Telefonun ekran kilidinden farklı seçin.'**
+  /// **'4 ile 12 arası rakam girin. Telefonun ekran kilidinden farklı olsun.'**
   String get phoneChildPasswordRule;
 
   /// No description provided for @phoneChildPasswordAgain.
@@ -2543,7 +2531,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @phoneChildLimits.
   ///
   /// In tr, this message translates to:
-  /// **'Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol\'ün erişilebilirlik iznini kapatın. Bu yolu bilen bir çocuk da kullanabilir; mod kesin bir kilit değildir.'**
+  /// **'Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol\'ün erişilebilirlik iznini kapatın. Bunu bilen bir çocuk da çıkabilir.'**
   String get phoneChildLimits;
 
   /// No description provided for @phoneChildGrant.
@@ -2561,7 +2549,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @phoneChildError.
   ///
   /// In tr, this message translates to:
-  /// **'Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.'**
+  /// **'Bir hata oluştu. Yeniden deneyin, düzelmezse uygulamayı yeniden başlatın.'**
   String get phoneChildError;
 
   /// No description provided for @personEveryone.
@@ -2581,12 +2569,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'{device} üzerindeki kişiler'**
   String personPickHint(String device);
-
-  /// No description provided for @personList.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kişiler'**
-  String get personList;
 
   /// No description provided for @personSummary.
   ///
@@ -2780,12 +2762,6 @@ abstract class BalanceLocalizations {
   /// **'Bugün kazanılan süre'**
   String get earnedToday;
 
-  /// No description provided for @earnedHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Onaylanan görevlerden'**
-  String get earnedHint;
-
   /// No description provided for @profilePerson.
   ///
   /// In tr, this message translates to:
@@ -2801,7 +2777,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @linkedAccounts.
   ///
   /// In tr, this message translates to:
-  /// **'Kullandığı Windows hesabı'**
+  /// **'Kendi Windows hesabı'**
   String get linkedAccounts;
 
   /// No description provided for @linkedNone.
@@ -2813,7 +2789,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @linkedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Kendi hesabı varsa seçin; iki hesapta geçen süre tek toplam olur'**
+  /// **'Bağlarsanız o hesaptaki süresi de sayılır'**
   String get linkedHint;
 
   /// No description provided for @giveWhere.
@@ -2978,6 +2954,132 @@ abstract class BalanceLocalizations {
   /// **'Başka süre ver'**
   String get quickGiveOther;
 
+  /// No description provided for @lendTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabı başkası da kullanıyor'**
+  String get lendTitle;
+
+  /// No description provided for @lendHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verirken dokunun, onun süresi ve kuralları geçer. Sizin süreniz sayılmaz.'**
+  String get lendHint;
+
+  /// No description provided for @lendAlone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verirken \"Birine ver\"e dokunun. Unutursanız sınır uygulanmaz'**
+  String get lendAlone;
+
+  /// No description provided for @lendTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'{accounts} hesaplarındaki süre {name} için birlikte sayılır'**
+  String lendTotal(String name, String accounts);
+
+  /// No description provided for @lendWho.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabı kim kullanıyor?'**
+  String get lendWho;
+
+  /// No description provided for @lendWhoHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi hesabı da varsa onu seçin, süresi iki hesapta birlikte sayılır.'**
+  String get lendWhoHint;
+
+  /// No description provided for @lendOwnAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi hesabıyla birlikte sayılır'**
+  String get lendOwnAccount;
+
+  /// No description provided for @lendNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kişi'**
+  String get lendNew;
+
+  /// No description provided for @lendNewHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bilgisayarda kendi hesabı yok'**
+  String get lendNewHint;
+
+  /// No description provided for @lendDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'kuruldu'**
+  String get lendDone;
+
+  /// No description provided for @lendGive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birine ver'**
+  String get lendGive;
+
+  /// No description provided for @lendBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get lendBack;
+
+  /// No description provided for @lendOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'verildi'**
+  String get lendOn;
+
+  /// No description provided for @lendOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'geri alındı'**
+  String get lendOff;
+
+  /// No description provided for @lendOnKid.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kullanıyor, onun süresi işliyor. Geri almak parola ister.'**
+  String lendOnKid(String name);
+
+  /// No description provided for @lendOnHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre işliyor, kurallar geçerli. Geri almak parola ister'**
+  String get lendOnHint;
+
+  /// No description provided for @lendOffKid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız {name} için sınır uygulanmaz.'**
+  String lendOffKid(String name);
+
+  /// No description provided for @lendOffHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız sınır uygulanmaz.'**
+  String get lendOffHint;
+
+  /// No description provided for @lendStop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabı artık yalnız siz mi kullanıyorsunuz?'**
+  String get lendStop;
+
+  /// No description provided for @lendStopBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreniz sayılmaz ve bu hesapta o kişinin kuralları uygulanmaz. Kendi hesabındaki süresi ve kuralları kalır.'**
+  String get lendStopBody;
+
+  /// No description provided for @lendStopConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız ben'**
+  String get lendStopConfirm;
+
   /// No description provided for @supervised.
   ///
   /// In tr, this message translates to:
@@ -2999,134 +3101,86 @@ abstract class BalanceLocalizations {
   /// No description provided for @personAccount.
   ///
   /// In tr, this message translates to:
-  /// **'Kendi Windows hesabı (varsa)'**
+  /// **'Kendi Windows hesabı, varsa'**
   String get personAccount;
 
-  /// No description provided for @personAccountHint.
+  /// No description provided for @personAccountMoves.
   ///
   /// In tr, this message translates to:
-  /// **'O hesaptaki sınırları bu kişiye taşınır. Bu bilgisayarı ona verdiğinizde de süre tek toplam olur.'**
-  String get personAccountHint;
+  /// **'Bu hesabın sınırları, bugünkü süresi ve kaydı kişiye geçer.'**
+  String get personAccountMoves;
+
+  /// No description provided for @personAccountDims.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre dolunca ekran kilitlenmez, kararır.'**
+  String get personAccountDims;
+
+  /// No description provided for @personAccountOld.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırı olan hesabı bağlamak için önce Dijital dengeyi güncelleyin.'**
+  String get personAccountOld;
+
+  /// No description provided for @personNoAgeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş seçerseniz günlük süre önerilir. Seçmezseniz sınır konmaz.'**
+  String get personNoAgeHint;
+
+  /// No description provided for @personSchool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okul günü'**
+  String get personSchool;
+
+  /// No description provided for @personFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hafta sonu'**
+  String get personFree;
+
+  /// No description provided for @personLink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağla'**
+  String get personLink;
+
+  /// No description provided for @personLinkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{account} hesabı {name} için bağlansın mı?'**
+  String personLinkTitle(String account, String name);
+
+  /// No description provided for @personLinkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabın sınırları, bugünkü süresi ve kaydı kişiye geçer. Aynı sınır ikisinde de varsa kişininki kalır, süre dolunca ekran kararır.'**
+  String get personLinkBody;
+
+  /// No description provided for @personUnlink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayır'**
+  String get personUnlink;
+
+  /// No description provided for @personUnlinkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'{account} hesabı {name} kişisinden ayrılsın mı?'**
+  String personUnlinkTitle(String account, String name);
+
+  /// No description provided for @personUnlinkBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişinin sınırları bu hesapta artık uygulanmaz. Süresi ve kaydı kişide kalır.'**
+  String get personUnlinkBody;
 
   /// No description provided for @personAccountOf.
   ///
   /// In tr, this message translates to:
   /// **'{name}: kendi Windows hesabı'**
   String personAccountOf(String name);
-
-  /// No description provided for @balanceKidAgeHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Yaş yalnız bu bilgisayarda ve eşleşmiş cihazlarınızda durur, internete gönderilmez. Önerilen süreler için kullanılır.'**
-  String get balanceKidAgeHint;
-
-  /// No description provided for @lendWho.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu bilgisayarı kime veriyorsun?'**
-  String get lendWho;
-
-  /// No description provided for @lendFirstHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Seçtiğiniz kişinin süresi ve kuralları geçer, sizin süreniz sayılmaz. İlk seferde parolanız bir kez sorulur.'**
-  String get lendFirstHint;
-
-  /// No description provided for @lendHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şu an siz kullanıyorsunuz, süreniz sayılmıyor. Verirken kişiyi seçmeyi unutursanız sınır uygulanmaz.'**
-  String get lendHint;
-
-  /// No description provided for @lendAccountHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kendi hesabındaki sınırlar bu hesapta da geçer'**
-  String get lendAccountHint;
-
-  /// No description provided for @lendConfirm.
-  ///
-  /// In tr, this message translates to:
-  /// **'Devam et'**
-  String get lendConfirm;
-
-  /// No description provided for @lendOwnLimit.
-  ///
-  /// In tr, this message translates to:
-  /// **'{account} hesabının kendi sınırı var'**
-  String lendOwnLimit(String account);
-
-  /// No description provided for @lendOwnLimitBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bundan sonra bu hesapta onun yerine verdiğiniz kişinin kuralları geçer; şimdi {name}. Siz kullanırken sınır uygulanmaz.'**
-  String lendOwnLimitBody(String name);
-
-  /// No description provided for @lendUsing.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bilgisayar başkasında'**
-  String get lendUsing;
-
-  /// No description provided for @lendUsingBy.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name} kullanıyor'**
-  String lendUsingBy(String name);
-
-  /// No description provided for @lendUsingHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Süresi işliyor, kuralları geçerli. Geri almak parola ister'**
-  String get lendUsingHint;
-
-  /// No description provided for @lendBack.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geri al'**
-  String get lendBack;
-
-  /// No description provided for @lendOn.
-  ///
-  /// In tr, this message translates to:
-  /// **'artık kullanıyor'**
-  String get lendOn;
-
-  /// No description provided for @lendOff.
-  ///
-  /// In tr, this message translates to:
-  /// **'geri alındı'**
-  String get lendOff;
-
-  /// No description provided for @lendStopTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bu hesabı başkasına veriyorum'**
-  String get lendStopTitle;
-
-  /// No description provided for @lendStopHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kapatırsanız hesap yalnız sizin olur'**
-  String get lendStopHint;
-
-  /// No description provided for @lendStop.
-  ///
-  /// In tr, this message translates to:
-  /// **'{account} hesabı artık verilmesin mi?'**
-  String lendStop(String account);
-
-  /// No description provided for @lendStopBody.
-  ///
-  /// In tr, this message translates to:
-  /// **'Denetlediğiniz kişilerin kuralları bu hesapta uygulanmaz. Profilleri, süreleri ve kendi hesapları kalır.'**
-  String get lendStopBody;
-
-  /// No description provided for @lendStopConfirm.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kapat'**
-  String get lendStopConfirm;
 }
 
 class _BalanceLocalizationsDelegate

@@ -96,7 +96,7 @@ func (s store) saveHomework(a *account, windows []Window, skip string) error {
 }
 
 func (s store) loadHomework(accounts map[string]*account) (err error) {
-	rows, err := s.db.Query(`SELECT sid, homework, homework_skip FROM balance_accounts`)
+	rows, err := s.r.Query(`SELECT sid, homework, homework_skip FROM balance_accounts`)
 	if err != nil {
 		return err
 	}

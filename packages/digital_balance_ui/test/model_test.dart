@@ -138,6 +138,8 @@ void main() {
     await api.kid(null, 'Ayşe', '5-7');
     await api.kid('child:1', 'Ayşe', '');
     await api.profile('S-1', '');
+    await api.adopt('S-1', kid: 'child:1');
+    await api.adopt('S-1', name: 'Ali', age: '8-12');
     await api.removeKid('child:1');
     await api.gate('S-1', BalanceGateMode.approve);
     await api.appAnswer('S-1', 7, allow: true);
@@ -189,6 +191,8 @@ void main() {
       'balance.kidSave {name: Ayşe, age: 5-7}',
       'balance.kidSave {sid: child:1, name: Ayşe, age: }',
       'balance.profile {sid: S-1, profile: }',
+      'balance.adopt {sid: S-1, profile: child:1}',
+      'balance.adopt {sid: S-1, name: Ali, age: 8-12}',
       'balance.kidRemove {sid: child:1}',
       'balance.gate {sid: S-1, mode: approve}',
       'balance.appAnswer {sid: S-1, request: 7, allow: true}',
