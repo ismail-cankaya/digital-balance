@@ -70,18 +70,21 @@ Future<({String name, String age})?> showKidDialog(
   return v == null ? null : (name: v.name, age: v.age);
 }
 
-/// Yeni kişi; [list] verilirse onun Windows hesabı da seçilir, [account] seçili gelir.
+/// Yeni kişi; [list] verilirse onun Windows hesabı da seçilir, [account] seçili gelir. [without]:
+/// bilgisayarı verenin hesabı, seçilemez.
 Future<PersonAdd?> showPersonDialog(
   BuildContext context, {
   required BalanceList? list,
   BalanceAccount? account,
+  String? without,
 }) => showBalanceDialog(
   context: context,
-  builder: (_) => _KidDialog(list: list, account: account),
+  builder: (_) => _KidDialog(list: list, account: account, without: without),
 );
 
 class _KidDialog extends StatefulWidget {
-  const _KidDialog({this.kid, this.list, this.account});
+  const _KidDialog({this.kid, this.list, this.account, this.without});
+  final String? without;
   final BalanceAccount? kid, account;
   final BalanceList? list;
 
@@ -99,14 +102,17 @@ class _KidDialogState extends State<_KidDialog> {
 
   late final List<BalanceAccount> _accounts = {
     ?widget.account,
-    if (widget.list case final list?) ...balanceFree(list),
+    if (widget.list case final list?)
+      ...balanceFree(list).where((a) => a.sid != widget.without),
   }.toList();
 
   /// Sınırı olduğu hâlde eski motorda bağlanamayan hesap var.
   bool get _old =>
       widget.list != null &&
       !widget.list!.canAdopt &&
-      widget.list!.any((a) => !a.kid && a.limited && !a.hasProfile);
+      widget.list!.any(
+        (a) => !a.kid && a.limited && !a.hasProfile && a.sid != widget.without,
+      );
 
   @override
   void dispose() {

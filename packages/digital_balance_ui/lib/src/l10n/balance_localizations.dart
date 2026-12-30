@@ -1058,12 +1058,6 @@ abstract class BalanceLocalizations {
   /// **'{age} yaş'**
   String balanceKidAgeValue(String age);
 
-  /// No description provided for @balanceKidWho.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kim kullanıyor?'**
-  String get balanceKidWho;
-
   /// No description provided for @balanceKidOf.
   ///
   /// In tr, this message translates to:
@@ -3038,29 +3032,59 @@ abstract class BalanceLocalizations {
   /// **'geri alındı'**
   String get lendOff;
 
-  /// No description provided for @lendOnKid.
+  /// No description provided for @lendTo.
   ///
   /// In tr, this message translates to:
-  /// **'{name} kullanıyor, onun süresi işliyor. Geri almak parola ister.'**
-  String lendOnKid(String name);
+  /// **'Bu bilgisayarı kime veriyorsunuz?'**
+  String get lendTo;
 
-  /// No description provided for @lendOnHint.
+  /// No description provided for @lendToHint.
   ///
   /// In tr, this message translates to:
-  /// **'Süre işliyor, kurallar geçerli. Geri almak parola ister'**
-  String get lendOnHint;
+  /// **'Seçince o kişinin süresi başlar.'**
+  String get lendToHint;
 
-  /// No description provided for @lendOffKid.
+  /// No description provided for @lendOther.
   ///
   /// In tr, this message translates to:
-  /// **'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız {name} için sınır uygulanmaz.'**
-  String lendOffKid(String name);
+  /// **'Başkasına ver'**
+  String get lendOther;
 
-  /// No description provided for @lendOffHint.
+  /// No description provided for @lendYou.
   ///
   /// In tr, this message translates to:
-  /// **'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız sınır uygulanmaz.'**
-  String get lendOffHint;
+  /// **'Siz kullanıyorsunuz'**
+  String get lendYou;
+
+  /// No description provided for @lendYouOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreniz sayılmıyor. Birine verirken dokunmazsanız sınır uygulanmaz.'**
+  String get lendYouOff;
+
+  /// No description provided for @lendYouNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verdiğiniz kişinin süresi ve kuralları geçerli olur.'**
+  String get lendYouNew;
+
+  /// No description provided for @lendUsing.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kullanıyor'**
+  String lendUsing(String name);
+
+  /// No description provided for @lendUsingAny.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başkası kullanıyor'**
+  String get lendUsingAny;
+
+  /// No description provided for @lendNoLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre sınırı yok, kullanımı sayılıyor.'**
+  String get lendNoLimit;
 
   /// No description provided for @lendStop.
   ///

@@ -12,6 +12,7 @@ import 'child_page.dart';
 import 'frame.dart';
 import 'general_page.dart';
 import 'kids.dart';
+import 'lend.dart';
 import 'parent_password.dart';
 import 'person_page.dart';
 import 'requests.dart';
@@ -211,6 +212,13 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
     ];
     final days = balanceWeekTotal(ref, host, counted);
     return [
+      if (balanceLender(list) case final a?)
+        LendCard(
+          key: ValueKey(('lend', a.sid)),
+          host: host,
+          account: a,
+          list: list,
+        ),
       if (!host.local && list.any((a) => a.limited))
         host.askOffer(l10n.balanceAskOffer),
       if (counted.isNotEmpty)

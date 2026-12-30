@@ -578,9 +578,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   }
 
   @override
-  String get balanceKidWho => 'Who is using it?';
-
-  @override
   String balanceKidOf(String account) {
     return 'Who uses $account?';
   }
@@ -1748,22 +1745,35 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get lendOff => 'taken back';
 
   @override
-  String lendOnKid(String name) {
-    return '$name is using it and their time is running. Taking it back needs the password.';
+  String get lendTo => 'Who are you handing this computer to?';
+
+  @override
+  String get lendToHint => 'That person\'s time starts when you choose them.';
+
+  @override
+  String get lendOther => 'Hand to someone else';
+
+  @override
+  String get lendYou => 'You\'re using it';
+
+  @override
+  String get lendYouOff =>
+      'Your time isn\'t counted. If you don\'t tap when you hand it over, no limit applies.';
+
+  @override
+  String get lendYouNew =>
+      'The time and rules of the person you hand it to will apply.';
+
+  @override
+  String lendUsing(String name) {
+    return '$name is using it';
   }
 
   @override
-  String get lendOnHint =>
-      'Time is running and rules apply. Taking it back needs a password';
+  String get lendUsingAny => 'Someone else is using it';
 
   @override
-  String lendOffKid(String name) {
-    return 'You\'re using it now and your time isn\'t counted. If you forget to tap when handing it over, no limit applies to $name.';
-  }
-
-  @override
-  String get lendOffHint =>
-      'You\'re using it now and your time isn\'t counted. If you forget to tap when handing it over, no limit applies.';
+  String get lendNoLimit => 'No time limit, usage is counted.';
 
   @override
   String get lendStop => 'Are you the only one using this account now?';

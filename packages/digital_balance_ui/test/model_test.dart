@@ -551,28 +551,75 @@ void main() {
     expect((l[1].app, l[1].state), ('cat:game', null));
   });
 
-  test('tepsi: bağlı çocukta sayfa açılmadan verilir, geri almada açılır', () {
-    BalanceAccount own(BalanceChild child, [String profile = '']) =>
-        BalanceAccount(
-          sid: 's',
-          name: r'EV\abi',
-          current: true,
-          shared: true,
-          child: child,
-          profile: profile,
-        );
-    const kids = [
-      BalanceAccount(sid: 'child:1', name: 'Ayşe', kid: true),
-      BalanceAccount(sid: 'child:2', name: 'Ali', kid: true),
-    ];
-    expect(balanceTrayOpens([own(BalanceChild.off), ...kids]), isTrue);
-    expect(
-      balanceTrayOpens([own(BalanceChild.off, 'child:2'), ...kids]),
-      isFalse,
+  test(
+    'tepsi: verirken kişiler menüdedir, sayfa yalnız geri almada açılır',
+    () {
+      BalanceAccount own(BalanceChild child, [String profile = '']) =>
+          BalanceAccount(
+            sid: 's',
+            name: r'EV\abi',
+            current: true,
+            shared: true,
+            child: child,
+            profile: profile,
+          );
+      const kids = [
+        BalanceAccount(sid: 'child:1', name: 'Ayşe', kid: true),
+        BalanceAccount(sid: 'child:2', name: 'Ali', kid: true),
+      ];
+      List<String> people(BalanceChild child) => [
+        for (final p in balanceTrayPeople([own(child), ...kids])) p.sid,
+      ];
+      expect(balanceTrayOpens([own(BalanceChild.off), ...kids]), isFalse);
+      expect(people(BalanceChild.off), ['child:1', 'child:2']);
+      expect(
+        balanceTrayOpens([own(BalanceChild.on, 'child:2'), ...kids]),
+        isTrue,
+      );
+      expect(people(BalanceChild.on), isEmpty);
+      // Hiç kurulmamış hesapta menüde satır yoktur.
+      expect(people(BalanceChild.always), isEmpty);
+      expect(balanceTrayPeople(null), isEmpty);
+    },
+  );
+
+  test('verilebilen hesap: kurulu ya da sınırsız yönetici', () {
+    BalanceList list(BalanceAccount a, {bool parent = true}) => BalanceList([
+      a,
+      const BalanceAccount(sid: 'child:1', name: 'Ayşe', kid: true),
+    ], parent: parent ? const BalanceParent() : null);
+    BalanceAccount of({
+      bool admin = true,
+      bool shared = false,
+      bool current = true,
+      String profile = '',
+      BalanceChild child = BalanceChild.always,
+    }) => BalanceAccount(
+      sid: 's',
+      name: 'a',
+      admin: admin,
+      shared: shared,
+      current: current,
+      profile: profile,
+      child: child,
     );
+    expect(balanceLender(list(of()))?.sid, 's');
+    expect(balanceLender(list(of(admin: false))), isNull);
+    expect(balanceLender(list(of(current: false))), isNull);
+    expect(balanceLender(list(of(profile: 'child:1'))), isNull);
+    expect(balanceLender(list(of(), parent: false)), isNull);
     expect(
-      balanceTrayOpens([own(BalanceChild.on, 'child:2'), ...kids]),
-      isTrue,
+      balanceLender(
+        list(
+          of(
+            admin: false,
+            shared: true,
+            profile: 'child:1',
+            child: BalanceChild.on,
+          ),
+        ),
+      )?.sid,
+      's',
     );
   });
 }

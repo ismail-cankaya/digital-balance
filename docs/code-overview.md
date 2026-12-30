@@ -36,5 +36,6 @@ Bilinen sınırlar: Windows yöneticisi olan kişi hizmeti durdurabilir. `sessio
 | 1.2.1 | Pencereler `showBalanceDialog` (`motion.dart`) ile açılır: telefonda alttan, geniş ekranda ortadan, 0,2 sn. Motor değişmedi |
 | 1.2.2 | Yazılar kısaldı: açıklama en çok iki kısa cümle, noktalı virgül, uzun çizgi ve parantez yok. `categoryNavHint`, `balanceHoursHint`, `breaksHint` ve `earnedHint` kaldırıldı. Motorda yalnız süre uyarılarının noktalaması değişti (`internal/helper/balance.go`) |
 | 1.3.0 | **Denetlediklerim**: kişi listesi, ekleme penceresinde yaşa göre süre ve Windows hesabı. `balance.adopt`: hesabın sınırları, süresi, görevleri ve kaydı tek işlemde kişiye geçer; yeni hâl aynı işlemin içinden okunur. Profil silinince kişinin kendi hesabındaki eski sınırlar da silinir. `copyBalanceRules` kaldırıldı, kişiye özel sözler genelleşti |
+| 1.4.0 | Kişi seçerek verme: `LendCard` ilk sayfanın en üstünde (`balanceLender`), `giveAccount` ilk verişi de kurar. `balanceTrayPeople`: tepsideki kişiler. Motor değişmedi |
 | 1.1.0 | Ekranlar cihaz → kişi → başlık düzeninde ([yer tablosu](screens-1.1.md)); ek süre bir güne kadar her dakika (`giveMax`) |
 | 1.0.0 | Uzaktan kontrol 6.4.3'ten ayrıldı |

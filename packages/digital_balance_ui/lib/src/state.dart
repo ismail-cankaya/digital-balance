@@ -99,6 +99,19 @@ BalanceAccount? balanceOnScreen(List<BalanceAccount>? accounts) =>
 bool lendReady(BalanceAccount a) =>
     a.shared && (a.child == BalanceChild.off || a.child == BalanceChild.on);
 
+/// Hesap başkasına verilebilir: kurulu ya da ilk verişte kurulabilir. Denetlenen birinin kendi hesabı
+/// verilmez.
+bool canLend(BalanceList list, BalanceAccount a) =>
+    !a.kid &&
+    list.parent != null &&
+    list.kids != null &&
+    (lendReady(a) ||
+        (a.admin || a.shared) && !a.private && !a.limited && !a.hasProfile);
+
+/// Bilgisayarda açık olan ve verilebilen hesap.
+BalanceAccount? balanceLender(BalanceList list) =>
+    list.where((a) => a.current && canLend(list, a)).firstOrNull;
+
 /// Kişiye bağlanınca hesabın kendi sınırları ve süresi de kişiye geçer. Sahibinin başkasına verdiği
 /// ortak hesapta geçmez: oradaki süre ve sınırlar sahibinindir.
 bool balanceMoves(BalanceAccount a) =>
@@ -198,14 +211,18 @@ BalanceAccount? balanceTrayChild(List<BalanceAccount>? accounts) =>
       _ => null,
     };
 
-/// Menüden dokununca sayfa açılır: geri almak parola ister; hesap bir çocuğa bağlı değilse ve
-/// birden çok çocuk varsa kim olduğu seçilir.
-bool balanceTrayOpens(List<BalanceAccount>? accounts) {
-  final a = balanceTrayChild(accounts);
-  return a?.child == BalanceChild.on ||
-      !(a?.hasProfile ?? false) &&
-          (accounts?.where((a) => a.kid).length ?? 0) > 1;
-}
+/// Menüden dokununca sayfa açılır: geri almak parola ister.
+bool balanceTrayOpens(List<BalanceAccount>? accounts) =>
+    balanceTrayChild(accounts)?.child == BalanceChild.on;
+
+/// Menüde "Birine ver" altında seçilecek kişiler.
+List<BalanceAccount> balanceTrayPeople(List<BalanceAccount>? accounts) =>
+    balanceTrayChild(accounts)?.child == BalanceChild.off
+    ? [
+        for (final a in accounts!)
+          if (a.kid) a,
+      ]
+    : const [];
 
 /// Bu bilgisayarda ekrandaki hesabın tepsi satırı; sınırı yoksa null.
 String? balanceTrayLine(

@@ -7,8 +7,10 @@ import '../model.dart';
 import '../state.dart';
 import '../widgets.dart';
 import 'frame.dart';
+import 'general_page.dart';
 import 'kids.dart';
 import 'parent_password.dart';
+import 'person_page.dart';
 
 // Hesabı başkasına vermek: ortak hesap, "Benim sürem sayılmasın", kişi ve "Şimdi çocuk kullanıyor"
 // tek ayar ve tek düğme olarak görünür. Motorun kuralları değişmez.
@@ -33,7 +35,24 @@ Future<BalanceList> lendAccount(
   return api.profile(sid, kid);
 }
 
-/// Kurulu hesapta büyük düğme: verdim, geri aldım.
+/// [sid] hesabını [kid] ya da [add] ile eklenen kişi kullanmaya başlar. [setup]: hesap ilk kez
+/// veriliyor.
+Future<BalanceList> giveAccount(
+  BalanceApi api,
+  String sid, {
+  String? kid,
+  PersonAdd? add,
+  required bool setup,
+}) async {
+  if (setup) await api.childOnly(sid, true);
+  if (add != null) {
+    await add(api);
+    kid = add.sid;
+  }
+  return api.child(sid, true, kid: kid);
+}
+
+/// Bilgisayarı kimin kullandığı; kişi seçerek verilir, parolayla geri alınır.
 class LendCard extends ConsumerStatefulWidget {
   const LendCard({
     super.key,
@@ -53,33 +72,101 @@ class _LendCardState extends ConsumerState<LendCard>
     with BalanceChanges<LendCard> {
   @override
   BalanceHost get host => widget.host;
+  BalanceAccount get _a => widget.account;
+  bool get _on => lendReady(_a) && _a.child == BalanceChild.on;
+
+  /// Şu an kullanan kişi.
+  BalanceAccount? get _user =>
+      _on ? widget.list.where((k) => k.sid == _a.profile).firstOrNull : null;
 
   Future<void> _give() async {
     final l10n = balanceL10n(context);
-    final a = widget.account;
-    final kids = widget.list.kids ?? const <BalanceAccount>[];
-    // Bağlı kişi varsa sorulmaz; yoksa kimin aldığı seçilir.
-    String? kid;
-    if (!a.hasProfile && kids.isNotEmpty) {
-      kid = kids.length == 1
-          ? kids.single.sid
-          : await showKidPicker(context, kids, title: l10n.balanceKidWho);
-      if (kid == null || !mounted) return;
+    final kids = widget.list.kids;
+    // Kişi yok: hesabın kendi sınırları işler. 5.6.4 öncesi bilgisayar kişi bilmez.
+    if (kids == null || kids.isEmpty && lendReady(_a) && _a.limited) {
+      await change((api) => api.child(_a.sid, true), done: l10n.lendOn);
+      return;
     }
-    await change((api) => api.child(a.sid, true, kid: kid), done: l10n.lendOn);
+    // Sınırı olan hesaplar da listededir; seçilince önce kişiye çevrilir.
+    final accounts = [
+      for (final x in balanceFree(widget.list))
+        if (x.limited && x.sid != _a.sid) x,
+    ];
+    final who = await showBalanceSheet<String>(
+      context,
+      title: l10n.lendTo,
+      subtitle: l10n.lendToHint,
+      children: [
+        for (final p in [
+          ...kids.where((k) => k.sid != _user?.sid),
+          ...accounts,
+        ])
+          Builder(
+            builder: (context) => NavRow(
+              icon: Icons.person_outline,
+              title: p.shortName,
+              subtitle: p.private ? null : personState(l10n, widget.list, p),
+              onTap: () => Navigator.of(context).pop(p.sid),
+            ),
+          ),
+        Builder(
+          builder: (context) => NavRow(
+            icon: Icons.person_add_alt,
+            title: l10n.lendNew,
+            onTap: () => Navigator.of(context).pop(pickNew),
+          ),
+        ),
+      ],
+    );
+    if (who == null || !mounted) return;
+    final account = accounts.where((x) => x.sid == who).firstOrNull;
+    PersonAdd? add;
+    if (who == pickNew || account != null) {
+      add = await showPersonDialog(
+        context,
+        list: widget.list,
+        account: account,
+        without: _a.sid,
+      );
+      if (add == null || !mounted) return;
+    }
+    // Yalnız ilk seferde: geri alırken sorulacak parola. Yönetici Modu'nu da açar.
+    if (!_a.shared &&
+        !await showShareDialog(
+          context,
+          host: host,
+          account: _a,
+          parent: widget.list.parent!,
+          admin: parentAdmin(widget.list),
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    final setup = !lendReady(_a);
+    await change(
+      person:
+          add?.name ??
+          widget.list.where((k) => k.sid == who).firstOrNull?.shortName,
+      done: l10n.lendOn,
+      (api) => giveAccount(
+        api,
+        _a.sid,
+        kid: add == null ? who : null,
+        add: add,
+        setup: setup,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = balanceL10n(context);
-    final a = widget.account;
-    final kid = widget.list
-        .where((k) => k.sid == a.profile)
-        .firstOrNull
-        ?.shortName;
-    final on = a.child == BalanceChild.on;
-    final muted = Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+    final text = Theme.of(context).textTheme;
+    final muted = text.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    final user = _user;
+    final where = host.name(context);
     return Card(
       margin: const EdgeInsets.only(bottom: 20),
       child: Padding(
@@ -87,16 +174,47 @@ class _LendCardState extends ConsumerState<LendCard>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (on)
-              SoftButton(
-                icon: Icons.lock_open,
-                label: l10n.lendBack,
-                onPressed: busy
-                    ? null
-                    : () => change(
-                        (api) => api.child(a.sid, false),
-                        done: l10n.lendOff,
-                      ),
+            if (where.isNotEmpty) Text(where, style: muted),
+            Text(switch ((_on, user)) {
+              (false, _) => l10n.lendYou,
+              (true, final u?) => l10n.lendUsing(u.shortName),
+              (true, null) => l10n.lendUsingAny,
+            }, style: text.titleLarge),
+            const SizedBox(height: 4),
+            Text(
+              !_on
+                  ? lendReady(_a)
+                        ? l10n.lendYouOff
+                        : l10n.lendYouNew
+                  : (user ?? _a).limited
+                  ? personState(l10n, widget.list, user ?? _a)
+                  : l10n.lendNoLimit,
+              style: muted,
+            ),
+            const SizedBox(height: 14),
+            if (_on)
+              // Uzun yazı ve büyük harfte alt alta geçer.
+              OverflowBar(
+                spacing: 10,
+                overflowSpacing: 8,
+                overflowAlignment: OverflowBarAlignment.end,
+                alignment: MainAxisAlignment.end,
+                children: [
+                  SoftButton(
+                    label: l10n.lendOther,
+                    onPressed: busy ? null : _give,
+                  ),
+                  FilledButton.icon(
+                    icon: const Icon(Icons.lock_open, size: 18),
+                    label: Text(l10n.lendBack),
+                    onPressed: busy
+                        ? null
+                        : () => change(
+                            (api) => api.child(_a.sid, false),
+                            done: l10n.lendOff,
+                          ),
+                  ),
+                ],
               )
             else
               FilledButton.icon(
@@ -107,13 +225,6 @@ class _LendCardState extends ConsumerState<LendCard>
                 icon: const Icon(Icons.switch_account_outlined),
                 label: Text(l10n.lendGive),
               ),
-            const SizedBox(height: 10),
-            Text(switch ((on, kid)) {
-              (true, final k?) => l10n.lendOnKid(k),
-              (true, null) => l10n.lendOnHint,
-              (false, final k?) => l10n.lendOffKid(k),
-              (false, null) => l10n.lendOffHint,
-            }, style: muted),
           ],
         ),
       ),

@@ -389,7 +389,6 @@
       }
     }
   },
-  "balanceKidWho": "Kim kullanıyor?",
   "balanceKidOf": "{account} hesabını kim kullanıyor?",
   "@balanceKidOf": {
     "placeholders": {
@@ -1105,12 +1104,16 @@
   "lendBack": "Geri al",
   "lendOn": "verildi",
   "lendOff": "geri alındı",
-  "lendOnKid": "{name} kullanıyor, onun süresi işliyor. Geri almak parola ister.",
-  "@lendOnKid": {"placeholders": {"name": {"type": "String"}}},
-  "lendOnHint": "Süre işliyor, kurallar geçerli. Geri almak parola ister",
-  "lendOffKid": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız {name} için sınır uygulanmaz.",
-  "@lendOffKid": {"placeholders": {"name": {"type": "String"}}},
-  "lendOffHint": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız sınır uygulanmaz.",
+  "lendTo": "Bu bilgisayarı kime veriyorsunuz?",
+  "lendToHint": "Seçince o kişinin süresi başlar.",
+  "lendOther": "Başkasına ver",
+  "lendYou": "Siz kullanıyorsunuz",
+  "lendYouOff": "Süreniz sayılmıyor. Birine verirken dokunmazsanız sınır uygulanmaz.",
+  "lendYouNew": "Verdiğiniz kişinin süresi ve kuralları geçerli olur.",
+  "lendUsing": "{name} kullanıyor",
+  "@lendUsing": {"placeholders": {"name": {"type": "String"}}},
+  "lendUsingAny": "Başkası kullanıyor",
+  "lendNoLimit": "Süre sınırı yok, kullanımı sayılıyor.",
   "lendStop": "Hesabı artık yalnız siz mi kullanıyorsunuz?",
   "lendStopBody": "Süreniz sayılmaz ve bu hesapta o kişinin kuralları uygulanmaz. Kendi hesabındaki süresi ve kuralları kalır.",
   "lendStopConfirm": "Yalnız ben",

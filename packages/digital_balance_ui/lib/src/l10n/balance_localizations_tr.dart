@@ -574,9 +574,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   }
 
   @override
-  String get balanceKidWho => 'Kim kullanıyor?';
-
-  @override
   String balanceKidOf(String account) {
     return '$account hesabını kim kullanıyor?';
   }
@@ -1726,22 +1723,35 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get lendOff => 'geri alındı';
 
   @override
-  String lendOnKid(String name) {
-    return '$name kullanıyor, onun süresi işliyor. Geri almak parola ister.';
+  String get lendTo => 'Bu bilgisayarı kime veriyorsunuz?';
+
+  @override
+  String get lendToHint => 'Seçince o kişinin süresi başlar.';
+
+  @override
+  String get lendOther => 'Başkasına ver';
+
+  @override
+  String get lendYou => 'Siz kullanıyorsunuz';
+
+  @override
+  String get lendYouOff =>
+      'Süreniz sayılmıyor. Birine verirken dokunmazsanız sınır uygulanmaz.';
+
+  @override
+  String get lendYouNew =>
+      'Verdiğiniz kişinin süresi ve kuralları geçerli olur.';
+
+  @override
+  String lendUsing(String name) {
+    return '$name kullanıyor';
   }
 
   @override
-  String get lendOnHint =>
-      'Süre işliyor, kurallar geçerli. Geri almak parola ister';
+  String get lendUsingAny => 'Başkası kullanıyor';
 
   @override
-  String lendOffKid(String name) {
-    return 'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız $name için sınır uygulanmaz.';
-  }
-
-  @override
-  String get lendOffHint =>
-      'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız sınır uygulanmaz.';
+  String get lendNoLimit => 'Süre sınırı yok, kullanımı sayılıyor.';
 
   @override
   String get lendStop => 'Hesabı artık yalnız siz mi kullanıyorsunuz?';
