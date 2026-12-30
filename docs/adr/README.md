@@ -13,3 +13,4 @@ Dizin `index.sh` ile üretilir.
 | [0007](0007-phone-child-mode.md) | Telefonun çocuk modu bir Flutter eklentisidir |
 | [0008](0008-install-from-app.md) | Uygulamadan sabit sürüm ve özetle kurulur |
 | [0009](0009-move-account-to-person.md) | Hesap kişiye tek işlemde geçer |
+| [0010](0010-phone-limit.md) | Telefonun günlük süresini telefon sayar |

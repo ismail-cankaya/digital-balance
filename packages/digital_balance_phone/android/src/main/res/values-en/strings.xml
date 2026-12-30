@@ -15,4 +15,13 @@
     <string name="child_ok">OK</string>
     <string name="child_finger">Fingerprint</string>
     <string name="child_back">Back</string>
+    <string name="limit_title">Time is up</string>
+    <string name="limit_hours_title">Outside allowed hours</string>
+    <string name="limit_tomorrow">Today\'s time is used up. It opens again tomorrow.</string>
+    <string name="limit_opens">The phone opens at %1$s.</string>
+    <string name="limit_parent">Give time</string>
+    <string name="limit_give_15">Give 15 minutes</string>
+    <string name="limit_give_60">Give 1 hour</string>
+    <string name="limit_free">No limit today</string>
+    <string name="limit_soon">The phone will be blocked in %1$d min</string>
 </resources>

@@ -4,7 +4,7 @@ Bir bilgisayarda hesap, çocuk ve uygulama başına kullanım süresini sayar ve
 
 **[Kullanım kılavuzu](docs/user-guide.md)**
 
-> 1.4.0 bilgisayarı kişi seçerek verdirir; motor değişmedi. 1.3.0 **Denetlediklerim** listesini getirir ve sınırı olan bir Windows hesabını, kuralları ve süresiyle tek işlemde kişiye geçirir; motor değişti. 1.2.2 bütün yazıları kısaltır; motorun beş uyarısı da değişti, onlar 1.3.0 motoruyla gelir. 1.2.1 pencerelere kısa bir geçiş ekler; motor değişmedi. 1.2.0 kişi sayfasını kısaltır ve kendi hesabınızı başkasına tek dokunuşla verdirir; motor değişmedi. 1.1.1 süre, saat ve tarihi silindirle seçtirir; motor değişmedi. 1.1.0 ekranları yeniler ([eski yer, yeni yer](docs/screens-1.1.md)) ve bir güne kadar her dakika ek süre verir. 1.0.0, uzaktan kontrol 6.4.3'teki hâlin ayrı depoya taşınmışıdır; tasarım ve davranış değişmedi. Gerçek cihazda henüz denenmedi: [elle denenecekler](docs/manual-tests.md).
+> 1.5.0 telefona günlük süre ve kullanım saati koydurur; motor değişmedi. 1.4.0 bilgisayarı kişi seçerek verdirir; motor değişmedi. 1.3.0 **Denetlediklerim** listesini getirir ve sınırı olan bir Windows hesabını, kuralları ve süresiyle tek işlemde kişiye geçirir; motor değişti. 1.2.2 bütün yazıları kısaltır; motorun beş uyarısı da değişti, onlar 1.3.0 motoruyla gelir. 1.2.1 pencerelere kısa bir geçiş ekler; motor değişmedi. 1.2.0 kişi sayfasını kısaltır ve kendi hesabınızı başkasına tek dokunuşla verdirir; motor değişmedi. 1.1.1 süre, saat ve tarihi silindirle seçtirir; motor değişmedi. 1.1.0 ekranları yeniler ([eski yer, yeni yer](docs/screens-1.1.md)) ve bir güne kadar her dakika ek süre verir. 1.0.0, uzaktan kontrol 6.4.3'teki hâlin ayrı depoya taşınmışıdır; tasarım ve davranış değişmedi. Gerçek cihazda henüz denenmedi: [elle denenecekler](docs/manual-tests.md).
 
 ## Depoda ne var
 
@@ -16,7 +16,7 @@ Bir bilgisayarda hesap, çocuk ve uygulama başına kullanım süresini sayar ve
 | `internal/win`, `cmd/digitalbalance` | Windows hizmeti, ekran karartma, [kurma ve kaldırma](docs/windows-setup.md) |
 | `cmd/digitalbalance-testengine` | Bilgisayara dokunmayan deneme motoru |
 | `packages/digital_balance_ui` | Yönetim ekranları (Flutter) |
-| `packages/digital_balance_phone` | Telefonun çocuk modu (Android) |
+| `packages/digital_balance_phone` | Telefonun çocuk modu ve günlük süresi (Android) |
 | `VERSION`, `scripts/release.sh` | Sürüm numarası ve yayın dosyası |
 | [`docs/`](docs/code-overview.md) | Kod açıklaması, [kararlar](docs/adr/README.md), elle denenecekler |
 

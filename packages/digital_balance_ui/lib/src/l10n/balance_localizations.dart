@@ -3205,6 +3205,108 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'{name}: kendi Windows hesabı'**
   String personAccountOf(String name);
+
+  /// No description provided for @phoneLimitDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük süre'**
+  String get phoneLimitDaily;
+
+  /// No description provided for @phoneLimitAllDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün gün'**
+  String get phoneLimitAllDay;
+
+  /// No description provided for @phoneLimitApps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her zaman açık uygulamalar'**
+  String get phoneLimitApps;
+
+  /// No description provided for @phoneLimitAppsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreye sayılmaz, süre dolunca da açılır'**
+  String get phoneLimitAppsHint;
+
+  /// No description provided for @phoneLimitFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün sınır yok'**
+  String get phoneLimitFree;
+
+  /// No description provided for @phoneLimitGive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefona süre ver'**
+  String get phoneLimitGive;
+
+  /// No description provided for @phoneLimitHoursNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon yalnız bu saatlerde kullanılır.'**
+  String get phoneLimitHoursNote;
+
+  /// No description provided for @phoneLimitOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu telefona süre koyma kapalı'**
+  String get phoneLimitOff;
+
+  /// No description provided for @phoneLimitOffHow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonda Ayarlar, Bu cihaz, Çocuk modu sayfasından açın.'**
+  String get phoneLimitOffHow;
+
+  /// No description provided for @phoneLimitNoAccess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre şu an işlemiyor'**
+  String get phoneLimitNoAccess;
+
+  /// No description provided for @phoneLimitNoAccessHow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonda Uzaktan Kontrol\'ün erişilebilirlik iznini açın.'**
+  String get phoneLimitNoAccessHow;
+
+  /// No description provided for @phoneLimitRemote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süreyi başka cihazdan ayarla'**
+  String get phoneLimitRemote;
+
+  /// No description provided for @phoneLimitRemoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşli cihazlarınız bu telefona günlük süre koyabilir'**
+  String get phoneLimitRemoteHint;
+
+  /// No description provided for @phoneChildOldPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdiki parola'**
+  String get phoneChildOldPassword;
+
+  /// No description provided for @phoneChildWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Parola yanlış'**
+  String get phoneChildWrong;
+
+  /// No description provided for @phoneChildWait.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çok fazla deneme oldu, biraz sonra yeniden deneyin'**
+  String get phoneChildWait;
+
+  /// No description provided for @phoneLimitOutside.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım saati dışında, {time} açılır'**
+  String phoneLimitOutside(String time);
 }
 
 class _BalanceLocalizationsDelegate

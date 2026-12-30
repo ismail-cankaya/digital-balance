@@ -12,14 +12,17 @@ enum _Mode { same, week, each }
 /// 0: o gün sınır yok.
 class DayLimits {
   DayLimits.of(BalanceRule? rule, int fallback)
-    : days = [
+    : this.days([
         for (var d = 1; d <= 7; d++)
           rule == null
               ? fallback
               : rule.offDays.contains(d)
               ? 0
               : rule.minutesOn(d),
-      ] {
+      ]);
+
+  /// Pazartesiden başlayan yedi günün dakikaları.
+  DayLimits.days(this.days) {
     _mode = _equal(0, 7) && days.first > 0
         ? _Mode.same
         : _equal(0, 5) && _equal(5, 7)

@@ -40,6 +40,15 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 5. Süre dolunca sizin hesabınızda da ekran kararmalı ve parolanızla açılmalı.
 6. Anahtarı kapatın: kardeşinizin kuralları kendi hesabında sürmeli.
 
+## Telefon: günlük süre
+
+1. Telefonda anahtarı açın, bilgisayardan 6 dakika koyun. 5 dakika ve 1 dakika kala haber gelmeli, sonra ekran kapanmalı.
+2. Kapalıyken arama gelmeli ve açılmalı; her zaman açık uygulama açılmalı.
+3. Bilgisayardan 15 dakika verin: ekran birkaç saniyede açılmalı. Aynısını telefonda parolayla deneyin.
+4. Telefonun tarihini bir gün ileri alın: süre yenilenmemeli.
+5. Telefonu yeniden başlatın: kullanılan süre aynı kalmalı.
+6. Bir gün kullanıp pil tüketimine bakın.
+
 ## Telefon: çocuk modu
 
 1. 6.4.3'te seçili uygulamalar, süre ve parola güncellemeden sonra aynı olmalı.

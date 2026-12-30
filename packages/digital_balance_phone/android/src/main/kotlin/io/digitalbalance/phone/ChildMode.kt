@@ -32,7 +32,7 @@ class ChildMode(private val file: File) {
     private var s = runCatching { json.decodeFromString<Saved>(file.readText()) }.getOrDefault(Saved())
     private var lastTick = NONE
     private var unsaved = 0L
-    private var pending: Boolean? = null
+    private val front = FrontWindow(s.active) { it in s.config.apps && s.leftMs != 0L }
 
     val config: Config @Synchronized get() = s.config
     val active: Boolean @Synchronized get() = s.active
@@ -41,9 +41,7 @@ class ChildMode(private val file: File) {
     val leftMs: Long? @Synchronized get() = s.leftMs.takeIf { it >= 0 }
 
     /** Ekran kapatılmalı mı. Yeniden başlayan süreç de kapalı başlar. */
-    @get:Synchronized
-    var covered = s.active
-        private set
+    val covered: Boolean @Synchronized get() = s.active && front.closed
 
     /** Mod açıkken ayar değişmez. */
     @Synchronized
@@ -57,17 +55,13 @@ class ChildMode(private val file: File) {
     fun start(): Boolean {
         if (s.config.apps.isEmpty()) return false
         save(s.copy(active = true, leftMs = if (s.config.minutes > 0) s.config.minutes * 60_000L else NO_LIMIT))
-        covered = true
+        front.close()
         lastTick = NONE
-        pending = null
         return true
     }
 
     @Synchronized
-    fun stop() {
-        save(s.copy(active = false, leftMs = NO_LIMIT))
-        covered = false
-    }
+    fun stop() = save(s.copy(active = false, leftMs = NO_LIMIT))
 
     /**
      * Süreyi işletir. [now] açılıştan beri geçen milisaniye; ekran kapalıyken süre işlemez.
@@ -81,44 +75,17 @@ class ChildMode(private val file: File) {
         val left = (s.leftMs - step).coerceAtLeast(0)
         unsaved += step
         if (left == 0L || unsaved >= SAVE_EVERY) save(s.copy(leftMs = left)) else s = s.copy(leftMs = left)
-        if (left == 0L) covered = true
+        if (left == 0L) front.close()
     }
 
-    private enum class Kind { NEUTRAL, OPEN, CLOSED }
-
-    private fun kind(pkg: String, sys: SystemPackages) = when (pkg) {
-        in sys.neutral -> Kind.NEUTRAL
-        in sys.calls -> Kind.OPEN
-        in s.config.apps -> if (s.leftMs == 0L) Kind.CLOSED else Kind.OPEN
-        else -> Kind.CLOSED
-    }
-
-    /**
-     * [pkg]'nin [cls] penceresi öne geldi. Kendi uygulamamızda yalnız etkinlikler sayılır: kapatan
-     * ekranın kendisi de bu paketten pencere olayı üretir. [leaving]: çıkış onayı önde.
-     */
     @Synchronized
     fun window(pkg: String, cls: String, sys: SystemPackages, leaving: Boolean) {
-        if (!s.active) return
-        val k = if (pkg != sys.own) kind(pkg, sys) else if (!cls.startsWith(sys.own)) return else if (leaving) Kind.OPEN else Kind.CLOSED
-        if (k != Kind.NEUTRAL) {
-            covered = k == Kind.CLOSED
-            pending = null
-        }
+        if (s.active) front.window(pkg, cls, sys, leaving)
     }
 
-    /**
-     * Ekranda duran uygulama pencereleri (bölünmüş ekran ve küçük pencere dahil). Geçiş sırasında iki
-     * uygulama birden görünebildiği için karar art arda iki kez aynı çıkınca uygulanır.
-     */
     @Synchronized
     fun visible(pkgs: Set<String>, sys: SystemPackages, leaving: Boolean) {
-        if (!s.active) return
-        val kinds = pkgs.map { if (it == sys.own) (if (leaving) Kind.OPEN else Kind.CLOSED) else kind(it, sys) } - Kind.NEUTRAL
-        if (kinds.isEmpty()) return
-        val close = Kind.CLOSED in kinds
-        if (pending == close) covered = close
-        pending = close
+        if (s.active) front.visible(pkgs, sys, leaving)
     }
 
     private fun save(next: Saved) {

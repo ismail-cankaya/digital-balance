@@ -102,6 +102,24 @@ Motorun köprüye tek isteği `balance.verify` `{key, password}`: kararan ekrand
 - **Olay:** `balance.changed` → `{}`; kural değişince, süre dolunca ve gün dönünce. Kullanılan süre olayla gelmez, `balance.get` ile okunur.
 - **Hatalar:** sayaç kullanılamıyor `unavailable`, `{reason: "unsupported"}`; başka yönetici hesabı yok `unavailable`, `{reason: "no_other_admin"}`; bilinmeyen hesap ya da kural `invalid_params`; uygulama bulunamadı ya da oturum açık değil `unavailable`, `{reason: "no_app"}`.
 
+## Telefon
+Telefonun günlük süresini motor değil telefon sayar ([ADR-0010](../docs/adr/0010-phone-limit.md)). `balance.phone.get` · `set` · `give` · `free` şu nesneyi döner:
+
+| Alan | Anlamı |
+|---|---|
+| `allowed` | Telefonda **Süreyi başka cihazdan ayarla** açık. Kapalıyken değişiklikler `permission_denied`, `reason: phone_time_off` |
+| `access` | Erişilebilirlik izni açık; kapalıyken süre işlemez |
+| `days` | Pazartesiden başlayan 7 günün dakikaları, 0: sınır yok |
+| `from`, `to` | Kullanım saatleri, gün başından dakika. Aynıysa saat sınırı yok, `from > to` gece yarısını aşar |
+| `apps` | Sayılmayan ve süre dolunca da açılan paketler (en çok 200) |
+| `today`, `used`, `left` | Bugünün sınırı (dakika), kullanılan ve kalan (saniye). `left: null` bugün kapanmaz |
+| `over` | Telefon şu an kapalıysa nedeni: `time` ya da `hours`; değilse `null` |
+| `free` | Bugün sınır uygulanmıyor |
+
+- `balance.phone.set {days, from, to, apps}`
+- `balance.phone.give {minutes}` (1–1440, yalnız bugün), `balance.phone.free {on}` (yalnız bugün)
+- `balance.phone.apps` → `{apps: [{id, name}]}`
+
 ## Olaylar
 
 | Olay | `data` |

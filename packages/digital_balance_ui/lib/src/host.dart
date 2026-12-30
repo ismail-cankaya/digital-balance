@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'model.dart';
+import 'phone_limit.dart';
 
 /// Uygulamanın hata metinleri.
 abstract interface class ErrorTexts {
@@ -22,6 +23,9 @@ abstract class BalanceHost implements ErrorTexts {
 
   /// Motora giden yol; null: bilgisayar desteklemiyor. [ref] ile izlenenler değişince yeniden sorulur.
   Future<BalanceApi?> api(Ref ref);
+
+  /// Cihaz bir telefonsa onun günlük süresi; null: desteklemiyor.
+  Future<PhoneLimitApi?> phone(Ref ref) async => null;
 
   /// Yönetici Modu açılınca ya da kapanınca [changed] çağrılır. Uzak bilgisayarda gerekmez.
   void listenAdmin(Ref ref, void Function() changed) {}

@@ -47,6 +47,19 @@ Bilgisayarda her Windows hesabının bugün ne kadar kullanıldığını göster
 
 **Saat değişirse** süre bozulmaz. Saat geri alınırsa sayaç aynı günde bekler ve **Bilgisayarın saati geri alınmış** yazar; saat doğruysa **Düzelt**'e basın. Telefonda **Bilgisayarın saati değişince** uyarısını açabilirsiniz.
 
+## Telefonda günlük süre
+Telefona günlük süre ve kullanım saati koyarsınız, eşli bilgisayardan ya da başka bir telefondan yönetirsiniz (1.5.0).
+
+1. Süre konacak telefonda **Bu cihaz → Çocuk modu**'nu açın, erişilebilirlik iznini verin ve **Çocuk modu parolası** belirleyin.
+2. Aynı sayfada **Süreyi başka cihazdan ayarla**'yı açın.
+3. Öbür cihazda **Dijital denge**'den telefonu seçin. **Günlük süre**, **Kullanım saatleri** ve **Her zaman açık uygulamalar** oradadır.
+
+Süre yalnız ekran açıkken işler. Aramalar ve her zaman açık uygulamalar sayılmaz. Kapanmadan 5 ve 1 dakika önce haber verilir. Süre dolunca telefon, acil arama ve her zaman açık uygulamalar kullanılabilir. **15 dk ver**, **Başka süre ver** ve **Bugün sınır yok** yalnız bugün içindir. Telefonun başında **Süre ver**'e dokunup parolayı yazarak da süre verebilirsiniz.
+
+Süre konmuşken anahtarı kapatmak ve parolayı değiştirmek şimdiki parolayı ister. Unutursanız önce öbür cihazdan süreyi ve saatleri kaldırın.
+
+**Kesin bir kilit değildir:** erişilebilirlik izni kapatılırsa ya da telefon güvenli modda açılırsa süre işlemez. İzin kapalıysa öbür cihazdaki sayfa bunu yazar.
+
 ## Telefonda çocuk modu
 Telefonu çocuğa verirken yalnız seçtiğiniz uygulamalar açılır. Aramalar ve acil arama hep açıktır.
 

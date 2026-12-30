@@ -1847,4 +1847,61 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String personAccountOf(String name) {
     return '$name: their own Windows account';
   }
+
+  @override
+  String get phoneLimitDaily => 'Daily time';
+
+  @override
+  String get phoneLimitAllDay => 'All day';
+
+  @override
+  String get phoneLimitApps => 'Always allowed apps';
+
+  @override
+  String get phoneLimitAppsHint => 'Not counted, and open after time is up';
+
+  @override
+  String get phoneLimitFree => 'No limit today';
+
+  @override
+  String get phoneLimitGive => 'Give the phone more time';
+
+  @override
+  String get phoneLimitHoursNote =>
+      'The phone can only be used between these times.';
+
+  @override
+  String get phoneLimitOff => 'Time limits are off on this phone';
+
+  @override
+  String get phoneLimitOffHow =>
+      'Turn them on from Settings, This device, Child mode on the phone.';
+
+  @override
+  String get phoneLimitNoAccess => 'Time is not being counted';
+
+  @override
+  String get phoneLimitNoAccessHow =>
+      'Turn on accessibility access for Remote Control on the phone.';
+
+  @override
+  String get phoneLimitRemote => 'Set the time from another device';
+
+  @override
+  String get phoneLimitRemoteHint =>
+      'Your paired devices can set a daily limit on this phone';
+
+  @override
+  String get phoneChildOldPassword => 'Current password';
+
+  @override
+  String get phoneChildWrong => 'Wrong password';
+
+  @override
+  String get phoneChildWait => 'Too many attempts, try again later';
+
+  @override
+  String phoneLimitOutside(String time) {
+    return 'Outside allowed hours, opens at $time';
+  }
 }

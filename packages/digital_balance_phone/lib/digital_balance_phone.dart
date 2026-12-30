@@ -19,6 +19,8 @@ class PhoneChildMode implements ChildModeControl {
       password: m['password']! as bool,
       finger: m['finger']! as bool,
       access: m['access']! as bool,
+      remote: m['remote']! as bool,
+      limited: m['limited']! as bool,
     );
   }
 
@@ -34,8 +36,12 @@ class PhoneChildMode implements ChildModeControl {
   });
 
   @override
-  Future<void> setPassword(String p) =>
-      _m.invokeMethod<void>('password', {'password': p});
+  Future<String?> setPassword(String p, {String? old}) =>
+      _m.invokeMethod<String>('password', {'password': p, 'old': old});
+
+  @override
+  Future<String?> setRemote(bool on, {String? password}) =>
+      _m.invokeMethod<String>('remote', {'on': on, 'password': password});
 
   @override
   Future<String?> start() => _m.invokeMethod<String>('start');

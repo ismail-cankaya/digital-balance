@@ -12,8 +12,10 @@ import java.util.concurrent.Executors
 
 /**
  * Çocuk modu ayarlarının Flutter tarafı (`digital_balance_phone.dart`).
- * - `get` → `{apps, minutes, biometric, password, finger, access}`
- * - `set {apps, minutes, biometric}`, `password {password}` (4–12 rakam)
+ * - `get` → `{apps, minutes, biometric, password, finger, access, remote, limited}`
+ * - `set {apps, minutes, biometric}`
+ * - `password {password, old?}` (4–12 rakam), `remote {on, password?}` → null ya da neden: `password` · `wrong` · `wait`.
+ *   Günlük süre konmuşken ikisi de şimdiki parolayı ister.
  * - `start` → null ya da neden: `access` · `password` · `apps`
  */
 class ChildModePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
@@ -37,6 +39,7 @@ class ChildModePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         val mode = PhoneChildMode.mode(ctx)
         val app = PhoneChildMode.app(ctx)
+        val limit = PhoneChildMode.limit(ctx)
         when (call.method) {
             "get" -> later(result) {
                 val c = mode.config
@@ -44,6 +47,7 @@ class ChildModePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                     "apps" to c.apps.toList(), "minutes" to c.minutes, "biometric" to c.biometric,
                     "password" to app.passwordSet(ctx),
                     "finger" to ExitActivity.available(ctx), "access" to app.connected,
+                    "remote" to limit.allowed, "limited" to limit.on,
                 )
             }
             "set" -> later(result) {
@@ -57,8 +61,23 @@ class ChildModePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 require(PIN.matches(p)) { "parola 4-12 rakam olmalı" }
                 // Erişilebilirlik kapatılmışsa mod zaten işlemiyor: unutan böyle yeni parola koyar.
                 check(!mode.active || !app.connected) { "çocuk modu açık" }
-                mode.stop()
-                app.setPassword(ctx, p)
+                (if (limit.on) wrong(app, call.argument("old")) else null) ?: run {
+                    mode.stop()
+                    app.setPassword(ctx, p)
+                    null
+                }
+            }
+            "remote" -> later(result) {
+                val on = call.argument<Boolean>("on")!!
+                when {
+                    on && !app.passwordSet(ctx) -> "password"
+                    !on && limit.on -> wrong(app, call.argument("password"))
+                    else -> null
+                } ?: run {
+                    limit.allow(on)
+                    PhoneChildMode.changed(ctx)
+                    null
+                }
             }
             "start" -> result.success(
                 when {
@@ -73,6 +92,13 @@ class ChildModePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             )
             else -> result.notImplemented()
         }
+    }
+
+    /** Parola doğruysa null. */
+    private fun wrong(app: ChildModeApp, password: String?): String? = when (app.check(ctx, password.orEmpty())) {
+        PasswordCheck.Ok -> null
+        is PasswordCheck.Wrong -> "wrong"
+        is PasswordCheck.Locked -> "wait"
     }
 
     private fun later(result: MethodChannel.Result, block: () -> Any?) = work.execute {

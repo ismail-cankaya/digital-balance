@@ -22,18 +22,24 @@ import java.util.concurrent.Executors
  * İzinli olmayan her şeyin üstünü kapatan ekran: izinli uygulamalar, telefon, kalan süre ve çıkış.
  * Etkinlik değil erişilebilirlik katmanıdır; bölünmüş ekranda ve son uygulamalarda da örter.
  */
-class ChildCover(private val service: AccessibilityService, private val mode: ChildMode, private val exit: () -> Unit) {
+internal class ChildCover(private val service: AccessibilityService, private val face: CoverFace) {
     private val wm = service.getSystemService(WindowManager::class.java)
     private val main = Handler(Looper.getMainLooper())
     private val work = Executors.newSingleThreadExecutor()
     private var root: View? = null
     private var left: TextView? = null
     private var pin: StringBuilder? = null // dolu: parola tuşları açık
+    private var passed = false // parola doğru, seçim bekleniyor
+    private var shown: Pair<Int, Set<String>>? = null
 
     private fun dp(n: Int) = (n * service.resources.displayMetrics.density).toInt()
 
     fun show() {
-        if (root != null) return showLeft()
+        if (root != null) {
+            // Ekran açıkken süre doldu ya da kural değişti.
+            if (pin == null && !passed && shown != face.title to face.apps) rebuild() else showNote()
+            return
+        }
         val v = build()
         wm.addView(
             v,
@@ -42,9 +48,10 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.OPAQUE,
-            ).apply { title = service.localized(R.string.child_title) },
+            ).apply { title = service.localized(face.title) },
         )
         root = v
+        shown = face.title to face.apps
     }
 
     fun hide() {
@@ -52,12 +59,14 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
         root = null
         left = null
         pin = null
+        passed = false
     }
 
     private fun rebuild() {
-        val keep = pin
+        val (keep, ok) = pin to passed
         hide()
         pin = keep
+        passed = ok
         show()
     }
 
@@ -81,9 +90,9 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(24), dp(64), dp(24), dp(48))
         }
-        column.addView(text(service.localized(R.string.child_title), 26f).apply { isAccessibilityHeading = true })
+        column.addView(text(service.localized(face.title), 26f).apply { isAccessibilityHeading = true })
         val code = pin
-        if (code == null) apps(column) else keys(column, code)
+        if (passed) choices(column) else if (code == null) apps(column) else keys(column, code)
         return ScrollView(service).apply {
             setBackgroundColor(Color.rgb(24, 38, 62))
             isFillViewport = true
@@ -91,23 +100,18 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
         }
     }
 
-    private fun showLeft() {
-        val ms = mode.leftMs
-        val t = when {
-            ms == null -> service.localized(R.string.child_hint)
-            ms == 0L -> service.localized(R.string.child_time_up)
-            else -> service.localized(R.string.child_left, ((ms + 59_999) / 60_000).toInt())
-        }
+    private fun showNote() {
+        val t = face.note(service)
         if (left?.text?.toString() != t) left?.text = t
     }
 
     private fun apps(column: LinearLayout) {
         left = text("", 16f).also(column::addView)
-        showLeft()
-        if (mode.leftMs != 0L) {
+        showNote()
+        if (face.apps.isNotEmpty()) {
             val pm = service.packageManager
             val grid = GridLayout(service).apply { columnCount = 3 }
-            val list = mode.config.apps.mapNotNull { p ->
+            val list = face.apps.mapNotNull { p ->
                 try {
                     val info = pm.getApplicationInfo(p, 0)
                     Triple(p, pm.getApplicationLabel(info).toString(), pm.getApplicationIcon(info))
@@ -133,7 +137,12 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
             column.addView(grid, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) })
         }
         column.addView(button(R.string.child_phone) { open(Intent(Intent.ACTION_DIAL)) }, spaced())
-        column.addView(button(R.string.child_exit) { pin = StringBuilder(); rebuild() }, spaced())
+        column.addView(button(face.exit) { pin = StringBuilder(); rebuild() }, spaced())
+    }
+
+    private fun choices(column: LinearLayout) {
+        for ((label, act) in face.choices) column.addView(button(label, act), spaced())
+        column.addView(button(R.string.child_back) { passed = false; rebuild() }, spaced())
     }
 
     private fun spaced() = LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(16) }
@@ -172,7 +181,10 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
                 main.post {
                     if (r == PasswordCheck.Ok) {
                         pin = null
-                        return@post exit()
+                        if (root == null) return@post // ekran bu arada kalktı
+                        if (face.choices.isEmpty()) return@post face.passed()
+                        passed = true
+                        return@post rebuild()
                     }
                     all.forEach { it.isEnabled = true }
                     code.clear()
@@ -190,7 +202,7 @@ class ChildCover(private val service: AccessibilityService, private val mode: Ch
         key("0") { if (code.length < MAX_PIN) code.append(0); draw() }
         key("✓", service.localized(R.string.child_ok)) { check() }
         column.addView(grid, spaced())
-        if (mode.config.biometric) column.addView(button(R.string.child_finger) { ExitActivity.open(service) }, spaced())
+        if (face.biometric) column.addView(button(R.string.child_finger) { ExitActivity.open(service) }, spaced())
         column.addView(button(R.string.child_back) { pin = null; rebuild() }, spaced())
     }
 

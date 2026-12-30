@@ -15,4 +15,13 @@
     <string name="child_ok">Tamam</string>
     <string name="child_finger">Parmak izi</string>
     <string name="child_back">Geri</string>
+    <string name="limit_title">Süre doldu</string>
+    <string name="limit_hours_title">Kullanım saati dışında</string>
+    <string name="limit_tomorrow">Bugünkü süreniz bitti, yarın yeniden açılır.</string>
+    <string name="limit_opens">Telefon %1$s olunca açılır.</string>
+    <string name="limit_parent">Süre ver</string>
+    <string name="limit_give_15">15 dakika ver</string>
+    <string name="limit_give_60">1 saat ver</string>
+    <string name="limit_free">Bugün sınır olmasın</string>
+    <string name="limit_soon">Telefon %1$d dakika sonra kapanacak</string>
 </resources>

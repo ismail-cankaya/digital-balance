@@ -1824,4 +1824,61 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String personAccountOf(String name) {
     return '$name: kendi Windows hesabı';
   }
+
+  @override
+  String get phoneLimitDaily => 'Günlük süre';
+
+  @override
+  String get phoneLimitAllDay => 'Bütün gün';
+
+  @override
+  String get phoneLimitApps => 'Her zaman açık uygulamalar';
+
+  @override
+  String get phoneLimitAppsHint => 'Süreye sayılmaz, süre dolunca da açılır';
+
+  @override
+  String get phoneLimitFree => 'Bugün sınır yok';
+
+  @override
+  String get phoneLimitGive => 'Telefona süre ver';
+
+  @override
+  String get phoneLimitHoursNote => 'Telefon yalnız bu saatlerde kullanılır.';
+
+  @override
+  String get phoneLimitOff => 'Bu telefona süre koyma kapalı';
+
+  @override
+  String get phoneLimitOffHow =>
+      'Telefonda Ayarlar, Bu cihaz, Çocuk modu sayfasından açın.';
+
+  @override
+  String get phoneLimitNoAccess => 'Süre şu an işlemiyor';
+
+  @override
+  String get phoneLimitNoAccessHow =>
+      'Telefonda Uzaktan Kontrol\'ün erişilebilirlik iznini açın.';
+
+  @override
+  String get phoneLimitRemote => 'Süreyi başka cihazdan ayarla';
+
+  @override
+  String get phoneLimitRemoteHint =>
+      'Eşli cihazlarınız bu telefona günlük süre koyabilir';
+
+  @override
+  String get phoneChildOldPassword => 'Şimdiki parola';
+
+  @override
+  String get phoneChildWrong => 'Parola yanlış';
+
+  @override
+  String get phoneChildWait =>
+      'Çok fazla deneme oldu, biraz sonra yeniden deneyin';
+
+  @override
+  String phoneLimitOutside(String time) {
+    return 'Kullanım saati dışında, $time açılır';
+  }
 }

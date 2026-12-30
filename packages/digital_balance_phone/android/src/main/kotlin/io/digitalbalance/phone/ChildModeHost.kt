@@ -17,9 +17,11 @@ import android.telecom.TelecomManager
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
+import android.widget.Toast
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import java.io.File
+import java.time.ZoneId
 
 /** Çocuk modunun süreçteki tek durumu. */
 object PhoneChildMode {
@@ -38,6 +40,23 @@ object PhoneChildMode {
 
     fun mode(ctx: Context): ChildMode =
         mode ?: synchronized(this) { mode ?: ChildMode(File(app(ctx).dir(ctx), "child-mode.json")).also { mode = it } }
+
+    @Volatile private var limit: PhoneLimit? = null
+
+    /** Günlük süre; eşli cihaz buradan okur ve değiştirir. */
+    fun limit(ctx: Context): PhoneLimit =
+        limit ?: synchronized(this) { limit ?: PhoneLimit(File(app(ctx).dir(ctx), "phone-limit.json")).also { limit = it } }
+
+    /** Kural ya da mod değişti: hizmetteki taraf kendini yeniler. */
+    fun changed(ctx: Context) {
+        val app = app(ctx)
+        Handler(Looper.getMainLooper()).post { app.host?.refresh() }
+    }
+
+    internal fun clock(ctx: Context) = PhoneClock(
+        System.currentTimeMillis(), SystemClock.elapsedRealtime(),
+        Settings.Global.getInt(ctx.contentResolver, Settings.Global.BOOT_COUNT, 0), ZoneId.systemDefault(),
+    )
 
     /** Telefonun kendi paketleri; üreticiye göre değişir. */
     fun system(ctx: Context): SystemPackages {
@@ -68,24 +87,35 @@ object PhoneChildMode {
 /** Erişilebilirlik hizmetine bağlı taraf: pencereleri izler, kapatan ekranı gösterir. Ana iş parçacığında. */
 class ChildModeHost(private val service: AccessibilityService) {
     private val mode = PhoneChildMode.mode(service)
+    private val limit = PhoneChildMode.limit(service)
     private val main = Handler(Looper.getMainLooper())
     private val power = service.getSystemService(PowerManager::class.java)
     private val keyguard = service.getSystemService(KeyguardManager::class.java)
     private val audio = service.getSystemService(AudioManager::class.java)
-    private val cover = ChildCover(service, mode, ::exit)
+    private val cover = ChildCover(service, ChildFace(mode) { mode.stop(); refresh() })
+    private val limitCover = ChildCover(service, LimitFace(limit, ::apply))
+    private var left = Long.MAX_VALUE
     private var sys = PhoneChildMode.system(service)
     private var watching = false
 
     private val poll = object : Runnable {
         override fun run() {
-            mode.tick(SystemClock.elapsedRealtime(), power.isInteractive)
+            val on = power.isInteractive
+            mode.tick(SystemClock.elapsedRealtime(), on)
+            // Çocuk modunun kendi süresi vardır; o açıkken günlük süre işlemez.
+            limit.tick(PhoneChildMode.clock(service), on && !mode.active && !keyguard.isKeyguardLocked)
+            warn()
             look()
-            if (watching) main.postDelayed(this, POLL_MS)
+            // Ekran kapalıyken beklenir; açılınca [screen] yeniden başlatır.
+            if (watching && on) main.postDelayed(this, if (mode.active) POLL_MS else LIMIT_POLL_MS)
         }
     }
 
     private val screen = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = apply()
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_SCREEN_ON) start()
+            apply()
+        }
     }
 
     init {
@@ -94,8 +124,9 @@ class ChildModeHost(private val service: AccessibilityService) {
 
     /** Mod açıldı, kapandı ya da hizmet yeni bağlandı. */
     fun refresh() {
-        if (mode.active == watching) return apply()
-        watching = mode.active
+        val now = mode.active || limit.on
+        if (now == watching) return apply()
+        watching = now
         // Bölünmüş ekranı görmek için pencere listesi gerekir; mod kapalıyken istenmez.
         service.serviceInfo = service.serviceInfo?.apply {
             flags = if (watching) flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
@@ -109,12 +140,27 @@ class ChildModeHost(private val service: AccessibilityService) {
                 addAction(Intent.ACTION_USER_PRESENT)
             }
             service.registerReceiver(screen, f)
-            main.post(poll)
+            start()
         } else {
             main.removeCallbacks(poll)
             runCatching { service.unregisterReceiver(screen) }
         }
         apply()
+    }
+
+    private fun start() {
+        main.removeCallbacks(poll)
+        if (watching) main.post(poll)
+    }
+
+    /** Kapanmadan 5 ve 1 dakika önce haber verir. */
+    private fun warn() {
+        val now = (if (mode.active) null else limit.leftMs) ?: Long.MAX_VALUE
+        val due = WARN_MIN.any { now in 1..it * 60_000L && left > it * 60_000L }
+        left = now
+        if (due && power.isInteractive) {
+            Toast.makeText(service, service.localized(R.string.limit_soon, ((now + 59_999) / 60_000).toInt()), Toast.LENGTH_LONG).show()
+        }
     }
 
     fun onEvent(e: AccessibilityEvent) {
@@ -124,6 +170,7 @@ class ChildModeHost(private val service: AccessibilityService) {
         // Çıkış ekranı uygulamanın kendi etkinliği sayılır; sınıfı bu paketin adını taşır.
         val own = if (cls == ExitActivity::class.java.name) "${sys.own}.ExitActivity" else cls
         mode.window(pkg, own, sys, PhoneChildMode.leaving)
+        limit.window(pkg, own, sys, PhoneChildMode.leaving)
         apply()
     }
 
@@ -134,24 +181,21 @@ class ChildModeHost(private val service: AccessibilityService) {
                     .mapNotNull { it.root?.packageName?.toString() }.toSet()
             }.getOrDefault(emptySet())
             mode.visible(seen, sys, PhoneChildMode.leaving)
+            limit.visible(seen, sys, PhoneChildMode.leaving)
         }
         apply()
     }
 
     private fun apply() {
         // Kilit ekranının ve çalan aramanın önüne geçilmez.
-        val show = watching && mode.covered && !PhoneChildMode.leaving && power.isInteractive &&
+        val can = watching && !PhoneChildMode.leaving && power.isInteractive &&
             !keyguard.isKeyguardLocked && audio.mode != AudioManager.MODE_RINGTONE
         try {
-            if (show) cover.show() else cover.hide()
+            if (can && mode.covered) cover.show() else cover.hide()
+            if (can && !mode.active && limit.covered) limitCover.show() else limitCover.hide()
         } catch (ex: RuntimeException) { // hizmet o anda kapanıyor
             Log.w("ChildMode", "ekran kapatılamadı", ex)
         }
-    }
-
-    private fun exit() {
-        mode.stop()
-        refresh()
     }
 
     fun close() {
@@ -159,9 +203,14 @@ class ChildModeHost(private val service: AccessibilityService) {
         main.removeCallbacks(poll)
         runCatching { service.unregisterReceiver(screen) }
         cover.hide()
+        limitCover.hide()
     }
 
     private companion object {
         const val POLL_MS = 1_000L
+
+        /** Bütün gün sürer; pilden kısar. */
+        const val LIMIT_POLL_MS = 3_000L
+        val WARN_MIN = listOf(1, 5)
     }
 }

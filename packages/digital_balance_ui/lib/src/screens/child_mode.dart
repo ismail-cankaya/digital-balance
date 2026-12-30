@@ -18,6 +18,8 @@ class ChildModeSettings {
     required this.password,
     required this.finger,
     required this.access,
+    this.remote = false,
+    this.limited = false,
   });
 
   /// İzinli paketler.
@@ -40,6 +42,12 @@ class ChildModeSettings {
 
   /// Erişilebilirlik hizmeti açık.
   final bool access;
+
+  /// Eşli cihazlar bu telefona günlük süre koyabilir.
+  final bool remote;
+
+  /// Günlük süre konmuş: kapatmak ve parolayı değiştirmek parola ister.
+  final bool limited;
 }
 
 /// Android tarafı (`digital_balance_phone`).
@@ -50,7 +58,13 @@ abstract interface class ChildModeControl {
     required int minutes,
     required bool biometric,
   });
-  Future<void> setPassword(String p);
+
+  /// null: değişti; yoksa neden (`wrong`, `wait`). [old] yalnız günlük süre konmuşken gerekir.
+  Future<String?> setPassword(String p, {String? old});
+
+  /// Eşli cihazların günlük süre koyması. null: oldu; yoksa neden (`password`: parola yok, `wrong`,
+  /// `wait`). [password] yalnız konmuş süreyi kapatırken gerekir.
+  Future<String?> setRemote(bool on, {String? password});
 
   /// null: başladı; yoksa eksik olan (`access`, `password`, `apps`).
   Future<String?> start();
@@ -168,6 +182,33 @@ class ChildModePage extends ConsumerWidget {
     );
   }
 
+  Future<void> _remote(
+    BuildContext context,
+    WidgetRef ref,
+    ChildModeSettings s,
+    bool on,
+  ) async {
+    final l10n = balanceL10n(context);
+    final phone = ref.read(childModePhoneProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    String? password;
+    if (!on && s.limited) {
+      password = await showBalanceDialog<String>(
+        context: context,
+        builder: (_) => const _AskPassword(),
+      );
+      if (password == null || !context.mounted) return;
+    }
+    String? why;
+    await saveSetting(context, phone, () async {
+      why = await phone.control.setRemote(on, password: password);
+    });
+    if (why case final w?) {
+      messenger.showSnackBar(SnackBar(content: Text(_why(l10n, w))));
+    }
+    if (context.mounted) ref.invalidate(childModeProvider);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = balanceL10n(context);
@@ -243,7 +284,7 @@ class ChildModePage extends ConsumerWidget {
                           onTap: () async {
                             await showBalanceDialog<void>(
                               context: context,
-                              builder: (_) => const _PasswordDialog(),
+                              builder: (_) => _PasswordDialog(old: s.limited),
                             );
                             ref.invalidate(childModeProvider);
                           },
@@ -262,8 +303,19 @@ class ChildModePage extends ConsumerWidget {
                       icon: const Icon(Icons.child_care),
                       label: Text(l10n.phoneChildStart),
                     ),
+                    const SizedBox(height: 20),
+                    SettingsGroup(
+                      children: [
+                        SwitchRow(
+                          title: l10n.phoneLimitRemote,
+                          subtitle: l10n.phoneLimitRemoteHint,
+                          value: s.remote,
+                          onChanged: (on) => _remote(context, ref, s, on),
+                        ),
+                      ],
+                    ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 20, 4, 0),
+                      padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
                       child: Text(
                         l10n.phoneChildLimits,
                         style: Theme.of(context).textTheme.bodySmall,
@@ -357,18 +409,87 @@ class _ChildAppsPageState extends ConsumerState<ChildAppsPage> {
   }
 }
 
+String _why(BalanceLocalizations l10n, String why) => switch (why) {
+  'password' => l10n.phoneChildNeedPassword,
+  'wrong' => l10n.phoneChildWrong,
+  'wait' => l10n.phoneChildWait,
+  _ => l10n.phoneChildError,
+};
+
+/// Rakamlardan oluşan parola alanı.
+class _Digits extends StatelessWidget {
+  const _Digits(this.controller, this.label, {this.autofocus = false});
+  final TextEditingController controller;
+  final String label;
+  final bool autofocus;
+
+  @override
+  Widget build(BuildContext context) => TextField(
+    controller: controller,
+    autofocus: autofocus,
+    obscureText: true,
+    keyboardType: TextInputType.number,
+    inputFormatters: [
+      FilteringTextInputFormatter.digitsOnly,
+      LengthLimitingTextInputFormatter(12),
+    ],
+    decoration: InputDecoration(labelText: label),
+  );
+}
+
+/// Çocuk modu parolasını sorar.
+class _AskPassword extends StatefulWidget {
+  const _AskPassword();
+  @override
+  State<_AskPassword> createState() => _AskPasswordState();
+}
+
+class _AskPasswordState extends State<_AskPassword> {
+  final _c = TextEditingController();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = balanceL10n(context);
+    return AlertDialog(
+      title: Text(l10n.phoneChildPassword),
+      content: _Digits(_c, l10n.phoneChildPassword, autofocus: true),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _c.text),
+          child: Text(l10n.filesOk),
+        ),
+      ],
+    );
+  }
+}
+
 class _PasswordDialog extends ConsumerStatefulWidget {
-  const _PasswordDialog();
+  const _PasswordDialog({required this.old});
+
+  /// Şimdiki parola da sorulur.
+  final bool old;
   @override
   ConsumerState<_PasswordDialog> createState() => _PasswordDialogState();
 }
 
 class _PasswordDialogState extends ConsumerState<_PasswordDialog> {
+  final _old = TextEditingController();
   final _a = TextEditingController(), _b = TextEditingController();
   String? _error;
 
   @override
   void dispose() {
+    _old.dispose();
     _a.dispose();
     _b.dispose();
     super.dispose();
@@ -384,8 +505,15 @@ class _PasswordDialogState extends ConsumerState<_PasswordDialog> {
     }
     final nav = Navigator.of(context);
     try {
-      await ref.read(childModePhoneProvider).control.setPassword(_a.text);
-      nav.pop();
+      final why = await ref
+          .read(childModePhoneProvider)
+          .control
+          .setPassword(_a.text, old: widget.old ? _old.text : null);
+      if (why == null) {
+        nav.pop();
+      } else if (mounted) {
+        setState(() => _error = _why(l10n, why));
+      }
     } on PlatformException {
       if (mounted) setState(() => _error = l10n.phoneChildError);
     }
@@ -394,16 +522,6 @@ class _PasswordDialogState extends ConsumerState<_PasswordDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = balanceL10n(context);
-    Widget field(TextEditingController c, String label) => TextField(
-      controller: c,
-      obscureText: true,
-      keyboardType: TextInputType.number,
-      inputFormatters: [
-        FilteringTextInputFormatter.digitsOnly,
-        LengthLimitingTextInputFormatter(12),
-      ],
-      decoration: InputDecoration(labelText: label),
-    );
     return AlertDialog(
       title: Text(l10n.phoneChildPassword),
       content: SingleChildScrollView(
@@ -412,8 +530,9 @@ class _PasswordDialogState extends ConsumerState<_PasswordDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.phoneChildPasswordRule),
-            field(_a, l10n.phoneChildPassword),
-            field(_b, l10n.phoneChildPasswordAgain),
+            if (widget.old) _Digits(_old, l10n.phoneChildOldPassword),
+            _Digits(_a, l10n.phoneChildPassword),
+            _Digits(_b, l10n.phoneChildPasswordAgain),
             if (_error case final e?)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
