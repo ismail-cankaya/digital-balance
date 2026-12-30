@@ -14,17 +14,26 @@ Future<T?> showBalanceDialog<T>({
   animationStyle: MediaQuery.disableAnimationsOf(context)
       ? AnimationStyle.noAnimation
       : const AnimationStyle(duration: _duration, reverseDuration: _duration),
-  builder: (context) {
-    final child = Builder(builder: builder);
-    final animation = ModalRoute.of(context)?.animation;
-    if (animation == null || MediaQuery.disableAnimationsOf(context)) {
-      return child;
-    }
+  builder: (_) => _DialogMotion(child: Builder(builder: builder)),
+);
+
+/// Ekran boyutu değişince yalnız kendisi yeniden kurulur; pencerenin içeriği, arkasındaki sayfa
+/// kapanmış olsa bile durur.
+class _DialogMotion extends StatelessWidget {
+  const _DialogMotion({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
     final phone = MediaQuery.sizeOf(context).width < 600;
+    final still = MediaQuery.disableAnimationsOf(context);
+    final animation = ModalRoute.of(context)!.animation!;
     return AnimatedBuilder(
       animation: animation,
       builder: (_, child) {
-        final rest = 1 - Curves.easeOutCubic.transform(animation.value);
+        final rest = still
+            ? 0.0
+            : 1 - Curves.easeOutCubic.transform(animation.value);
         return FractionalTranslation(
           translation: Offset(0, phone ? .06 * rest : 0),
           child: Transform.scale(
@@ -35,5 +44,5 @@ Future<T?> showBalanceDialog<T>({
       },
       child: child,
     );
-  },
-);
+  }
+}
