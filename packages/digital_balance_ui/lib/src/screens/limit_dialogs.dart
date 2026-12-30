@@ -42,6 +42,9 @@ class _RemoveLimit extends _LimitChoice {
   const _RemoveLimit();
 }
 
+/// Pencerenin gösterdiği: kişinin sayfasında süre ile eylem ayrı satırdır. Gösterilmeyen değişmez.
+enum _LimitPart { all, time, action }
+
 /// Süre ve eylem seçimi. Uygulama kuralında durdurma ve kaldırma da buradadır.
 class _LimitDialog extends StatefulWidget {
   const _LimitDialog({
@@ -52,8 +55,10 @@ class _LimitDialog extends StatefulWidget {
     this.app,
     this.canAsk = false,
     this.perDay = false,
+    this.part = _LimitPart.all,
   });
   final bool canAsk, perDay;
+  final _LimitPart part;
   final BalanceAccount account;
   final BalanceRule? rule;
   final BalanceApp? app;
@@ -96,7 +101,9 @@ class _LimitDialogState extends State<_LimitDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (widget.perDay)
+            if (widget.part == _LimitPart.action)
+              const SizedBox.shrink()
+            else if (widget.perDay)
               DayLimitsPicker(
                 value: _days,
                 minutes: _minutes,
@@ -106,25 +113,29 @@ class _LimitDialogState extends State<_LimitDialog> {
             else
               time,
             const SizedBox(height: 16),
-            Text(
-              l10n.balanceActionLabel,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-            const SizedBox(height: 8),
-            ChoiceButtons<BalanceAction>(
-              options: {
-                for (final a in widget.actions) a: balanceActionText(l10n, a),
-              },
-              value: _action,
-              onChanged: (a) => setState(() => _action = a),
-            ),
-            const SizedBox(height: 16),
-            if (balanceActionHint(l10n, _action, app: widget.app != null)
-                case final hint?) ...[
-              Text(hint),
-              const SizedBox(height: 12),
+            if (widget.part != _LimitPart.time) ...[
+              Text(
+                l10n.balanceActionLabel,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              ChoiceButtons<BalanceAction>(
+                options: {
+                  for (final a in widget.actions) a: balanceActionText(l10n, a),
+                },
+                value: _action,
+                onChanged: (a) => setState(() => _action = a),
+              ),
+              const SizedBox(height: 16),
+              if (balanceActionHint(l10n, _action, app: widget.app != null)
+                  case final hint?) ...[
+                Text(hint),
+                const SizedBox(height: 12),
+              ],
             ],
-            if (widget.account.now != null && !widget.perDay) ...[
+            if (widget.account.now != null &&
+                !widget.perDay &&
+                widget.part != _LimitPart.action) ...[
               Text(
                 l10n.balanceOffDays,
                 style: Theme.of(context).textTheme.labelLarge,

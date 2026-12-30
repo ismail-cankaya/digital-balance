@@ -507,18 +507,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceChildOnlyHint =>
-      'Time only runs while \"A child is using it now\" is on. If you forget to turn it on when handing over the computer, no limits are applied';
-
-  @override
-  String get balanceChild => 'A child is using it now';
-
-  @override
-  String get balanceChildOnHint =>
-      'Time is running. Turning this off asks for the password';
-
-  @override
-  String get balanceChildOffHint =>
-      'Time isn\'t running and no limits are applied. Turning this on also closes Admin Mode on this computer';
+      'Time only runs after you tap \"Handed it over\". If you forget to tap it when handing over the computer, no limits are applied';
 
   @override
   String get balanceDaysSame => 'Same every day';
@@ -859,17 +848,17 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get quickFingerHint =>
-      'For pause, resume and give time, this phone\'s fingerprint or screen lock is asked for instead of the password. Don\'t turn this on if your child\'s fingerprint is registered on this phone';
+      'For lock now, resume and give time, this phone\'s fingerprint or screen lock is asked for instead of the password. Don\'t turn this on if your child\'s fingerprint is registered on this phone';
 
   @override
-  String get quickPauseShort => 'Pause';
+  String get quickPauseShort => 'Lock now';
 
   @override
   String get quickPauseHint =>
       'The screen goes black immediately and time doesn\'t run. Ends when you resume or at midnight';
 
   @override
-  String get quickPaused => 'Paused';
+  String get quickPaused => 'Locked';
 
   @override
   String get quickPausedHint => 'The screen is black, time isn\'t running';
@@ -882,7 +871,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String quickPauseTitle(String name) {
-    return '$name: pause';
+    return '$name: lock now';
   }
 
   @override
@@ -902,7 +891,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get quickUsePassword => 'Use password';
 
   @override
-  String get balanceNowPaused => 'Paused, time isn\'t counted';
+  String get balanceNowPaused => 'Locked, time isn\'t counted';
 
   @override
   String gateHint(String name) {
@@ -1715,4 +1704,94 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get holidayLast => 'Last day';
+
+  @override
+  String get personMore => 'Other settings';
+
+  @override
+  String get personMoreHint => 'Tasks, breaks, profile and report';
+
+  @override
+  String get personSetLimit => 'Set a time limit';
+
+  @override
+  String get personNone => 'None';
+
+  @override
+  String get quickGiveOther => 'Give another amount';
+
+  @override
+  String get lendTitle => 'My sibling uses this account too';
+
+  @override
+  String get lendHint =>
+      'When you hand over the computer, one tap switches to their time and rules. Your own time isn\'t counted';
+
+  @override
+  String get lendAlone =>
+      'Tap \"Handed it over\" when you give it. If you forget, no limits apply';
+
+  @override
+  String lendTotal(String name, String accounts) {
+    return '$name has one total: time on $accounts is counted together';
+  }
+
+  @override
+  String get lendWho => 'Who uses this account?';
+
+  @override
+  String get lendWhoHint =>
+      'If they also have their own account, pick it: time becomes one total for both and the rules stay the same.';
+
+  @override
+  String get lendOwnAccount => 'Counted together with their own account';
+
+  @override
+  String get lendNew => 'Someone else';
+
+  @override
+  String get lendNewHint => 'They have no account on this computer';
+
+  @override
+  String get lendDone => 'set up';
+
+  @override
+  String get lendGive => 'Handed it over';
+
+  @override
+  String get lendBack => 'I have it back';
+
+  @override
+  String get lendOn => 'handed over';
+
+  @override
+  String get lendOff => 'taken back';
+
+  @override
+  String lendOnKid(String name) {
+    return '$name is using it: their time is running and their rules apply. Taking it back needs a password';
+  }
+
+  @override
+  String get lendOnHint =>
+      'Time is running and rules apply. Taking it back needs a password';
+
+  @override
+  String lendOffKid(String name) {
+    return 'You are using it now and your time isn\'t counted. Tap when you hand it over; if you forget, no limits apply for $name';
+  }
+
+  @override
+  String get lendOffHint =>
+      'You are using it now and your time isn\'t counted. Tap when you hand it over; if you forget, no limits apply';
+
+  @override
+  String get lendStop => 'Are you the only one using this account now?';
+
+  @override
+  String get lendStopBody =>
+      'Your time isn\'t counted and your sibling\'s rules no longer apply on this account. The time and rules on their own account stay.';
+
+  @override
+  String get lendStopConfirm => 'Only me';
 }

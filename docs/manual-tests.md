@@ -27,9 +27,18 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 ## Ekranlar (1.1)
 
 1. Telefonda ve bilgisayarda: çubuktan cihaz, sonra kişi değiştirin; değişiklik yalnız seçilene gitmeli ve altta "Cihaz, Kişi: …" yazmalı.
-2. **Süre ver → Özel süre** ile 1 saat 10 dakika verin; bilgisayarda kalan süre o kadar artmalı. 1.0.0 motorunda yalnız 15, 30 dakika ve 1 saat görünmeli.
+2. **Başka süre ver → Özel süre** ile 1 saat 10 dakika verin; bilgisayarda kalan süre o kadar artmalı. 1.0.0 motorunda yalnız 15, 30 dakika ve 1 saat görünmeli.
 3. Süre, saat ve tarih silindirini telefonda parmakla ve TalkBack'le, bilgisayarda fare tekerleği ve klavyeyle deneyin; büyük yazıda da.
 4. Bilgisayarı kapatın: çubuk durmalı, başka cihaz seçilebilmeli.
+
+## Kardeşime verdim (1.2)
+
+1. Kendi sayfanızda **Bu hesabı kardeşim de kullanıyor**u açın, kardeşinizin hesabını seçin: parola bir kez sorulmalı, kuralları profilde aynen durmalı.
+2. **Kardeşime verdim**: sayfadan, tepsi menüsünden ve telefonun hızlı ayar düğmesinden deneyin; parola istememeli, süre işlemeli.
+3. Kardeşinizin hesabında 5 dakika, sizin hesabınızda verilmişken 5 dakika kullanın: toplam 10 dakika görünmeli.
+4. **Geri aldım** parola istemeli; sonra süre durmalı. Bilgisayar yeniden başlayınca durum değişmemeli.
+5. Süre dolunca sizin hesabınızda da ekran kararmalı ve parolanızla açılmalı.
+6. Anahtarı kapatın: kardeşinizin kuralları kendi hesabında sürmeli.
 
 ## Telefon: çocuk modu
 

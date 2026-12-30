@@ -546,4 +546,29 @@ void main() {
     expect((l[0].daily, l[0].state), (true, BalanceTaskState.waiting));
     expect((l[1].app, l[1].state), ('cat:game', null));
   });
+
+  test('tepsi: bağlı çocukta sayfa açılmadan verilir, geri almada açılır', () {
+    BalanceAccount own(BalanceChild child, [String profile = '']) =>
+        BalanceAccount(
+          sid: 's',
+          name: r'EV\abi',
+          current: true,
+          shared: true,
+          child: child,
+          profile: profile,
+        );
+    const kids = [
+      BalanceAccount(sid: 'child:1', name: 'Ayşe', kid: true),
+      BalanceAccount(sid: 'child:2', name: 'Ali', kid: true),
+    ];
+    expect(balanceTrayOpens([own(BalanceChild.off), ...kids]), isTrue);
+    expect(
+      balanceTrayOpens([own(BalanceChild.off, 'child:2'), ...kids]),
+      isFalse,
+    );
+    expect(
+      balanceTrayOpens([own(BalanceChild.on, 'child:2'), ...kids]),
+      isTrue,
+    );
+  });
 }

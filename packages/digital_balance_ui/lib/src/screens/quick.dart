@@ -5,6 +5,7 @@ import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
 import '../state.dart';
+import '../text.dart';
 import '../widgets.dart';
 import 'frame.dart';
 import 'give_time.dart';
@@ -95,16 +96,21 @@ class _QuickButtonsState extends ConsumerState<QuickButtons> {
     }
   }
 
-  Future<void> _give() async {
+  static const _short = 15;
+
+  /// [now] boşsa süre seçtirilir.
+  Future<void> _give([int? now]) async {
     final l10n = balanceL10n(context);
     final a = widget.account;
     final title = l10n.quickGiveTitle(a.shortName);
-    final minutes = await showGiveTime(
-      context,
-      title: title,
-      subtitle: l10n.giveWhere(widget.host.name(context)),
-      max: widget.list.giveMax,
-    );
+    final minutes =
+        now ??
+        await showGiveTime(
+          context,
+          title: title,
+          subtitle: l10n.giveWhere(widget.host.name(context)),
+          max: widget.list.giveMax,
+        );
     if (minutes != null && mounted) {
       await _run(
         BalanceQuick.give(a.sid, minutes),
@@ -126,16 +132,20 @@ class _QuickButtonsState extends ConsumerState<QuickButtons> {
             if (a.limit != null || (a.hours?.over ?? false)) ...[
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: _busy ? null : _give,
+                  onPressed: _busy ? null : () => _give(_short),
                   icon: const Icon(Icons.add, size: 18),
-                  label: Text(l10n.quickGiveShort),
+                  label: Text(
+                    l10n.giveTime(
+                      balanceTime(l10n, const Duration(minutes: _short)),
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
             ],
             Expanded(
               child: SoftButton(
-                icon: a.paused ? Icons.play_arrow : Icons.pause,
+                icon: a.paused ? Icons.play_arrow : Icons.lock_outline,
                 label: a.paused ? l10n.quickResume : l10n.quickPauseShort,
                 onPressed: _busy
                     ? null
@@ -150,7 +160,16 @@ class _QuickButtonsState extends ConsumerState<QuickButtons> {
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        if (a.limit != null || (a.hours?.over ?? false))
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: _busy ? null : _give,
+              child: Text(l10n.quickGiveOther),
+            ),
+          )
+        else
+          const SizedBox(height: 8),
         Text(
           a.paused ? l10n.quickPausedHint : l10n.quickPauseHint,
           style: Theme.of(context).textTheme.bodySmall

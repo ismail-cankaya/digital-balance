@@ -15,6 +15,7 @@ import 'categories.dart';
 import 'day_limits.dart';
 import 'frame.dart';
 import 'kids.dart';
+import 'lend.dart';
 import 'parent_password.dart';
 import 'quick.dart';
 import 'requests.dart';
@@ -25,7 +26,16 @@ import 'week_page.dart';
 part 'limit_dialogs.dart';
 
 /// Kişi sayfasının başlıkları.
-enum PersonSection { summary, time, apps, tasks, profile }
+enum PersonSection {
+  summary,
+  time,
+  apps,
+  tasks,
+  profile,
+
+  /// Telefonda "Diğer ayarlar": öteki başlıklar ve rapor.
+  more,
+}
 
 String personSectionName(BalanceLocalizations l10n, PersonSection s) =>
     switch (s) {
@@ -34,6 +44,7 @@ String personSectionName(BalanceLocalizations l10n, PersonSection s) =>
       PersonSection.apps => l10n.tabApps,
       PersonSection.tasks => l10n.taskTitle,
       PersonSection.profile => l10n.tabProfile,
+      PersonSection.more => l10n.personMore,
     };
 
 /// Hesapta açılabilen başlıklar. Çocuğa bağlı ya da gizli hesabın kuralı burada değişmez; eski
@@ -55,6 +66,7 @@ String personState(
   BalanceAccount a,
 ) {
   if (a.private) return l10n.personPrivate;
+  if (lendReady(a) && a.child == BalanceChild.off) return l10n.balanceNowParent;
   if (a.hasProfile) {
     return l10n.personUsedBy(
       list.where((k) => k.sid == a.profile).firstOrNull?.shortName ?? '',
@@ -134,6 +146,12 @@ class BalancePersonPage extends ConsumerWidget {
                   bar: bar,
                   section: section,
                   onGone: () => balancePopHome(context),
+                  onPerson: (sid) {
+                    if (section != PersonSection.summary) {
+                      Navigator.of(context).pop();
+                    }
+                    who.value = sid;
+                  },
                   onOpen: (s) => Navigator.of(context).push(
                     balanceRoute(
                       (_) => BalancePersonPage(
@@ -156,7 +174,9 @@ class BalancePersonPage extends ConsumerWidget {
     if (sid.isEmpty) return balancePopHome(context);
     who.value = sid;
     final a = list.where((a) => a.sid == sid).firstOrNull;
-    if (a != null && !personSections(a).contains(section)) {
+    if (a != null &&
+        section != PersonSection.more &&
+        !personSections(a).contains(section)) {
       Navigator.of(context).pop(); // bu kişide bu başlık yok
     }
   }
@@ -222,7 +242,9 @@ class PersonBody extends ConsumerStatefulWidget {
     required this.section,
     required this.onGone,
     this.bar,
-    this.onOpen,
+    required this.onOpen,
+    required this.onPerson,
+    this.tabs = false,
   });
   final BalanceHost host;
   final BalanceAccount account;
@@ -233,8 +255,13 @@ class PersonBody extends ConsumerStatefulWidget {
   /// Kişi silindi.
   final VoidCallback onGone;
 
-  /// Özette başlıkları kutu olarak gösterir; null: başlıklar sekmededir.
-  final void Function(PersonSection s)? onOpen;
+  final void Function(PersonSection s) onOpen;
+
+  /// Başka kişinin sayfasını açar.
+  final void Function(String sid) onPerson;
+
+  /// Başlıklar sekmede durur; özette yalnız en çok gerekenler vardır.
+  final bool tabs;
 
   @override
   ConsumerState<PersonBody> createState() => _PersonBodyState();
@@ -319,7 +346,10 @@ class _PersonBodyState extends ConsumerState<PersonBody>
       : balanceL10n(context).balanceElevationNote(_admins.join(', '));
 
   /// [app] null: bilgisayarın tamamı.
-  Future<void> _edit([BalanceApp? app]) async {
+  Future<void> _edit([
+    BalanceApp? app,
+    _LimitPart part = _LimitPart.all,
+  ]) async {
     if (!await _ready() || !mounted) return;
     final a = _latest;
     final rule = app == null
@@ -332,6 +362,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
         note: _note(a),
         rule: rule,
         app: app,
+        part: rule == null ? _LimitPart.all : part,
         perDay: _perDay,
         canAsk: rule != null && _canAsk(rule),
         actions: a.shared || a.kid
@@ -408,21 +439,6 @@ class _PersonBodyState extends ConsumerState<PersonBody>
       case _RemoveLimit():
         await _remove(rule!);
     }
-  }
-
-  Future<void> _child(bool on) async {
-    String? kid;
-    if (on && _kids.isNotEmpty) {
-      kid = _kids.length == 1
-          ? _kids.single.sid
-          : await showKidPicker(
-              context,
-              _kids,
-              title: balanceL10n(context).balanceKidWho,
-            );
-      if (kid == null || !mounted) return;
-    }
-    await _change((api) => api.child(widget.account.sid, on, kid: kid));
   }
 
   Future<void> _profile() async {
@@ -537,17 +553,13 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     PersonSection.apps => _apps(),
     PersonSection.tasks => TasksBody(host: host, account: widget.account),
     PersonSection.profile => _profilePage(),
+    PersonSection.more => _more(),
   };
 
   Widget _summary() {
     final l10n = balanceL10n(context);
     final a = widget.account;
-    final days = a.private || a.hasProfile
-        ? null
-        : balanceWeekTotal(ref, host, [a]);
-    final apps = a.private || a.hasProfile
-        ? const <BalanceApp>[]
-        : (a.apps ?? const <BalanceApp>[]).take(5).toList();
+    final own = !a.private && !a.hasProfile;
     return BalanceColumns(
       left: [
         if (a.private)
@@ -561,6 +573,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           )
         else
           _today(),
+        if (lendReady(a)) LendCard(host: host, account: a, list: widget.list),
         PersonRequests(host: host, account: a),
         if (a.clockBehind && a.limited)
           SettingsGroup(
@@ -573,66 +586,176 @@ class _PersonBodyState extends ConsumerState<PersonBody>
               ),
             ],
           ),
-        if (a.child case final child? when child != BalanceChild.always)
+        if (a.hasProfile)
+          if (widget.list.where((k) => k.sid == a.profile).firstOrNull
+              case final kid?)
+            SettingsGroup(
+              children: [
+                NavRow(
+                  icon: Icons.child_care,
+                  title: kid.shortName,
+                  subtitle: l10n.personUsedByHint,
+                  onTap: () => widget.onPerson(kid.sid),
+                ),
+              ],
+            ),
+        if (own && a.limited) _settings(),
+        if (own && !a.limited && !lendReady(a))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: _blocked == null ? _when(_edit) : null,
+              icon: const Icon(Icons.hourglass_bottom_outlined),
+              label: Text(l10n.personSetLimit),
+            ),
+          ),
+        if (own && !a.limited)
+          if (_blocked case final why?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 20),
+              child: Text(why),
+            ),
+        if (_parent case final p? when !a.kid && !a.private)
+          if (a.admin || a.shared)
+            LendSetting(
+              host: host,
+              account: a,
+              list: widget.list,
+              parent: p,
+              admin: a.canAdmin ? a.shortName : _admins.firstOrNull ?? '',
+            ),
+        if (!widget.tabs)
           SettingsGroup(
             children: [
-              SwitchRow(
-                title: l10n.balanceChild,
-                subtitle: child == BalanceChild.on
-                    ? l10n.balanceChildOnHint
-                    : l10n.balanceChildOffHint,
-                value: child == BalanceChild.on,
-                onChanged: busy ? null : _child,
+              NavRow(
+                icon: Icons.tune,
+                title: l10n.personMore,
+                subtitle: _waiting > 0
+                    ? l10n.tabTasksWaiting(_waiting)
+                    : l10n.personMoreHint,
+                onTap: () => widget.onOpen(PersonSection.more),
               ),
             ],
           ),
-        if (widget.onOpen case final open?) _tiles(open),
       ],
-      right: [
-        if (days != null)
-          SettingsGroup(
-            title: l10n.last7,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    WeekChart(days),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.last7Unit,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _weekRow(),
-            ],
-          )
-        else if (widget.list.hasWeek && !a.private && !a.hasProfile)
-          SettingsGroup(children: [_weekRow()]),
-        if (apps.isNotEmpty)
-          SettingsGroup(
-            title: l10n.topToday,
-            children: [
-              for (final x in apps)
-                ValueRow(
-                  title: x.name,
-                  subtitle: switch (a.appRules
-                      .where((r) => r.app!.id == x.id)
-                      .firstOrNull) {
-                    final r? => l10n.balanceLimitValue(_minutes(r)),
-                    null => null,
-                  },
-                  value: _usedText(x.used),
-                ),
-            ],
+      right: widget.tabs ? _report() : const [],
+    );
+  }
+
+  /// Onay bekleyen görev sayısı.
+  int get _waiting => (widget.account.tasks ?? const <BalanceTask>[])
+      .where((t) => t.state == BalanceTaskState.waiting)
+      .length;
+
+  /// Sınırı olan kişinin en çok değişen dört ayarı.
+  Widget _settings() {
+    final l10n = balanceL10n(context);
+    final a = widget.account;
+    final r = a.limit, h = a.hours;
+    return SettingsGroup(
+      children: [
+        NavRow(
+          icon: Icons.schedule,
+          title: l10n.timeGroup,
+          subtitle: r == null
+              ? null
+              : [
+                  ?balanceDaysText(l10n, r),
+                  if (r.offDays.isNotEmpty)
+                    l10n.balanceOffDaysValue(balanceDays(l10n, r.offDays)),
+                ].join(' · ').nullIfEmpty,
+          value: r == null ? l10n.personNone : _minutes(r),
+          onTap: _when(() => _edit(null, _LimitPart.time)),
+        ),
+        if (h != null || a.now != null)
+          NavRow(
+            icon: Icons.nights_stay_outlined,
+            title: l10n.balanceHoursTitle,
+            subtitle: h == null
+                ? null
+                : [for (final w in h.windows) balanceWindowText(l10n, w)]
+                      .join('\n'),
+            value: h == null ? l10n.personNone : null,
+            onTap: _when(_editHours),
+          ),
+        if (r != null || h != null)
+          NavRow(
+            icon: Icons.lock_outline,
+            title: l10n.balanceActionLabel,
+            value: balanceActionText(l10n, (r ?? h)!.action),
+            onTap: _when(
+              r != null ? () => _edit(null, _LimitPart.action) : _editHours,
+            ),
+          ),
+        if (a.apps != null)
+          NavRow(
+            icon: Icons.apps,
+            title: l10n.tabApps,
+            subtitle: a.appRules.isEmpty
+                ? l10n.tabAppsHint
+                : a.appRules.map((r) => r.app!.name).take(3).join(', '),
+            onTap: () => widget.onOpen(PersonSection.apps),
           ),
       ],
     );
+  }
+
+  Widget _more() => BalanceColumns(left: [_tiles()], right: _report());
+
+  /// Son yedi gün ve bugün en çok kullanılanlar.
+  List<Widget> _report() {
+    final l10n = balanceL10n(context);
+    final a = widget.account;
+    if (a.private || a.hasProfile) return const [];
+    final days = balanceWeekTotal(ref, host, [a]);
+    final apps = (a.apps ?? const <BalanceApp>[]).take(5).toList();
+    return [
+      if (days != null)
+        SettingsGroup(
+          title: l10n.last7,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WeekChart(days),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.last7Unit,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _weekRow(),
+          ],
+        )
+      else if (widget.list.hasWeek)
+        SettingsGroup(children: [_weekRow()]),
+      if (apps.isNotEmpty)
+        SettingsGroup(
+          title: l10n.topToday,
+          children: [
+            for (final x in apps)
+              ValueRow(
+                title: x.name,
+                subtitle: switch (a.appRules
+                    .where((r) => r.app!.id == x.id)
+                    .firstOrNull) {
+                  final r? => l10n.balanceLimitValue(_minutes(r)),
+                  null => null,
+                },
+                value: _usedText(x.used),
+              ),
+          ],
+        ),
+    ];
   }
 
   Widget _weekRow() => NavRow(
@@ -702,7 +825,6 @@ class _PersonBodyState extends ConsumerState<PersonBody>
             if (counting && r.extra > Duration.zero)
               Text(l10n.balanceExtra(balanceTime(l10n, r.extra)), style: muted),
             if (a.current) Text(l10n.balanceCurrent, style: muted),
-            if (a.hasProfile) Text(l10n.personUsedByHint, style: muted),
             if (a.now case final now?
                 when a.limited || now.reason == BalanceReason.exempt) ...[
               const SizedBox(height: 4),
@@ -728,33 +850,33 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     );
   }
 
-  Widget _tiles(void Function(PersonSection s) open) {
+  Widget _tiles() {
     final l10n = balanceL10n(context);
     final a = widget.account;
-    final waiting = (a.tasks ?? const <BalanceTask>[])
-        .where((t) => t.state == BalanceTaskState.waiting)
-        .length;
+    final waiting = _waiting;
     final tiles = [
       for (final s in personSections(a).skip(1))
-        _Tile(
-          icon: switch (s) {
-            PersonSection.time => Icons.schedule,
-            PersonSection.apps => Icons.apps,
-            PersonSection.tasks => Icons.task_alt,
-            _ => Icons.person_outline,
-          },
-          title: personSectionName(l10n, s),
-          subtitle: switch (s) {
-            PersonSection.time => l10n.tabTimeHint,
-            PersonSection.apps => l10n.tabAppsHint,
-            PersonSection.tasks =>
-              waiting > 0
-                  ? l10n.tabTasksWaiting(waiting)
-                  : l10n.taskCount(a.tasks!.length),
-            _ => a.kid ? kidAgeText(l10n, a.age) : l10n.tabProfileHint,
-          },
-          onTap: () => open(s),
-        ),
+        // Sınırı olanda Uygulamalar kişinin sayfasındadır.
+        if (s != PersonSection.apps || !a.limited)
+          _Tile(
+            icon: switch (s) {
+              PersonSection.time => Icons.schedule,
+              PersonSection.apps => Icons.apps,
+              PersonSection.tasks => Icons.task_alt,
+              _ => Icons.person_outline,
+            },
+            title: personSectionName(l10n, s),
+            subtitle: switch (s) {
+              PersonSection.time => l10n.tabTimeHint,
+              PersonSection.apps => l10n.tabAppsHint,
+              PersonSection.tasks =>
+                waiting > 0
+                    ? l10n.tabTasksWaiting(waiting)
+                    : l10n.taskCount(a.tasks!.length),
+              _ => a.kid ? kidAgeText(l10n, a.age) : l10n.tabProfileHint,
+            },
+            onTap: () => widget.onOpen(s),
+          ),
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
@@ -1100,6 +1222,10 @@ class _PersonBodyState extends ConsumerState<PersonBody>
       ],
     );
   }
+}
+
+extension on String {
+  String? get nullIfEmpty => isEmpty ? null : this;
 }
 
 class _Tile extends StatelessWidget {

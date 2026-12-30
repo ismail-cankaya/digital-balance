@@ -4,6 +4,11 @@
 kişi ve başlıkları ayrı sayfadır; genişliği en az 720 olan yerde solda kişiler, sağda sekmeler durur.
 Bir satırın görünme koşulu 1.0'dakiyle aynıdır.
 
+**1.2'de** telefonda kişi sayfası kısaldı: kalan süre, **15 dk ver**, **Şimdi kilitle** (eski "Ara ver") ve
+Günlük süre, Kullanım saatleri, Süre dolunca, Uygulamalar satırları. Süre ve saatler, Görevler, Profil ve
+haftalık grafik **Kişi → Diğer ayarlar**'dadır. Geniş ekranda sekmeler aynıdır. "Şimdi çocuk kullanıyor"un
+yeni adı **Kardeşime verdim**. Aşağıdaki tablo 1.0 ile 1.1 arasıdır.
+
 | 1.0'daki yeri | 1.1'deki yeri | Kod |
 |---|---|---|
 | Cihazın sayfa başlığı | Üst çubuk (uygulama çizer); telefonda yanında kişi | `BalanceView.bar` |

@@ -103,10 +103,14 @@ BalanceAccount? balanceTrayChild(List<BalanceAccount>? accounts) =>
       _ => null,
     };
 
-/// Menüden dokununca sayfa açılır: kapatmak parola ister, birden çok çocukta kim olduğu seçilir.
-bool balanceTrayOpens(List<BalanceAccount>? accounts) =>
-    balanceTrayChild(accounts)?.child == BalanceChild.on ||
-    (accounts?.where((a) => a.kid).length ?? 0) > 1;
+/// Menüden dokununca sayfa açılır: geri almak parola ister; hesap bir çocuğa bağlı değilse ve
+/// birden çok çocuk varsa kim olduğu seçilir.
+bool balanceTrayOpens(List<BalanceAccount>? accounts) {
+  final a = balanceTrayChild(accounts);
+  return a?.child == BalanceChild.on ||
+      !(a?.hasProfile ?? false) &&
+          (accounts?.where((a) => a.kid).length ?? 0) > 1;
+}
 
 /// Bu bilgisayarda ekrandaki hesabın tepsi satırı; sınırı yoksa null.
 String? balanceTrayLine(

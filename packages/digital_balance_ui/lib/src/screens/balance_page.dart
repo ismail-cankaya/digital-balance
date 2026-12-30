@@ -26,6 +26,7 @@ class BalanceView extends ConsumerStatefulWidget {
     required this.host,
     this.installer,
     this.bar,
+    this.top,
     this.absent,
     this.padding = const EdgeInsets.symmetric(horizontal: 16),
   });
@@ -34,6 +35,9 @@ class BalanceView extends ConsumerStatefulWidget {
   /// Motoru bu bilgisayara kuran taraf; null: kurma satırları görünmez.
   final BalanceInstaller? installer;
   final BalanceBar? bar;
+
+  /// İlk sayfanın üstünde [bar] yerine durur (cihaz seçimi); kendi kenar boşluğunu verir.
+  final Widget? top;
 
   /// Motor kurulu değilken ve buradan kurulamıyorken görünür: nasıl kurulacağı.
   final Widget Function(BuildContext context, BalanceEngine engine)? absent;
@@ -81,7 +85,9 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (widget.bar case final bar?)
+            if (widget.top case final top?)
+              top
+            else if (widget.bar case final bar?)
               Padding(
                 padding: widget.padding.copyWith(top: 4, bottom: 12),
                 child: bar(
@@ -366,6 +372,12 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
                       bar: widget.bar,
                       section: section,
                       onGone: () => pick(''),
+                      tabs: true,
+                      onOpen: (s) => setState(() => _section = s),
+                      onPerson: (sid) {
+                        _section = PersonSection.summary;
+                        pick(sid);
+                      },
                     ),
                   ],
                 ),

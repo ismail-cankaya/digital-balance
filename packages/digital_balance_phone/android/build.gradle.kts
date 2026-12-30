@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "io.digitalbalance.phone"
-version = "1.1.1"
+version = "1.2.0"
 
 android {
     namespace = "io.digitalbalance.phone"

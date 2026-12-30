@@ -1,6 +1,6 @@
 name: digital_balance_ui
 description: Dijital dengenin yönetim ekranları. Uzaktan kontrol uygulamasına sabit bir sürümle girer.
-version: 1.1.1
+version: 1.2.0
 publish_to: none
 
 environment:

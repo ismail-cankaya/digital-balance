@@ -504,17 +504,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceChildOnlyHint =>
-      'Süre yalnız \"Şimdi çocuk kullanıyor\" açıkken işler. Bilgisayarı çocuğa verirken açmayı unutursanız sınırlar uygulanmaz';
-
-  @override
-  String get balanceChild => 'Şimdi çocuk kullanıyor';
-
-  @override
-  String get balanceChildOnHint => 'Süre işliyor. Kapatmak parola ister';
-
-  @override
-  String get balanceChildOffHint =>
-      'Süre işlemiyor, sınırlar uygulanmıyor. Açınca bu bilgisayardaki Yönetici Modu da kapanır';
+      'Süre yalnız \"Kardeşime verdim\"e dokununca işler. Bilgisayarı verirken dokunmayı unutursanız sınırlar uygulanmaz';
 
   @override
   String get balanceDaysSame => 'Her gün aynı';
@@ -846,17 +836,17 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get quickFingerHint =>
-      'Ara ver, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın';
+      'Şimdi kilitle, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın';
 
   @override
-  String get quickPauseShort => 'Ara ver';
+  String get quickPauseShort => 'Şimdi kilitle';
 
   @override
   String get quickPauseHint =>
       'Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter';
 
   @override
-  String get quickPaused => 'Ara verildi';
+  String get quickPaused => 'Kilitli';
 
   @override
   String get quickPausedHint => 'Ekran kararık, süre işlemiyor';
@@ -869,7 +859,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String quickPauseTitle(String name) {
-    return '$name: ara ver';
+    return '$name: şimdi kilitle';
   }
 
   @override
@@ -889,7 +879,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get quickUsePassword => 'Şifre kullan';
 
   @override
-  String get balanceNowPaused => 'Ara verildi, süre sayılmıyor';
+  String get balanceNowPaused => 'Kilitli, süre sayılmıyor';
 
   @override
   String gateHint(String name) {
@@ -1694,4 +1684,94 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get holidayLast => 'Son gün';
+
+  @override
+  String get personMore => 'Diğer ayarlar';
+
+  @override
+  String get personMoreHint => 'Görevler, molalar, profil ve rapor';
+
+  @override
+  String get personSetLimit => 'Süre koy';
+
+  @override
+  String get personNone => 'Yok';
+
+  @override
+  String get quickGiveOther => 'Başka süre ver';
+
+  @override
+  String get lendTitle => 'Bu hesabı kardeşim de kullanıyor';
+
+  @override
+  String get lendHint =>
+      'Bilgisayarı ona verirken tek dokunuşla onun süresi ve kuralları geçer. Sizin süreniz sayılmaz';
+
+  @override
+  String get lendAlone =>
+      'Verirken \"Kardeşime verdim\"e dokunun. Unutursanız sınır uygulanmaz';
+
+  @override
+  String lendTotal(String name, String accounts) {
+    return '$name için süre tek toplam: $accounts hesaplarında geçen süre birlikte sayılır';
+  }
+
+  @override
+  String get lendWho => 'Bu hesabı kim kullanıyor?';
+
+  @override
+  String get lendWhoHint =>
+      'Kendi hesabı da varsa onu seçin: süresi iki hesapta tek toplam olur, kuralları aynı kalır.';
+
+  @override
+  String get lendOwnAccount => 'Kendi hesabıyla birlikte sayılır';
+
+  @override
+  String get lendNew => 'Başka biri';
+
+  @override
+  String get lendNewHint => 'Bu bilgisayarda kendi hesabı yok';
+
+  @override
+  String get lendDone => 'kuruldu';
+
+  @override
+  String get lendGive => 'Kardeşime verdim';
+
+  @override
+  String get lendBack => 'Geri aldım';
+
+  @override
+  String get lendOn => 'verildi';
+
+  @override
+  String get lendOff => 'geri alındı';
+
+  @override
+  String lendOnKid(String name) {
+    return '$name kullanıyor: onun süresi işliyor, kuralları geçerli. Geri almak parola ister';
+  }
+
+  @override
+  String get lendOnHint =>
+      'Süre işliyor, kurallar geçerli. Geri almak parola ister';
+
+  @override
+  String lendOffKid(String name) {
+    return 'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız $name için sınır uygulanmaz';
+  }
+
+  @override
+  String get lendOffHint =>
+      'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız sınır uygulanmaz';
+
+  @override
+  String get lendStop => 'Hesabı artık yalnız siz mi kullanıyorsunuz?';
+
+  @override
+  String get lendStopBody =>
+      'Süreniz sayılmaz ve bu hesapta kardeşinin kuralları uygulanmaz. Onun kendi hesabındaki süresi ve kuralları kalır.';
+
+  @override
+  String get lendStopConfirm => 'Yalnız ben';
 }
