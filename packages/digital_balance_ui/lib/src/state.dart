@@ -95,21 +95,54 @@ BalanceAccount? balanceOnScreen(List<BalanceAccount>? accounts) =>
     accounts?.where((a) => a.current && a.kid).firstOrNull ??
     accounts?.where((a) => a.current).firstOrNull;
 
-/// Ekrandaki hesapta "Şimdi çocuk kullanıyor" varsa hesap; yoksa null.
-BalanceAccount? balanceTrayChild(List<BalanceAccount>? accounts) =>
-    switch (accounts?.where((a) => a.current && !a.kid).firstOrNull) {
-      final a? when a.child == BalanceChild.on || a.child == BalanceChild.off =>
-        a,
+/// Hesap verilip geri alınacak biçimde kurulmuş.
+bool lendReady(BalanceAccount a) =>
+    a.shared && (a.child == BalanceChild.off || a.child == BalanceChild.on);
+
+/// Hesap denetlenen birine verilebilir. Bir kişinin kendi hesabı verilmez, süresi zaten onundur.
+bool canLend(BalanceList list, BalanceAccount a) =>
+    !a.kid &&
+    !a.private &&
+    (lendReady(a) ||
+        list.parent != null &&
+            list.kids != null &&
+            !a.hasProfile &&
+            (a.admin || a.shared));
+
+/// Denetlenen kişiye bağlanabilecek Windows hesabı.
+bool canLink(BalanceAccount a) =>
+    !a.kid && !a.hasProfile && !a.shared && !a.private;
+
+/// Ekrandaki verilebilir hesap; yoksa null.
+BalanceAccount? balanceLendable(BalanceList? list) =>
+    switch (list?.where((a) => a.current && !a.kid).firstOrNull) {
+      final a? when canLend(list!, a) => a,
       _ => null,
     };
 
-/// Menüden dokununca sayfa açılır: geri almak parola ister; hesap bir çocuğa bağlı değilse ve
-/// birden çok çocuk varsa kim olduğu seçilir.
-bool balanceTrayOpens(List<BalanceAccount>? accounts) {
-  final a = balanceTrayChild(accounts);
-  return a?.child == BalanceChild.on ||
-      !(a?.hasProfile ?? false) &&
-          (accounts?.where((a) => a.kid).length ?? 0) > 1;
+/// Tepsi menüsündeki "Bu bilgisayarı ver": [people] verilebilecek kişiler, [using] şu an kullanan
+/// (adı bilinmiyorsa boş). [opens]: seçince sayfa açılır; geri almak ve ilk kurulum parola ister.
+typedef BalanceTrayLend = ({
+  List<({String sid, String name})> people,
+  String? using,
+  bool opens,
+});
+
+/// Verilecek kimse yoksa null.
+BalanceTrayLend? balanceTrayLend(BalanceList? list) {
+  final a = balanceLendable(list);
+  if (a == null) return null;
+  final kids = list!.kids ?? const <BalanceAccount>[];
+  if (a.child == BalanceChild.on && a.shared) {
+    final who = kids.where((k) => k.sid == a.profile).firstOrNull;
+    return (people: const [], using: who?.shortName ?? '', opens: true);
+  }
+  if (kids.isEmpty) return null;
+  return (
+    people: [for (final k in kids) (sid: k.sid, name: k.shortName)],
+    using: null,
+    opens: !lendReady(a),
+  );
 }
 
 /// Bu bilgisayarda ekrandaki hesabın tepsi satırı; sınırı yoksa null.

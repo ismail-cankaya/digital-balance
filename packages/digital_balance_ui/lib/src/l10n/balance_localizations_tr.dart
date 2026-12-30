@@ -379,7 +379,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceSharedHint =>
-      'Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır';
+      'Bu hesabı başkaları da kullanıyor. Süre dolunca ekran kararır, parolayla açılır';
 
   @override
   String get balanceSharedParent =>
@@ -497,14 +497,14 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceSharedAdminWarning =>
-      'Çocuk bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.';
+      'Denetlenen kişi bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.';
 
   @override
   String get balanceChildOnly => 'Benim sürem sayılmasın';
 
   @override
   String get balanceChildOnlyHint =>
-      'Süre yalnız \"Kardeşime verdim\"e dokununca işler. Bilgisayarı verirken dokunmayı unutursanız sınırlar uygulanmaz';
+      'Süre yalnız bilgisayarı birine verdiğinizde işler. Verirken kişiyi seçmeyi unutursanız sınırlar uygulanmaz';
 
   @override
   String get balanceDaysSame => 'Her gün aynı';
@@ -557,16 +557,16 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceKidsHint =>
-      'Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler';
+      'Çocuğunuz ya da denetlemek istediğiniz biri. Süresi ve sınırları kendine aittir';
 
   @override
-  String get balanceKidAdd => 'Çocuk ekle';
+  String get balanceKidAdd => 'Kişi ekle';
 
   @override
   String get balanceKidEdit => 'Adı ve yaşı';
 
   @override
-  String get balanceKidName => 'Çocuğun adı';
+  String get balanceKidName => 'Adı';
 
   @override
   String get balanceKidAge => 'Yaş aralığı (isteğe bağlı)';
@@ -580,18 +580,15 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   }
 
   @override
-  String get balanceKidWho => 'Kim kullanıyor?';
-
-  @override
   String balanceKidOf(String account) {
-    return '$account hesabını kullanan çocuk';
+    return '$account hesabını kim kullanıyor?';
   }
 
   @override
-  String get balanceKidNone => 'Çocuk değil';
+  String get balanceKidNone => 'Hiçbiri';
 
   @override
-  String get balanceKidUser => 'Hesabı kullanan çocuk';
+  String get balanceKidUser => 'Hesabı kullanan kişi';
 
   @override
   String balanceKidUserHint(String name) {
@@ -604,7 +601,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceKidLimitNote =>
-      'Sınır, bu çocuğun seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır';
+      'Sınır, bu kişinin seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır';
 
   @override
   String get balanceKidRemoveTitle => 'Profili sil';
@@ -619,7 +616,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceKidRemoveBody =>
-      'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu çocuğun sınırları artık uygulanmaz';
+      'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu kişinin sınırları artık uygulanmaz';
 
   @override
   String get balancePreset => 'Önerilen ayarlar';
@@ -1607,7 +1604,8 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get linkedNone => 'Seçilmedi';
 
   @override
-  String get linkedHint => 'Hesabın kendi Profil sayfasından bağlanır';
+  String get linkedHint =>
+      'Kendi hesabı varsa seçin; iki hesapta geçen süre tek toplam olur';
 
   @override
   String giveWhere(String device) {
@@ -1701,77 +1699,94 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get quickGiveOther => 'Başka süre ver';
 
   @override
-  String get lendTitle => 'Bu hesabı kardeşim de kullanıyor';
+  String get supervised => 'Denetlediklerim';
 
   @override
-  String get lendHint =>
-      'Bilgisayarı ona verirken tek dokunuşla onun süresi ve kuralları geçer. Sizin süreniz sayılmaz';
+  String get windowsAccounts => 'Windows hesapları';
 
   @override
-  String get lendAlone =>
-      'Verirken \"Kardeşime verdim\"e dokunun. Unutursanız sınır uygulanmaz';
+  String get personAdded => 'eklendi';
 
   @override
-  String lendTotal(String name, String accounts) {
-    return '$name için süre tek toplam: $accounts hesaplarında geçen süre birlikte sayılır';
+  String get personAccount => 'Kendi Windows hesabı (varsa)';
+
+  @override
+  String get personAccountHint =>
+      'O hesaptaki sınırları bu kişiye taşınır. Bu bilgisayarı ona verdiğinizde de süre tek toplam olur.';
+
+  @override
+  String personAccountOf(String name) {
+    return '$name: kendi Windows hesabı';
   }
 
   @override
-  String get lendWho => 'Bu hesabı kim kullanıyor?';
+  String get balanceKidAgeHint =>
+      'Yaş yalnız bu bilgisayarda ve eşleşmiş cihazlarınızda durur, internete gönderilmez. Önerilen süreler için kullanılır.';
 
   @override
-  String get lendWhoHint =>
-      'Kendi hesabı da varsa onu seçin: süresi iki hesapta tek toplam olur, kuralları aynı kalır.';
+  String get lendWho => 'Bu bilgisayarı kime veriyorsun?';
 
   @override
-  String get lendOwnAccount => 'Kendi hesabıyla birlikte sayılır';
+  String get lendFirstHint =>
+      'Seçtiğiniz kişinin süresi ve kuralları geçer, sizin süreniz sayılmaz. İlk seferde parolanız bir kez sorulur.';
 
   @override
-  String get lendNew => 'Başka biri';
+  String get lendHint =>
+      'Şu an siz kullanıyorsunuz, süreniz sayılmıyor. Verirken kişiyi seçmeyi unutursanız sınır uygulanmaz.';
 
   @override
-  String get lendNewHint => 'Bu bilgisayarda kendi hesabı yok';
+  String get lendAccountHint =>
+      'Kendi hesabındaki sınırlar bu hesapta da geçer';
 
   @override
-  String get lendDone => 'kuruldu';
+  String get lendConfirm => 'Devam et';
 
   @override
-  String get lendGive => 'Kardeşime verdim';
+  String lendOwnLimit(String account) {
+    return '$account hesabının kendi sınırı var';
+  }
 
   @override
-  String get lendBack => 'Geri aldım';
+  String lendOwnLimitBody(String name) {
+    return 'Bundan sonra bu hesapta onun yerine verdiğiniz kişinin kuralları geçer; şimdi $name. Siz kullanırken sınır uygulanmaz.';
+  }
 
   @override
-  String get lendOn => 'verildi';
+  String get lendUsing => 'Bilgisayar başkasında';
+
+  @override
+  String lendUsingBy(String name) {
+    return '$name kullanıyor';
+  }
+
+  @override
+  String get lendUsingHint =>
+      'Süresi işliyor, kuralları geçerli. Geri almak parola ister';
+
+  @override
+  String get lendBack => 'Geri al';
+
+  @override
+  String get lendOn => 'artık kullanıyor';
 
   @override
   String get lendOff => 'geri alındı';
 
   @override
-  String lendOnKid(String name) {
-    return '$name kullanıyor: onun süresi işliyor, kuralları geçerli. Geri almak parola ister';
+  String get lendStopTitle => 'Bu hesabı başkasına veriyorum';
+
+  @override
+  String get lendStopHint => 'Kapatırsanız hesap yalnız sizin olur';
+
+  @override
+  String lendStop(String account) {
+    return '$account hesabı artık verilmesin mi?';
   }
-
-  @override
-  String get lendOnHint =>
-      'Süre işliyor, kurallar geçerli. Geri almak parola ister';
-
-  @override
-  String lendOffKid(String name) {
-    return 'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız $name için sınır uygulanmaz';
-  }
-
-  @override
-  String get lendOffHint =>
-      'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız sınır uygulanmaz';
-
-  @override
-  String get lendStop => 'Hesabı artık yalnız siz mi kullanıyorsunuz?';
 
   @override
   String get lendStopBody =>
-      'Süreniz sayılmaz ve bu hesapta kardeşinin kuralları uygulanmaz. Onun kendi hesabındaki süresi ve kuralları kalır.';
+      'Denetlediğiniz kişilerin kuralları bu hesapta uygulanmaz. Profilleri, süreleri ve kendi hesapları kalır.';
 
   @override
-  String get lendStopConfirm => 'Yalnız ben';
+  String get lendStopConfirm => 'Kapat';
 }

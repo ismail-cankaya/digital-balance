@@ -289,7 +289,7 @@
   "balanceExemptHint": "Bu uygulama öndeyken süre sayılmaz, sınır uygulanmaz",
   "balanceExemptRemove": "Çıkar",
   "balanceShared": "Ortak hesap",
-  "balanceSharedHint": "Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır",
+  "balanceSharedHint": "Bu hesabı başkaları da kullanıyor. Süre dolunca ekran kararır, parolayla açılır",
   "balanceSharedParent": "Süre dolunca ekran kararır, ebeveyn parolasıyla açılır",
   "balanceSharedAccount": "Süre dolunca ekran kararır, {account} hesabının Windows parolasıyla açılır",
   "@balanceSharedAccount": {
@@ -351,9 +351,9 @@
   "balanceParentForgotBody": "Bir Windows yönetici hesabıyla sıfırlanır. Eşleşmiş telefonlara haber verilir.",
   "balanceParentForgotRemote": "Unuttuysanız eşleşmiş telefondan sıfırlayın.",
   "balanceParentProof": "Bir Windows yönetici hesabının adını ve parolasını girin. Parola saklanmaz.",
-  "balanceSharedAdminWarning": "Çocuk bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.",
+  "balanceSharedAdminWarning": "Denetlenen kişi bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.",
   "balanceChildOnly": "Benim sürem sayılmasın",
-  "balanceChildOnlyHint": "Süre yalnız \"Kardeşime verdim\"e dokununca işler. Bilgisayarı verirken dokunmayı unutursanız sınırlar uygulanmaz",
+  "balanceChildOnlyHint": "Süre yalnız bilgisayarı birine verdiğinizde işler. Verirken kişiyi seçmeyi unutursanız sınırlar uygulanmaz",
   "balanceDaysSame": "Her gün aynı",
   "balanceDaysWeek": "Hafta içi ve hafta sonu",
   "balanceDaysEach": "Her güne ayrı",
@@ -376,10 +376,10 @@
     }
   },
   "balanceHolidayOverlap": "Bu günler başka bir tatille çakışıyor",
-  "balanceKidsHint": "Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler",
-  "balanceKidAdd": "Çocuk ekle",
+  "balanceKidsHint": "Çocuğunuz ya da denetlemek istediğiniz biri. Süresi ve sınırları kendine aittir",
+  "balanceKidAdd": "Kişi ekle",
   "balanceKidEdit": "Adı ve yaşı",
-  "balanceKidName": "Çocuğun adı",
+  "balanceKidName": "Adı",
   "balanceKidAge": "Yaş aralığı (isteğe bağlı)",
   "balanceKidNoAge": "Yaş aralığı seçilmedi",
   "balanceKidAgeValue": "{age} yaş",
@@ -390,8 +390,7 @@
       }
     }
   },
-  "balanceKidWho": "Kim kullanıyor?",
-  "balanceKidOf": "{account} hesabını kullanan çocuk",
+  "balanceKidOf": "{account} hesabını kim kullanıyor?",
   "@balanceKidOf": {
     "placeholders": {
       "account": {
@@ -399,8 +398,8 @@
       }
     }
   },
-  "balanceKidNone": "Çocuk değil",
-  "balanceKidUser": "Hesabı kullanan çocuk",
+  "balanceKidNone": "Hiçbiri",
+  "balanceKidUser": "Hesabı kullanan kişi",
   "balanceKidUserHint": "{name}. Süre onun profiline yazılır ve onun sınırları uygulanır",
   "@balanceKidUserHint": {
     "placeholders": {
@@ -410,7 +409,7 @@
     }
   },
   "balanceKidUserNone": "Seçilmedi. Hesabın kendi sınırları uygulanır",
-  "balanceKidLimitNote": "Sınır, bu çocuğun seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır",
+  "balanceKidLimitNote": "Sınır, bu kişinin seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır",
   "balanceKidRemoveTitle": "Profili sil",
   "balanceKidRemove": "Sil",
   "balanceKidRemoveConfirm": "{name} profili silinsin mi?",
@@ -421,7 +420,7 @@
       }
     }
   },
-  "balanceKidRemoveBody": "Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu çocuğun sınırları artık uygulanmaz",
+  "balanceKidRemoveBody": "Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu kişinin sınırları artık uygulanmaz",
   "balancePreset": "Önerilen ayarlar",
   "balancePresetHint": "Yaşına göre süre ve saat; sonra değiştirebilirsiniz",
   "balancePresetShow": "Göster",
@@ -1029,7 +1028,7 @@
   "profileAccount": "Windows hesabı",
   "linkedAccounts": "Kullandığı Windows hesabı",
   "linkedNone": "Seçilmedi",
-  "linkedHint": "Hesabın kendi Profil sayfasından bağlanır",
+  "linkedHint": "Kendi hesabı varsa seçin; iki hesapta geçen süre tek toplam olur",
   "giveWhere": "{device} üzerinde, yalnız bugün için",
   "@giveWhere": {
     "placeholders": {
@@ -1095,28 +1094,34 @@
   "personSetLimit": "Süre koy",
   "personNone": "Yok",
   "quickGiveOther": "Başka süre ver",
-  "lendTitle": "Bu hesabı kardeşim de kullanıyor",
-  "lendHint": "Bilgisayarı ona verirken tek dokunuşla onun süresi ve kuralları geçer. Sizin süreniz sayılmaz",
-  "lendAlone": "Verirken \"Kardeşime verdim\"e dokunun. Unutursanız sınır uygulanmaz",
-  "lendTotal": "{name} için süre tek toplam: {accounts} hesaplarında geçen süre birlikte sayılır",
-  "@lendTotal": {"placeholders": {"name": {"type": "String"}, "accounts": {"type": "String"}}},
-  "lendWho": "Bu hesabı kim kullanıyor?",
-  "lendWhoHint": "Kendi hesabı da varsa onu seçin: süresi iki hesapta tek toplam olur, kuralları aynı kalır.",
-  "lendOwnAccount": "Kendi hesabıyla birlikte sayılır",
-  "lendNew": "Başka biri",
-  "lendNewHint": "Bu bilgisayarda kendi hesabı yok",
-  "lendDone": "kuruldu",
-  "lendGive": "Kardeşime verdim",
-  "lendBack": "Geri aldım",
-  "lendOn": "verildi",
+  "supervised": "Denetlediklerim",
+  "windowsAccounts": "Windows hesapları",
+  "personAdded": "eklendi",
+  "personAccount": "Kendi Windows hesabı (varsa)",
+  "personAccountHint": "O hesaptaki sınırları bu kişiye taşınır. Bu bilgisayarı ona verdiğinizde de süre tek toplam olur.",
+  "personAccountOf": "{name}: kendi Windows hesabı",
+  "@personAccountOf": {"placeholders": {"name": {"type": "String"}}},
+  "balanceKidAgeHint": "Yaş yalnız bu bilgisayarda ve eşleşmiş cihazlarınızda durur, internete gönderilmez. Önerilen süreler için kullanılır.",
+  "lendWho": "Bu bilgisayarı kime veriyorsun?",
+  "lendFirstHint": "Seçtiğiniz kişinin süresi ve kuralları geçer, sizin süreniz sayılmaz. İlk seferde parolanız bir kez sorulur.",
+  "lendHint": "Şu an siz kullanıyorsunuz, süreniz sayılmıyor. Verirken kişiyi seçmeyi unutursanız sınır uygulanmaz.",
+  "lendAccountHint": "Kendi hesabındaki sınırlar bu hesapta da geçer",
+  "lendConfirm": "Devam et",
+  "lendOwnLimit": "{account} hesabının kendi sınırı var",
+  "@lendOwnLimit": {"placeholders": {"account": {"type": "String"}}},
+  "lendOwnLimitBody": "Bundan sonra bu hesapta onun yerine verdiğiniz kişinin kuralları geçer; şimdi {name}. Siz kullanırken sınır uygulanmaz.",
+  "@lendOwnLimitBody": {"placeholders": {"name": {"type": "String"}}},
+  "lendUsing": "Bilgisayar başkasında",
+  "lendUsingBy": "{name} kullanıyor",
+  "@lendUsingBy": {"placeholders": {"name": {"type": "String"}}},
+  "lendUsingHint": "Süresi işliyor, kuralları geçerli. Geri almak parola ister",
+  "lendBack": "Geri al",
+  "lendOn": "artık kullanıyor",
   "lendOff": "geri alındı",
-  "lendOnKid": "{name} kullanıyor: onun süresi işliyor, kuralları geçerli. Geri almak parola ister",
-  "@lendOnKid": {"placeholders": {"name": {"type": "String"}}},
-  "lendOnHint": "Süre işliyor, kurallar geçerli. Geri almak parola ister",
-  "lendOffKid": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız {name} için sınır uygulanmaz",
-  "@lendOffKid": {"placeholders": {"name": {"type": "String"}}},
-  "lendOffHint": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız sınır uygulanmaz",
-  "lendStop": "Hesabı artık yalnız siz mi kullanıyorsunuz?",
-  "lendStopBody": "Süreniz sayılmaz ve bu hesapta kardeşinin kuralları uygulanmaz. Onun kendi hesabındaki süresi ve kuralları kalır.",
-  "lendStopConfirm": "Yalnız ben"
+  "lendStopTitle": "Bu hesabı başkasına veriyorum",
+  "lendStopHint": "Kapatırsanız hesap yalnız sizin olur",
+  "lendStop": "{account} hesabı artık verilmesin mi?",
+  "@lendStop": {"placeholders": {"account": {"type": "String"}}},
+  "lendStopBody": "Denetlediğiniz kişilerin kuralları bu hesapta uygulanmaz. Profilleri, süreleri ve kendi hesapları kalır.",
+  "lendStopConfirm": "Kapat"
 }

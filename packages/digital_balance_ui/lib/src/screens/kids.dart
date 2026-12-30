@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../state.dart';
 import '../text.dart';
 import '../widgets.dart';
 import 'frame.dart';
+import 'lend.dart';
 
 /// Yaş aralığına göre önerilen süre ve saatler; başlangıç içindir, ebeveyn değiştirir.
 class KidPreset {
@@ -55,15 +57,17 @@ class KidPreset {
 String kidAgeText(BalanceLocalizations l10n, String age) =>
     age.isEmpty ? l10n.balanceKidNoAge : l10n.balanceKidAgeValue(age);
 
-/// Çocuğun adı ve yaş aralığı; vazgeçilirse null.
-Future<({String name, String age})?> showKidDialog(
-  BuildContext context, [
+/// Kişinin adı, yaş aralığı ve [accounts]'tan seçilen kendi Windows hesabı; vazgeçilirse null.
+Future<({String name, String age, String? account})?> showKidDialog(
+  BuildContext context, {
   BalanceAccount? kid,
-]) => showDialog(context: context, builder: (_) => _KidDialog(kid));
+  List<BalanceAccount> accounts = const [],
+}) => showDialog(context: context, builder: (_) => _KidDialog(kid, accounts));
 
 class _KidDialog extends StatefulWidget {
-  const _KidDialog(this.kid);
+  const _KidDialog(this.kid, this.accounts);
   final BalanceAccount? kid;
+  final List<BalanceAccount> accounts;
 
   @override
   State<_KidDialog> createState() => _KidDialogState();
@@ -72,6 +76,7 @@ class _KidDialog extends StatefulWidget {
 class _KidDialogState extends State<_KidDialog> {
   late final _name = TextEditingController(text: widget.kid?.name);
   late String _age = widget.kid?.age ?? '';
+  String? _account;
 
   @override
   void dispose() {
@@ -116,6 +121,38 @@ class _KidDialogState extends State<_KidDialog> {
                   ),
               ],
             ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.balanceKidAgeHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            if (widget.accounts.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              Text(l10n.personAccount),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final a in widget.accounts)
+                    ChoiceChip(
+                      label: Text(a.shortName),
+                      selected: _account == a.sid,
+                      onSelected: (on) => setState(() {
+                        _account = on ? a.sid : null;
+                        if (on && _name.text.trim().isEmpty) {
+                          _name.text = a.shortName;
+                        }
+                      }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.personAccountHint,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
           ],
         ),
       ),
@@ -127,7 +164,9 @@ class _KidDialogState extends State<_KidDialog> {
         FilledButton(
           onPressed: name.isEmpty
               ? null
-              : () => Navigator.of(context).pop((name: name, age: _age)),
+              : () =>
+                    Navigator.of(context)
+                        .pop((name: name, age: _age, account: _account)),
           child: Text(l10n.balanceSave),
         ),
       ],
@@ -135,7 +174,7 @@ class _KidDialogState extends State<_KidDialog> {
   }
 }
 
-/// Çocuklardan biri; [none] verilirse "çocuk yok" seçeneği boş metin döner.
+/// Hesaplardan ya da kişilerden biri; [none] verilirse "hiçbiri" seçeneği boş metin döner.
 Future<String?> showKidPicker(
   BuildContext context,
   List<BalanceAccount> kids, {
@@ -149,7 +188,7 @@ Future<String?> showKidPicker(
       for (final k in kids)
         SimpleDialogOption(
           onPressed: () => Navigator.of(context).pop(k.sid),
-          child: Text(k.name),
+          child: Text(k.shortName),
         ),
       if (none != null)
         SimpleDialogOption(
@@ -160,7 +199,7 @@ Future<String?> showKidPicker(
   ),
 );
 
-/// Çocuk ekler; eklenen profil listede görünür.
+/// Kişi ekler; eklenen profil listede görünür.
 class KidAddRow extends ConsumerStatefulWidget {
   const KidAddRow({super.key, required this.host, this.narrow = false});
   final BalanceHost host;
@@ -178,9 +217,27 @@ class _KidAddRowState extends ConsumerState<KidAddRow>
   BalanceHost get host => widget.host;
 
   Future<void> _add() async {
-    final v = await showKidDialog(context);
+    final v = await showKidDialog(
+      context,
+      accounts: [
+        for (final a in ref.read(balanceProvider(host)).value ?? const [])
+          if (canLink(a) && !a.admin) a,
+      ],
+    );
     if (v == null || !mounted) return;
-    await change((api) => api.kid(null, v.name, v.age), person: v.name);
+    String? made;
+    await change(
+      person: v.name,
+      done: balanceL10n(context).personAdded,
+      (api) => addPerson(
+        api,
+        name: v.name,
+        age: v.age,
+        account: v.account,
+        made: made,
+        onMade: (sid) => made = sid,
+      ),
+    );
   }
 
   @override

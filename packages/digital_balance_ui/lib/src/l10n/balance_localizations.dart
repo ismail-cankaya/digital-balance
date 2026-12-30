@@ -713,7 +713,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceSharedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır'**
+  /// **'Bu hesabı başkaları da kullanıyor. Süre dolunca ekran kararır, parolayla açılır'**
   String get balanceSharedHint;
 
   /// No description provided for @balanceSharedParent.
@@ -917,7 +917,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceSharedAdminWarning.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuk bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.'**
+  /// **'Denetlenen kişi bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.'**
   String get balanceSharedAdminWarning;
 
   /// No description provided for @balanceChildOnly.
@@ -929,7 +929,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceChildOnlyHint.
   ///
   /// In tr, this message translates to:
-  /// **'Süre yalnız \"Kardeşime verdim\"e dokununca işler. Bilgisayarı verirken dokunmayı unutursanız sınırlar uygulanmaz'**
+  /// **'Süre yalnız bilgisayarı birine verdiğinizde işler. Verirken kişiyi seçmeyi unutursanız sınırlar uygulanmaz'**
   String get balanceChildOnlyHint;
 
   /// No description provided for @balanceDaysSame.
@@ -1025,13 +1025,13 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidsHint.
   ///
   /// In tr, this message translates to:
-  /// **'Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler'**
+  /// **'Çocuğunuz ya da denetlemek istediğiniz biri. Süresi ve sınırları kendine aittir'**
   String get balanceKidsHint;
 
   /// No description provided for @balanceKidAdd.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuk ekle'**
+  /// **'Kişi ekle'**
   String get balanceKidAdd;
 
   /// No description provided for @balanceKidEdit.
@@ -1043,7 +1043,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidName.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuğun adı'**
+  /// **'Adı'**
   String get balanceKidName;
 
   /// No description provided for @balanceKidAge.
@@ -1064,28 +1064,22 @@ abstract class BalanceLocalizations {
   /// **'{age} yaş'**
   String balanceKidAgeValue(String age);
 
-  /// No description provided for @balanceKidWho.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kim kullanıyor?'**
-  String get balanceKidWho;
-
   /// No description provided for @balanceKidOf.
   ///
   /// In tr, this message translates to:
-  /// **'{account} hesabını kullanan çocuk'**
+  /// **'{account} hesabını kim kullanıyor?'**
   String balanceKidOf(String account);
 
   /// No description provided for @balanceKidNone.
   ///
   /// In tr, this message translates to:
-  /// **'Çocuk değil'**
+  /// **'Hiçbiri'**
   String get balanceKidNone;
 
   /// No description provided for @balanceKidUser.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabı kullanan çocuk'**
+  /// **'Hesabı kullanan kişi'**
   String get balanceKidUser;
 
   /// No description provided for @balanceKidUserHint.
@@ -1103,7 +1097,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidLimitNote.
   ///
   /// In tr, this message translates to:
-  /// **'Sınır, bu çocuğun seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır'**
+  /// **'Sınır, bu kişinin seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır'**
   String get balanceKidLimitNote;
 
   /// No description provided for @balanceKidRemoveTitle.
@@ -1127,7 +1121,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @balanceKidRemoveBody.
   ///
   /// In tr, this message translates to:
-  /// **'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu çocuğun sınırları artık uygulanmaz'**
+  /// **'Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu kişinin sınırları artık uygulanmaz'**
   String get balanceKidRemoveBody;
 
   /// No description provided for @balancePreset.
@@ -2819,7 +2813,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @linkedHint.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabın kendi Profil sayfasından bağlanır'**
+  /// **'Kendi hesabı varsa seçin; iki hesapta geçen süre tek toplam olur'**
   String get linkedHint;
 
   /// No description provided for @giveWhere.
@@ -2984,82 +2978,118 @@ abstract class BalanceLocalizations {
   /// **'Başka süre ver'**
   String get quickGiveOther;
 
-  /// No description provided for @lendTitle.
+  /// No description provided for @supervised.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hesabı kardeşim de kullanıyor'**
-  String get lendTitle;
+  /// **'Denetlediklerim'**
+  String get supervised;
 
-  /// No description provided for @lendHint.
+  /// No description provided for @windowsAccounts.
   ///
   /// In tr, this message translates to:
-  /// **'Bilgisayarı ona verirken tek dokunuşla onun süresi ve kuralları geçer. Sizin süreniz sayılmaz'**
-  String get lendHint;
+  /// **'Windows hesapları'**
+  String get windowsAccounts;
 
-  /// No description provided for @lendAlone.
+  /// No description provided for @personAdded.
   ///
   /// In tr, this message translates to:
-  /// **'Verirken \"Kardeşime verdim\"e dokunun. Unutursanız sınır uygulanmaz'**
-  String get lendAlone;
+  /// **'eklendi'**
+  String get personAdded;
 
-  /// No description provided for @lendTotal.
+  /// No description provided for @personAccount.
   ///
   /// In tr, this message translates to:
-  /// **'{name} için süre tek toplam: {accounts} hesaplarında geçen süre birlikte sayılır'**
-  String lendTotal(String name, String accounts);
+  /// **'Kendi Windows hesabı (varsa)'**
+  String get personAccount;
+
+  /// No description provided for @personAccountHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'O hesaptaki sınırları bu kişiye taşınır. Bu bilgisayarı ona verdiğinizde de süre tek toplam olur.'**
+  String get personAccountHint;
+
+  /// No description provided for @personAccountOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: kendi Windows hesabı'**
+  String personAccountOf(String name);
+
+  /// No description provided for @balanceKidAgeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaş yalnız bu bilgisayarda ve eşleşmiş cihazlarınızda durur, internete gönderilmez. Önerilen süreler için kullanılır.'**
+  String get balanceKidAgeHint;
 
   /// No description provided for @lendWho.
   ///
   /// In tr, this message translates to:
-  /// **'Bu hesabı kim kullanıyor?'**
+  /// **'Bu bilgisayarı kime veriyorsun?'**
   String get lendWho;
 
-  /// No description provided for @lendWhoHint.
+  /// No description provided for @lendFirstHint.
   ///
   /// In tr, this message translates to:
-  /// **'Kendi hesabı da varsa onu seçin: süresi iki hesapta tek toplam olur, kuralları aynı kalır.'**
-  String get lendWhoHint;
+  /// **'Seçtiğiniz kişinin süresi ve kuralları geçer, sizin süreniz sayılmaz. İlk seferde parolanız bir kez sorulur.'**
+  String get lendFirstHint;
 
-  /// No description provided for @lendOwnAccount.
+  /// No description provided for @lendHint.
   ///
   /// In tr, this message translates to:
-  /// **'Kendi hesabıyla birlikte sayılır'**
-  String get lendOwnAccount;
+  /// **'Şu an siz kullanıyorsunuz, süreniz sayılmıyor. Verirken kişiyi seçmeyi unutursanız sınır uygulanmaz.'**
+  String get lendHint;
 
-  /// No description provided for @lendNew.
+  /// No description provided for @lendAccountHint.
   ///
   /// In tr, this message translates to:
-  /// **'Başka biri'**
-  String get lendNew;
+  /// **'Kendi hesabındaki sınırlar bu hesapta da geçer'**
+  String get lendAccountHint;
 
-  /// No description provided for @lendNewHint.
+  /// No description provided for @lendConfirm.
   ///
   /// In tr, this message translates to:
-  /// **'Bu bilgisayarda kendi hesabı yok'**
-  String get lendNewHint;
+  /// **'Devam et'**
+  String get lendConfirm;
 
-  /// No description provided for @lendDone.
+  /// No description provided for @lendOwnLimit.
   ///
   /// In tr, this message translates to:
-  /// **'kuruldu'**
-  String get lendDone;
+  /// **'{account} hesabının kendi sınırı var'**
+  String lendOwnLimit(String account);
 
-  /// No description provided for @lendGive.
+  /// No description provided for @lendOwnLimitBody.
   ///
   /// In tr, this message translates to:
-  /// **'Kardeşime verdim'**
-  String get lendGive;
+  /// **'Bundan sonra bu hesapta onun yerine verdiğiniz kişinin kuralları geçer; şimdi {name}. Siz kullanırken sınır uygulanmaz.'**
+  String lendOwnLimitBody(String name);
+
+  /// No description provided for @lendUsing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgisayar başkasında'**
+  String get lendUsing;
+
+  /// No description provided for @lendUsingBy.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kullanıyor'**
+  String lendUsingBy(String name);
+
+  /// No description provided for @lendUsingHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresi işliyor, kuralları geçerli. Geri almak parola ister'**
+  String get lendUsingHint;
 
   /// No description provided for @lendBack.
   ///
   /// In tr, this message translates to:
-  /// **'Geri aldım'**
+  /// **'Geri al'**
   String get lendBack;
 
   /// No description provided for @lendOn.
   ///
   /// In tr, this message translates to:
-  /// **'verildi'**
+  /// **'artık kullanıyor'**
   String get lendOn;
 
   /// No description provided for @lendOff.
@@ -3068,46 +3098,34 @@ abstract class BalanceLocalizations {
   /// **'geri alındı'**
   String get lendOff;
 
-  /// No description provided for @lendOnKid.
+  /// No description provided for @lendStopTitle.
   ///
   /// In tr, this message translates to:
-  /// **'{name} kullanıyor: onun süresi işliyor, kuralları geçerli. Geri almak parola ister'**
-  String lendOnKid(String name);
+  /// **'Bu hesabı başkasına veriyorum'**
+  String get lendStopTitle;
 
-  /// No description provided for @lendOnHint.
+  /// No description provided for @lendStopHint.
   ///
   /// In tr, this message translates to:
-  /// **'Süre işliyor, kurallar geçerli. Geri almak parola ister'**
-  String get lendOnHint;
-
-  /// No description provided for @lendOffKid.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız {name} için sınır uygulanmaz'**
-  String lendOffKid(String name);
-
-  /// No description provided for @lendOffHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız sınır uygulanmaz'**
-  String get lendOffHint;
+  /// **'Kapatırsanız hesap yalnız sizin olur'**
+  String get lendStopHint;
 
   /// No description provided for @lendStop.
   ///
   /// In tr, this message translates to:
-  /// **'Hesabı artık yalnız siz mi kullanıyorsunuz?'**
-  String get lendStop;
+  /// **'{account} hesabı artık verilmesin mi?'**
+  String lendStop(String account);
 
   /// No description provided for @lendStopBody.
   ///
   /// In tr, this message translates to:
-  /// **'Süreniz sayılmaz ve bu hesapta kardeşinin kuralları uygulanmaz. Onun kendi hesabındaki süresi ve kuralları kalır.'**
+  /// **'Denetlediğiniz kişilerin kuralları bu hesapta uygulanmaz. Profilleri, süreleri ve kendi hesapları kalır.'**
   String get lendStopBody;
 
   /// No description provided for @lendStopConfirm.
   ///
   /// In tr, this message translates to:
-  /// **'Yalnız ben'**
+  /// **'Kapat'**
   String get lendStopConfirm;
 }
 

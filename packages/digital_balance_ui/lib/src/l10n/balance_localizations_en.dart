@@ -380,7 +380,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceSharedHint =>
-      'Children use this account too. When time is up the screen goes black and opens with a password';
+      'Others use this account too. When time runs out the screen goes black and opens with the password';
 
   @override
   String get balanceSharedParent =>
@@ -500,14 +500,14 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceSharedAdminWarning =>
-      'While in this account the child counts as a Windows administrator and can stop the counter. The strongest option is a separate standard account for them.';
+      'While using this account, the person you supervise counts as a Windows administrator and can stop the timer. Giving them their own standard account is the safest option.';
 
   @override
   String get balanceChildOnly => 'Don\'t count my time';
 
   @override
   String get balanceChildOnlyHint =>
-      'Time only runs after you tap \"Handed it over\". If you forget to tap it when handing over the computer, no limits are applied';
+      'Time only runs when you hand the computer to someone. If you forget to pick the person, no limits are applied';
 
   @override
   String get balanceDaysSame => 'Same every day';
@@ -560,16 +560,16 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceKidsHint =>
-      'Each child\'s time, limits and usage are kept separately. They can use the same Windows account';
+      'Your child, or anyone you want to supervise. Their time and limits are their own';
 
   @override
-  String get balanceKidAdd => 'Add child';
+  String get balanceKidAdd => 'Add person';
 
   @override
   String get balanceKidEdit => 'Name and age';
 
   @override
-  String get balanceKidName => 'Child\'s name';
+  String get balanceKidName => 'Name';
 
   @override
   String get balanceKidAge => 'Age range (optional)';
@@ -583,18 +583,15 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   }
 
   @override
-  String get balanceKidWho => 'Who is using it?';
-
-  @override
   String balanceKidOf(String account) {
-    return 'Child using $account';
+    return 'Who uses $account?';
   }
 
   @override
-  String get balanceKidNone => 'Not a child';
+  String get balanceKidNone => 'No one';
 
   @override
-  String get balanceKidUser => 'Child using the account';
+  String get balanceKidUser => 'Person using the account';
 
   @override
   String balanceKidUserHint(String name) {
@@ -607,7 +604,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceKidLimitNote =>
-      'The limit is applied in the account where this child is selected. In a shared account, or if a parent password is set, the black screen opens with the password';
+      'The limit is applied in the account where this person is selected. In a shared account, or if a parent password is set, the black screen opens with the password';
 
   @override
   String get balanceKidRemoveTitle => 'Delete profile';
@@ -1627,7 +1624,8 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get linkedNone => 'Not selected';
 
   @override
-  String get linkedHint => 'Linked from the Profile page of that account';
+  String get linkedHint =>
+      'Pick their own account if they have one; time on both counts as one total';
 
   @override
   String giveWhere(String device) {
@@ -1721,77 +1719,94 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get quickGiveOther => 'Give another amount';
 
   @override
-  String get lendTitle => 'My sibling uses this account too';
+  String get supervised => 'People I supervise';
 
   @override
-  String get lendHint =>
-      'When you hand over the computer, one tap switches to their time and rules. Your own time isn\'t counted';
+  String get windowsAccounts => 'Windows accounts';
 
   @override
-  String get lendAlone =>
-      'Tap \"Handed it over\" when you give it. If you forget, no limits apply';
+  String get personAdded => 'added';
 
   @override
-  String lendTotal(String name, String accounts) {
-    return '$name has one total: time on $accounts is counted together';
+  String get personAccount => 'Their own Windows account (if any)';
+
+  @override
+  String get personAccountHint =>
+      'Limits on that account move to this person. When you hand them this computer, time counts as one total.';
+
+  @override
+  String personAccountOf(String name) {
+    return '$name: their own Windows account';
   }
 
   @override
-  String get lendWho => 'Who uses this account?';
+  String get balanceKidAgeHint =>
+      'The age stays on this computer and your paired devices and is never sent to the internet. It is used for suggested times.';
 
   @override
-  String get lendWhoHint =>
-      'If they also have their own account, pick it: time becomes one total for both and the rules stay the same.';
+  String get lendWho => 'Who are you giving this computer to?';
 
   @override
-  String get lendOwnAccount => 'Counted together with their own account';
+  String get lendFirstHint =>
+      'The person\'s time and rules apply, and your own time isn\'t counted. Your password is asked for once, the first time.';
 
   @override
-  String get lendNew => 'Someone else';
+  String get lendHint =>
+      'You are using it now and your time isn\'t counted. If you forget to pick the person when handing it over, no limits apply.';
 
   @override
-  String get lendNewHint => 'They have no account on this computer';
+  String get lendAccountHint =>
+      'The limits on their own account apply here too';
 
   @override
-  String get lendDone => 'set up';
+  String get lendConfirm => 'Continue';
 
   @override
-  String get lendGive => 'Handed it over';
+  String lendOwnLimit(String account) {
+    return '$account has its own limit';
+  }
 
   @override
-  String get lendBack => 'I have it back';
+  String lendOwnLimitBody(String name) {
+    return 'From now on, the rules of the person you hand it to apply on this account instead; now $name. No limits apply while you use it.';
+  }
 
   @override
-  String get lendOn => 'handed over';
+  String get lendUsing => 'Someone else has the computer';
+
+  @override
+  String lendUsingBy(String name) {
+    return '$name is using it';
+  }
+
+  @override
+  String get lendUsingHint =>
+      'Their time is running and their rules apply. Taking it back needs a password';
+
+  @override
+  String get lendBack => 'Take it back';
+
+  @override
+  String get lendOn => 'is using it now';
 
   @override
   String get lendOff => 'taken back';
 
   @override
-  String lendOnKid(String name) {
-    return '$name is using it: their time is running and their rules apply. Taking it back needs a password';
+  String get lendStopTitle => 'I hand this account to others';
+
+  @override
+  String get lendStopHint => 'Turn this off and the account is only yours';
+
+  @override
+  String lendStop(String account) {
+    return 'Stop handing over $account?';
   }
-
-  @override
-  String get lendOnHint =>
-      'Time is running and rules apply. Taking it back needs a password';
-
-  @override
-  String lendOffKid(String name) {
-    return 'You are using it now and your time isn\'t counted. Tap when you hand it over; if you forget, no limits apply for $name';
-  }
-
-  @override
-  String get lendOffHint =>
-      'You are using it now and your time isn\'t counted. Tap when you hand it over; if you forget, no limits apply';
-
-  @override
-  String get lendStop => 'Are you the only one using this account now?';
 
   @override
   String get lendStopBody =>
-      'Your time isn\'t counted and your sibling\'s rules no longer apply on this account. The time and rules on their own account stay.';
+      'The rules of the people you supervise won\'t apply on this account. Their profiles, time and own accounts stay.';
 
   @override
-  String get lendStopConfirm => 'Only me';
+  String get lendStopConfirm => 'Turn off';
 }

@@ -12,6 +12,7 @@ import 'child_page.dart';
 import 'frame.dart';
 import 'general_page.dart';
 import 'kids.dart';
+import 'lend.dart';
 import 'parent_password.dart';
 import 'person_page.dart';
 import 'requests.dart';
@@ -211,6 +212,8 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
     ];
     final days = balanceWeekTotal(ref, host, counted);
     return [
+      if (balanceLendable(list) case final a?)
+        LendCard(host: host, account: a, list: list),
       if (!host.local && list.any((a) => a.limited))
         host.askOffer(l10n.balanceAskOffer),
       if (counted.isNotEmpty)
@@ -245,7 +248,7 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
         SettingsGroup(
           children: [
             NavRow(
-              icon: Icons.child_care,
+              icon: Icons.person_outline,
               title: l10n.childTitle,
               subtitle: a.shortName,
               onTap: () => Navigator.of(context).push(
@@ -257,10 +260,31 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
     ];
   }
 
-  Widget _people(BalanceLocalizations l10n, BalanceList list) => SettingsGroup(
-    title: l10n.personList,
+  /// Denetlenenler (profiller ve kendi hesabıyla sınırlananlar), sonra öteki Windows hesapları.
+  Widget _people(BalanceLocalizations l10n, BalanceList list) {
+    final (watched, others) = balanceGroups(list);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (watched.isNotEmpty || list.kids != null)
+          _group(l10n, list, l10n.supervised, watched, [
+            if (list.kids != null) KidAddRow(host: host),
+          ]),
+        if (others.isNotEmpty) _group(l10n, list, l10n.windowsAccounts, others),
+      ],
+    );
+  }
+
+  Widget _group(
+    BalanceLocalizations l10n,
+    BalanceList list,
+    String title,
+    List<BalanceAccount> people, [
+    List<Widget> end = const [],
+  ]) => SettingsGroup(
+    title: title,
     children: [
-      for (final a in balancePeople(list))
+      for (final a in people)
         MergeSemantics(
           child: Semantics(
             button: true,
@@ -295,7 +319,7 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
             ),
           ),
         ),
-      if (list.kids != null) KidAddRow(host: host),
+      ...end,
     ],
   );
 
@@ -309,6 +333,14 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
       _sid = sid;
       _general = general;
     });
+    final (watched, others) = balanceGroups(list);
+    Widget side(BalanceAccount x) => _SideRow(
+      leading: _Avatar(x),
+      title: x.shortName,
+      subtitle: personState(l10n, list, x),
+      selected: x.sid == a?.sid,
+      onTap: () => pick(x.sid),
+    );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -317,7 +349,6 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              GroupTitle(l10n.personList),
               _SideRow(
                 leading: const Icon(Icons.groups_outlined),
                 title: l10n.personEveryone,
@@ -325,15 +356,14 @@ class _BalanceViewState extends ConsumerState<BalanceView> {
                 selected: a == null && !_general,
                 onTap: () => pick(''),
               ),
-              for (final x in balancePeople(list))
-                _SideRow(
-                  leading: _Avatar(x),
-                  title: x.shortName,
-                  subtitle: personState(l10n, list, x),
-                  selected: x.sid == a?.sid,
-                  onTap: () => pick(x.sid),
-                ),
+              const SizedBox(height: 12),
+              if (watched.isNotEmpty || list.kids != null)
+                GroupTitle(l10n.supervised),
+              ...watched.map(side),
               if (list.kids != null) KidAddRow(host: host, narrow: true),
+              const SizedBox(height: 12),
+              if (others.isNotEmpty) GroupTitle(l10n.windowsAccounts),
+              ...others.map(side),
               const SizedBox(height: 16),
               _SideRow(
                 leading: const Icon(Icons.tune),
