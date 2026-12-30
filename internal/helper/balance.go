@@ -77,7 +77,7 @@ func (n balanceNotice) text() (title, body string, show time.Duration) {
 	case "break":
 		return lang.T("Mola zamanı", "Time for a break"), fmt.Sprintf(lang.T("Uzun süredir ekran başındasınız. %d dakika ara verin.", "You have been at the screen for a long time. Take a break for %d min."), minutes), 30 * time.Second
 	case "breakSoon":
-		return lang.T("Mola yaklaşıyor", "Break coming up"), fmt.Sprintf(lang.T("%d saniye sonra ekran %d dakikalığına kararır; işinizi kaydedin.", "In %d seconds the screen goes black for %d min; save your work."), n.In, minutes), 30 * time.Second
+		return lang.T("Mola yaklaşıyor", "Break coming up"), fmt.Sprintf(lang.T("%d saniye sonra ekran %d dakikalığına kararır. İşinizi kaydedin.", "In %d seconds the screen goes black for %d min. Save your work."), n.In, minutes), 30 * time.Second
 	case "soon":
 		left := fmt.Sprintf(lang.T("%d dakika", "%d min"), minutes)
 		if n.Left <= 60 {
@@ -92,7 +92,7 @@ func (n balanceNotice) text() (title, body string, show time.Duration) {
 			if n.App != "" {
 				over = lang.T("Süre dolunca bu uygulama öndeyken", "When time is up and this app is in front,")
 			}
-			body += " " + over + " " + action.now + lang.T("; işinizi kaydedin.", "; save your work.")
+			body += " " + over + " " + action.now + lang.T(". İşinizi kaydedin.", ". Save your work.")
 		}
 		return lang.T("Süre azalıyor", "Time is running out"), body, 20 * time.Second
 	}
@@ -101,9 +101,9 @@ func (n balanceNotice) text() (title, body string, show time.Duration) {
 		title, body = lang.T("Kullanım saati doldu", "Allowed hours are over"), lang.T("Bilgisayar şu an kullanım saatleri dışında.", "It is outside the computer's allowed hours.")
 	}
 	if n.In > 0 {
-		f := lang.T(" %d saniye sonra %s; işinizi kaydedin.", " In %d seconds %s; save your work.")
+		f := lang.T(" %d saniye sonra %s. İşinizi kaydedin.", " In %d seconds %s. Save your work.")
 		if n.App != "" {
-			f = lang.T(" Uygulamayı kapatın; açık kalırsa %d saniye sonra %s.", " Close the app; if it stays open, in %d seconds %s.")
+			f = lang.T(" Uygulamayı kapatın, yoksa %d saniye sonra %s.", " Close the app, or in %d seconds %s.")
 		}
 		return title, body + fmt.Sprintf(f, n.In, action.later), time.Duration(n.In) * time.Second
 	}

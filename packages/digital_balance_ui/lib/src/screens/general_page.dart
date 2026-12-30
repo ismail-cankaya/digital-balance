@@ -60,7 +60,6 @@ class BalanceGeneral extends ConsumerWidget {
         NavRow(
           icon: Icons.category_outlined,
           title: l10n.categoryTitle,
-          subtitle: l10n.categoryNavHint,
           onTap: () => open((_) => CategoriesPage(host: host, bar: bar)),
         ),
       if (list.holidays case final days? when limited)

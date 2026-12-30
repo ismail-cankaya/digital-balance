@@ -985,7 +985,6 @@ class _PersonBodyState extends ConsumerState<PersonBody>
               else if (a.now != null)
                 ActionRow(
                   title: l10n.balanceNoHours,
-                  subtitle: l10n.balanceHoursHint,
                   label: l10n.balanceAdd,
                   disabledReason: _blocked,
                   onPressed: _when(_editHours),
@@ -1005,7 +1004,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
               if (a.breaks case final b?)
                 ActionRow(
                   title: l10n.breaksTitle,
-                  subtitle: balanceBreaksText(l10n, b) ?? l10n.breaksHint,
+                  subtitle: balanceBreaksText(l10n, b),
                   label: b.isOff ? l10n.breaksSet : l10n.balanceChange,
                   onPressed: _when(() async {
                     if (!await _ready() || !mounted) return;

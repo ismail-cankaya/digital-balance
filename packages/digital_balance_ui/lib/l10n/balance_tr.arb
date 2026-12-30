@@ -16,7 +16,7 @@
   "automationEveryDay": "Her gün",
   "automationWeekdays": "Hafta içi",
   "elevationAccountLabel": "Yönetici hesabının adı",
-  "balanceHint": "Oturum açık ve kilitsizken geçen süre sayılır. 5 dakika dokunulmaz ve ses çalmazsa sayaç durur.",
+  "balanceHint": "Bilgisayar açık ve kilitsizken süre işler. 5 dakika dokunulmaz ve ses çalmazsa durur.",
   "balanceUnsupported": "Bu bilgisayarda dijital denge kullanılamıyor.",
   "balanceMinutes": "{m} dk",
   "@balanceMinutes": {
@@ -85,7 +85,7 @@
     }
   },
   "balanceClockBehind": "Bilgisayarın saati geri alınmış",
-  "balanceClockBehindHint": "Sayaç {day} gününde bekliyor. Saat doğruysa günü düzeltin; sayılan süre kaybolmaz.",
+  "balanceClockBehindHint": "Sayaç {day} gününde bekliyor. Saat doğruysa günü düzeltin, süre kaybolmaz.",
   "@balanceClockBehindHint": {
     "placeholders": {
       "day": {
@@ -104,8 +104,8 @@
   },
   "balanceHoursLabel": "Saat",
   "balanceMinutesLabel": "Dakika",
-  "balanceAdminWarning": "Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Sınırın işe yaraması için hesabını standart hesaba çevirin.",
-  "balanceElevationNote": "Sınır varken Yönetici Modu yalnız bir Windows yönetici hesabının parolasıyla açılır: {admins}. Parolasını bildiğinizden emin olun.",
+  "balanceAdminWarning": "Bu kişi Windows yöneticisi olduğu için sayacı durdurabilir. Hesabını standart hesaba çevirin.",
+  "balanceElevationNote": "Sınır varken Yönetici Modu için şu hesaplardan birinin Windows parolası gerekir: {admins}. Parolayı bildiğinizden emin olun.",
   "@balanceElevationNote": {
     "placeholders": {
       "admins": {
@@ -139,7 +139,7 @@
   "balancePick": "Seç",
   "balanceSearchApp": "Uygulama ara",
   "balanceNoApps": "Uygulama bulunamadı",
-  "balanceAppLockHint": "Ekran yalnız bu uygulama öndeyken kilitlenir. Kilidi açan kişinin uygulamayı kapatmak için 60 saniyesi olur.",
+  "balanceAppLockHint": "Bu uygulama öne gelince ekran kilitlenir. Kilidi açan kişinin kapatmak için 60 saniyesi olur.",
   "balanceApplyAgain": "Bugün yeniden uygula",
   "balanceAppRemoveConfirm": "{name} hesabındaki {app} sınırı kaldırılsın mı?",
   "@balanceAppRemoveConfirm": {
@@ -154,8 +154,8 @@
   },
   "balanceActionDim": "Karart",
   "balanceActionSleep": "Uyut",
-  "balanceDimHint": "Bütün ekranlar kararır. Programlar kapanmaz; bilgisayar oradan kapatılabilir ya da hesap değiştirilebilir.",
-  "balanceAppDimHint": "Ekran yalnız bu uygulama öndeyken kararır. Başka uygulamaya geçilince açılır.",
+  "balanceDimHint": "Ekran kararır, açık programlar kapanmaz.",
+  "balanceAppDimHint": "Bu uygulama öndeyken ekran kararır, başka uygulamaya geçince açılır.",
   "balanceSleepHint": "Bilgisayar uyur. Uyandırılırsa 60 saniye sonra yeniden uyur.",
   "balanceAsking": "{name} ek süre istiyor",
   "@balanceAsking": {
@@ -258,7 +258,6 @@
   },
   "balanceHoursTitle": "Kullanım saatleri",
   "balanceNoHours": "Kullanım saati yok",
-  "balanceHoursHint": "Bilgisayar yalnız seçtiğiniz saatlerde kullanılır",
   "balanceHoursDialog": "{name}: kullanım saatleri",
   "@balanceHoursDialog": {
     "placeholders": {
@@ -267,7 +266,7 @@
       }
     }
   },
-  "balanceHoursNote": "Seçilen günlerde bilgisayar yalnız bu saatlerde kullanılır. Seçilmeyen gün serbesttir. Günlük sınır bu saatlerin içinde de geçerlidir.",
+  "balanceHoursNote": "Bilgisayar seçtiğiniz günlerde yalnız bu saatlerde kullanılır. Günlük süre yine geçerlidir.",
   "balanceHoursActionLabel": "Saat dolunca",
   "balanceHoursRemove": "Saatleri kaldır",
   "balanceHoursRemoveConfirm": "{name} için kullanım saatleri kaldırılsın mı?",
@@ -289,7 +288,7 @@
   "balanceExemptHint": "Bu uygulama öndeyken süre sayılmaz, sınır uygulanmaz",
   "balanceExemptRemove": "Çıkar",
   "balanceShared": "Ortak hesap",
-  "balanceSharedHint": "Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır",
+  "balanceSharedHint": "Bu hesabı çocuklar da kullanıyor. Süre dolunca ekran kararır, parolayla açılır.",
   "balanceSharedParent": "Süre dolunca ekran kararır, ebeveyn parolasıyla açılır",
   "balanceSharedAccount": "Süre dolunca ekran kararır, {account} hesabının Windows parolasıyla açılır",
   "@balanceSharedAccount": {
@@ -307,10 +306,10 @@
       }
     }
   },
-  "balanceShareBody": "Süre dolunca bütün ekranlar kararır ve parola sorulur. Parolayı yazınca ne kadar açık kalacağını seçersiniz. Parolayı bildiğinizden emin olmak için bir kez girin; saklanmaz.",
+  "balanceShareBody": "Süre dolunca ekran kararır ve parolanız sorulur. Parolanızı bildiğinizden emin olmak için bir kez girin, saklanmaz.",
   "balanceShareTurnOn": "Aç",
   "balanceShareFirst": "Önce ortak hesap yapın",
-  "balanceShareFirstBody": "{name} bu bilgisayarın tek yönetici hesabı. Sınır dolunca kilidi açacak başka hesap olmadığından sınır konamıyor.\n\nHesabı ortak yaparsanız süre dolunca ekran kararır ve parola sorar. Parolayı siz yazar, devam edersiniz.",
+  "balanceShareFirstBody": "{name} tek yönetici hesabı olduğu için sınır konamıyor.\n\nHesabı ortak yaparsanız sınır koyabilirsiniz. Süre dolunca ekran kararır, parolanızla açarsınız.",
   "@balanceShareFirstBody": {
     "placeholders": {
       "name": {
@@ -323,7 +322,7 @@
   "balanceParentTitle": "Ebeveyn parolası",
   "balanceParentNone": "Ebeveyn parolası yok",
   "balanceParentNoneHint": "Koyarsanız kararan ekran Windows parolası yerine bu parolayla açılır",
-  "balanceParentNoneAccount": "Kararan ekranı {account} hesabının Windows parolası açar. Ayrı bir parola koyabilirsiniz",
+  "balanceParentNoneAccount": "Kararan ekranı {account} hesabının Windows parolası açar. İsterseniz ayrı bir parola koyun.",
   "@balanceParentNoneAccount": {
     "placeholders": {
       "account": {
@@ -337,7 +336,7 @@
   "balanceParentRemove": "Ebeveyn parolasını kaldır",
   "balanceParentRemoveHint": "Ekranı yeniden Windows parolası açar",
   "balanceParentRemote": "Unutulursa yalnız telefondan sıfırlansın",
-  "balanceParentRemoteHint": "Windows parolasını öğrenen biri bu bilgisayardan ebeveyn parolasını değiştiremez. Telefonu da kaybederseniz parola sıfırlanamaz.",
+  "balanceParentRemoteHint": "Windows parolanızı bilen biri ebeveyn parolasını değiştiremez. Telefonunuzu da kaybederseniz parolayı sıfırlayamazsınız.",
   "balanceParentRemoteOn": "Sıfırlamayı telefonla sınırla",
   "balanceParentRemoteOff": "Bilgisayardan sıfırlamaya izin ver",
   "balanceParentSetTitle": "Ebeveyn parolası koy",
@@ -351,9 +350,9 @@
   "balanceParentForgotBody": "Bir Windows yönetici hesabıyla sıfırlanır. Eşleşmiş telefonlara haber verilir.",
   "balanceParentForgotRemote": "Unuttuysanız eşleşmiş telefondan sıfırlayın.",
   "balanceParentProof": "Bir Windows yönetici hesabının adını ve parolasını girin. Parola saklanmaz.",
-  "balanceSharedAdminWarning": "Çocuk bu hesaptayken Windows yöneticisi sayılır ve sayacı durdurabilir. En sağlamı ona ayrı bir standart hesap açmaktır.",
+  "balanceSharedAdminWarning": "Çocuk bu hesapta sayacı durdurabilir. Ona ayrı bir standart hesap açın.",
   "balanceChildOnly": "Benim sürem sayılmasın",
-  "balanceChildOnlyHint": "Süre yalnız \"Kardeşime verdim\"e dokununca işler. Bilgisayarı verirken dokunmayı unutursanız sınırlar uygulanmaz",
+  "balanceChildOnlyHint": "Süre yalnız \"Kardeşime verdim\"e dokununca işler. Dokunmayı unutursanız sınır uygulanmaz.",
   "balanceDaysSame": "Her gün aynı",
   "balanceDaysWeek": "Hafta içi ve hafta sonu",
   "balanceDaysEach": "Her güne ayrı",
@@ -362,11 +361,11 @@
   "balanceDayFree": "Sınır yok",
   "balanceDaysNone": "En az bir güne süre verin",
   "balanceSchoolNight": "Okul gecesi düzenini doldur",
-  "balanceSchoolNightHint": "Pazardan perşembeye 20:30'da, cuma ve cumartesi 22:00'de biter. Saatleri sonra değiştirebilirsiniz",
+  "balanceSchoolNightHint": "Okul akşamı 20:30'da, cuma ve cumartesi 22:00'de biter",
   "balanceHolidays": "Tatiller",
   "balanceHolidayAdd": "Tatil ekle",
   "balanceHolidayPick": "Tatilin ilk ve son günü",
-  "balanceHolidayHint": "Tatil günlerinde cumartesinin süresi ve saatleri geçer. Tatilden önceki gün cuma, okuldan önceki son gün pazar gibi sayılır. Bütün hesaplara uygulanır",
+  "balanceHolidayHint": "Tatilde cumartesinin süresi ve saatleri geçer. Bütün hesaplara uygulanır.",
   "balanceHolidayLong": "Bir tatil en çok {days} gün olabilir",
   "@balanceHolidayLong": {
     "placeholders": {
@@ -376,11 +375,11 @@
     }
   },
   "balanceHolidayOverlap": "Bu günler başka bir tatille çakışıyor",
-  "balanceKidsHint": "Her çocuğun süresi, sınırları ve kullanımı ayrı tutulur. Aynı Windows hesabını kullanabilirler",
+  "balanceKidsHint": "Her çocuğun süresi ayrı tutulur, aynı Windows hesabını kullansalar da",
   "balanceKidAdd": "Çocuk ekle",
   "balanceKidEdit": "Adı ve yaşı",
   "balanceKidName": "Çocuğun adı",
-  "balanceKidAge": "Yaş aralığı (isteğe bağlı)",
+  "balanceKidAge": "Yaş aralığı",
   "balanceKidNoAge": "Yaş aralığı seçilmedi",
   "balanceKidAgeValue": "{age} yaş",
   "@balanceKidAgeValue": {
@@ -410,7 +409,7 @@
     }
   },
   "balanceKidUserNone": "Seçilmedi. Hesabın kendi sınırları uygulanır",
-  "balanceKidLimitNote": "Sınır, bu çocuğun seçildiği hesapta uygulanır. Ortak hesapta ya da ebeveyn şifresi konduysa kararan ekran şifreyle açılır",
+  "balanceKidLimitNote": "Sınır, bu çocuğun seçildiği hesapta uygulanır.",
   "balanceKidRemoveTitle": "Profili sil",
   "balanceKidRemove": "Sil",
   "balanceKidRemoveConfirm": "{name} profili silinsin mi?",
@@ -421,9 +420,9 @@
       }
     }
   },
-  "balanceKidRemoveBody": "Sınırları ve kullanım kaydı da silinir. Bağlı hesapta bu çocuğun sınırları artık uygulanmaz",
+  "balanceKidRemoveBody": "Sınırları ve kullanım kaydı da silinir, geri alamazsınız.",
   "balancePreset": "Önerilen ayarlar",
-  "balancePresetHint": "Yaşına göre süre ve saat; sonra değiştirebilirsiniz",
+  "balancePresetHint": "Yaşına göre süre ve saat",
   "balancePresetShow": "Göster",
   "balancePresetApply": "Uygula",
   "balancePresetTitle": "{age} yaş için öneri",
@@ -450,7 +449,7 @@
       }
     }
   },
-  "balancePresetNote": "Bu bir başlangıç önerisidir, resmî kural değildir. Şimdiki günlük süre ve kullanım saatleri bunlarla değişir; uygulama sınırları kalır.",
+  "balancePresetNote": "Şimdiki günlük süre ve kullanım saatleri bunlarla değişir. Sonra istediğiniz gibi düzenleyebilirsiniz.",
   "childTitle": "Sürem ve kurallarım",
   "childNobody": "Bilgisayarda oturum açık değil",
   "childNoLimit": "Süre sınırı yok",
@@ -477,9 +476,9 @@
   "childThenLock": "ekran kilitlenir",
   "childThenDim": "ekran kararır",
   "childThenSleep": "bilgisayar uyur",
-  "childWhyHours": "Şimdi kullanım saati değil. Ekran bu yüzden kararabilir ya da kilitlenebilir.",
-  "childWhyLimit": "Bugünkü süre bitti. Ekran bu yüzden kararabilir ya da kilitlenebilir. Yarın yeniden başlar.",
-  "childWhyApp": "{app} için bugünkü süre bitti. Başka uygulamalar açık kalır.",
+  "childWhyHours": "Şimdi kullanım saati değil. Ekran kararabilir ya da kilitlenebilir.",
+  "childWhyLimit": "Bugünkü süre bitti, yarın yeniden başlar. Ekran kararabilir ya da kilitlenebilir.",
+  "childWhyApp": "{app} için bugünkü süre bitti. Başka uygulamaları kullanabilirsin.",
   "@childWhyApp": {
     "placeholders": {
       "app": {
@@ -489,11 +488,11 @@
   },
   "childSeen": "Ne görülüyor?",
   "childSeenApps": "Hangi uygulama ne kadar açık kaldı",
-  "childSeenAppsHint": "Uygulamanın adı ve süresi bu bilgisayarda 90 gün tutulur. Ebeveyn telefonundan gün gün ve haftalık özet olarak görebilir. İnternetteki bir sunucuya gönderilmez",
+  "childSeenAppsHint": "Uygulamanın adı ve süresi bu bilgisayarda 90 gün kalır. Ebeveynin telefonundan görebilir, internete gönderilmez.",
   "childSeenLog": "Süre ve kural değişiklikleri",
   "childSeenLogHint": "Sürenin dolması, ek süre isteği ve değişen kurallar 180 gün tutulur",
   "childSeenPhone": "Eşleşmiş telefonun yapabildikleri",
-  "childSeenPhoneHint": "Bilgisayarın ekranını, açık pencerelerini ve dosyalarını açabilir. Ekran izlenirken üstte bir yazı çıkar; ebeveyn ayardan gizlemeye izin verdiyse çıkmayabilir. Ekranı videoya da kaydedebilir; kaydederken yazı her zaman çıkar",
+  "childSeenPhoneHint": "Ekranı görüp kaydedebilir, pencereleri ve dosyaları açabilir. Kaydederken üstte hep bir yazı çıkar, izlerken ebeveynin yazıyı gizleyebilir.",
   "childUnseen": "Dijital dengenin kaydetmedikleri",
   "childUnseenHint": "Mesajların, yazdıkların, pencere başlıkları ve girdiğin sayfalar",
   "balancePrivate": "Öteki hesaplar",
@@ -508,7 +507,7 @@
       }
     }
   },
-  "protectHint": "Süre sınırı çocuğun bilgisayarı bozmadan aşamayacağı kadar sağlamdır, kırılmaz değildir. Aşağıdaki adımları siz uygularsınız; uygulama Windows ayarlarını değiştirmez.",
+  "protectHint": "Bu adımları siz yapın, uygulama Windows ayarlarını değiştirmez. Hiçbir sınır yüzde yüz aşılmaz değildir.",
   "protectDoors": "Açık kapılar",
   "protectNoDoors": "Bilinen açık kapı yok",
   "protectNoDoorsHint": "Hesaplar ve Windows izin ayarı denetlendi",
@@ -522,7 +521,7 @@
   },
   "protectDoorAdminHint": "Bu hesabı kullanan çocuk hizmeti durdurabilir. Hesabı standart yapın",
   "protectDoorUac": "Windows izni şifre sormuyor",
-  "protectDoorUacHint": "Yönetici penceresinde \"Evet\" demek yetiyor. Aşağıdaki adımla şifre sordurabilirsiniz",
+  "protectDoorUacHint": "Yönetici sorusuna \"Evet\" demek yetiyor. Aşağıdaki adımla parola sordurun.",
   "protectDoorUnlimited": "{account} hesabında sınır yok",
   "@protectDoorUnlimited": {
     "placeholders": {
@@ -531,22 +530,22 @@
       }
     }
   },
-  "protectDoorUnlimitedHint": "Çocuk bu hesabı açabiliyorsa sınır uygulanmaz. Sınır koyun ya da hesabın parolasını paylaşmayın",
+  "protectDoorUnlimitedHint": "Bu hesapta sınır yok. Sınır koyun ya da parolasını çocukla paylaşmayın.",
   "protectSteps": "Daha sağlam yapmak için",
-  "protectAccount": "Çocuğa ayrı standart hesap (en sağlamı)",
-  "protectAccountSteps": "1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi hesabınızda güçlü bir parola olsun; çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun ya da çocuğun profilini seçin.",
+  "protectAccount": "Çocuğa ayrı standart hesap açın",
+  "protectAccountSteps": "1. Windows Ayarlar → Hesaplar → Diğer kullanıcılar → Hesap ekle'yi açın.\n2. Hesap türü \"Standart kullanıcı\" kalsın.\n3. Kendi parolanızı çocukla paylaşmayın.\n4. Bu sayfaya dönüp yeni hesaba sınır koyun.",
   "protectUac": "Windows izni şifre sorsun",
-  "protectUacSteps": "Ortak hesapta önemlidir. Hesabınızın parolası yoksa önce parola koyun; yoksa bu adım işe yaramaz.\n1. Başlat'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.",
+  "protectUacSteps": "Hesabınızın parolası yoksa önce parola koyun.\n1. Başlat'a \"cmd\" yazın, \"Yönetici olarak çalıştır\"ı seçin.\n2. Şu satırı yapıştırın:\nreg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System /v ConsentPromptBehaviorAdmin /t REG_DWORD /d 1 /f\nGeri almak için sondaki 1 yerine 5 yazın.",
   "protectPhone": "Çocuğun telefonunu eşleştirmeyin",
-  "protectPhoneSteps": "Eşleşmiş telefon bu bilgisayarın herkesin kullanımını görür ve uzaktan yönetir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar'dan kaldırın. Kendi telefonunuzda ekran kilidi olsun.",
+  "protectPhoneSteps": "Eşleşmiş telefon bu bilgisayarı yönetebilir. Çocuğun telefonu eşleşmişse Ayarlar → Cihazlar'dan kaldırın, kendi telefonunuza ekran kilidi koyun.",
   "protectSafe": "Güvenli Mod ve başka sistemle açma",
-  "protectSafeSteps": "Güvenli Mod'da ya da USB'den açılan başka bir sistemde sınır büyük olasılıkla çalışmaz; denenmedi ve bildirimi de gelmez. Çocuk buraya Windows'un kurtarma menüsünden ulaşabilir.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi (ya da BitLocker) açık olsun ve kurtarma anahtarını kendinize saklayın.\n2. Bilgisayarın BIOS/UEFI ayarına parola koymak USB'den açmayı zorlaştırır. Parolayı unutmayın; kurtarması zordur.",
-  "protectAlerts": "Hizmet 3 dakikadan uzun kapalı kalırsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir. Bilgisayarın kapalı ya da uykuda olduğu süre sayılmaz.",
+  "protectSafeSteps": "Güvenli Mod'da ya da USB'den açılan bir sistemde sınır çalışmayabilir, haber de gelmez.\n1. Windows Ayarlar → Gizlilik ve güvenlik → Cihaz şifrelemesi'ni açın, kurtarma anahtarını saklayın.\n2. BIOS'a parola koyun. Bu parolayı unutmayın, sıfırlaması zordur.",
+  "protectAlerts": "Sınır 3 dakikadan uzun çalışmazsa ya da yeni bir Windows hesabı açılırsa telefonunuza bildirim gelir.",
   "quickTitle": "Telefondan hızlı işlemler",
   "quickFinger": "Parmak iziyle onayla",
-  "quickFingerHint": "Şimdi kilitle, devam et ve süre ver için şifre yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın",
+  "quickFingerHint": "Parola yerine bu telefonun parmak izi ya da ekran kilidi sorulur. Çocuğunuzun parmak izi bu telefonda kayıtlıysa açmayın.",
   "quickPauseShort": "Şimdi kilitle",
-  "quickPauseHint": "Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter",
+  "quickPauseHint": "Ekran hemen kararır, süre işlemez. Siz devam ettirince ya da gece yarısı biter.",
   "quickPaused": "Kilitli",
   "quickPausedHint": "Ekran kararık, süre işlemiyor",
   "quickResume": "Devam et",
@@ -578,7 +577,7 @@
   "quickConfirm": "Onayla",
   "quickUsePassword": "Şifre kullan",
   "balanceNowPaused": "Kilitli, süre sayılmıyor",
-  "gateHint": "{name} hesabında kapalı bir uygulama öne gelince ekran kararır; öteki uygulamaya geçince açılır. Web siteleri bundan etkilenmez.",
+  "gateHint": "{name} hesabında kapalı bir uygulama açılınca ekran kararır. Web siteleri bundan etkilenmez.",
   "@gateHint": {
     "placeholders": {
       "name": {
@@ -587,7 +586,7 @@
     }
   },
   "gateAllowOnly": "Yalnız izin verdiklerim açılır",
-  "gateAllowOnlyHint": "Listede olmayan uygulama açılmaz. Masaüstü, Dosya Gezgini, Ayarlar ve Windows'un kendi araçları açık kalır",
+  "gateAllowOnlyHint": "Yalnız listedeki uygulamalar açılır. Masaüstü, Dosya Gezgini ve Ayarlar hep açıktır.",
   "gateAllowed": "İzinli",
   "gateBlocked": "Engelli",
   "gateAddAllowed": "Uygulamaya izin ver",
@@ -611,7 +610,7 @@
   "gateOpen": "Bütün uygulamalar açılır",
   "gateOpenHint": "Yalnız engelledikleriniz kapalıdır",
   "gateNew": "Yeni uygulama izin ister",
-  "gateNewHint": "Şu an yüklü olanlar açılır. Sonradan gelen uygulama siz izin verince açılır; çocuk kararan ekrandan izin ister, istek telefonunuza gelir",
+  "gateNewHint": "Yüklü uygulamalar açılır, yenileri için çocuk izin ister. İstek telefonunuza gelir.",
   "gateSuggested": "Bu yaş için önerilir",
   "gateNewAsks": "Yeni uygulama izin ister",
   "gateAsking": "{name}, {app} için izin istiyor",
@@ -625,13 +624,12 @@
       }
     }
   },
-  "gateAskingHint": "İzin verirseniz açılır, vermezseniz engellilere girer",
+  "gateAskingHint": "İzin vermezseniz engellilere girer",
   "gateDeny": "Engelle",
   "childGateNew": "Yeni bir uygulama ebeveynin izin verince açılır",
   "childGateAsked": "İzin istendi, yanıt bekleniyor",
   "categoryTitle": "Uygulama kategorileri",
-  "categoryNavHint": "Oyun, video, sohbet, ders",
-  "categoryHint": "Kategoriye konan süre, o kategorideki bütün uygulamalarda ortaktır. Kategoriler tahmin edilir; yanlışsa uygulamaya dokunup düzeltin. Bütün hesaplar için geçerlidir. Tarayıcıda açılan oyun ve videolar tarayıcının süresine sayılır.",
+  "categoryHint": "Bu süreyi kategorideki uygulamalar birlikte kullanır. Yanlış kategorideki uygulamaya dokunup düzeltebilirsiniz.",
   "categoryGame": "Oyunlar",
   "categoryVideo": "Video",
   "categoryChat": "Sohbet",
@@ -653,7 +651,7 @@
       }
     }
   },
-  "homeworkNote": "Bu saatlerde yalnız kategorisi Ders olan uygulamalar, Dosya Gezgini ve Ayarlar açılır; kalanı kararır. Ödev için tarayıcı gerekiyorsa Uygulama kategorileri sayfasında tarayıcıyı Ders yapın.",
+  "homeworkNote": "Bu saatlerde yalnız Ders kategorisindeki uygulamalar açılır. Tarayıcı da gerekiyorsa kategorisini Ders yapın.",
   "homeworkRemove": "Ödev saatini kaldır",
   "homeworkOn": "Şu an ödev saati, bitiş {when}",
   "@homeworkOn": {
@@ -695,7 +693,7 @@
       }
     }
   },
-  "weekOffHint": "Bilgisayar açıkken Dijital denge hizmeti çalışmadı. O sıradaki kullanım bu özette yok",
+  "weekOffHint": "Bu sırada Dijital denge çalışmadı, kullanım kaydedilmedi",
   "weekDays": "Günler",
   "weekDayExtra": "{time} ek süre",
   "@weekDayExtra": {
@@ -716,7 +714,6 @@
   "weekCategories": "Kategoriler",
   "weekApps": "En çok kullanılanlar",
   "breaksTitle": "Mola ve göz dinlendirme",
-  "breaksHint": "Uzun süre ekran başında kalınca hatırlatma ya da zorunlu mola",
   "breaksSet": "Ayarla",
   "breaksDialog": "{name}: mola",
   "@breaksDialog": {
@@ -740,7 +737,7 @@
   },
   "breaksLength": "Mola ne kadar sürsün?",
   "breaksForce": "Zorunlu mola",
-  "breaksForceHint": "Mola boyunca ekran kararır; bir dakika önce haber verilir. Ebeveyn şifresi molayı bitirir. Kapalıysa yalnız hatırlatılır",
+  "breaksForceHint": "Mola boyunca ekran kararır, bir dakika önce haber verilir",
   "breaksForced": "{every} dakikada bir {length} dk zorunlu mola",
   "@breaksForced": {
     "placeholders": {
@@ -766,7 +763,7 @@
   "breaksEyesOn": "göz dinlendirme",
   "balanceNowRest": "Mola sürüyor",
   "taskTitle": "Görevler",
-  "taskHint": "Görev bitince kazanılan süre. Çocuk bilgisayarda “Bitirdim” der; süre siz onaylayınca o günün sınırına eklenir.",
+  "taskHint": "Çocuk \"Bitirdim\" der, siz onaylayınca bu süre o güne eklenir.",
   "taskCount": "{count} görev",
   "@taskCount": {
     "placeholders": {
@@ -805,7 +802,7 @@
   "taskName": "Görev",
   "taskMinutes": "Ne kadar süre kazandırsın?",
   "taskWhere": "Süre nereye eklensin?",
-  "taskNoLimit": "Önce günlük süre koyun; kazanılan süre ona eklenir",
+  "taskNoLimit": "Önce günlük süre koyun, kazanılan süre ona eklenir",
   "taskApproveTitle": "Yapıldı",
   "taskApprove": "Onayla",
   "taskNotYet": "Henüz yapılmadı",
@@ -848,21 +845,21 @@
       }
     }
   },
-  "allBalanceMissing": "Bilgisayarların bazılarından bilgi alınamadı; toplam eksik olabilir.",
-  "allBalanceSeparate": "Aynı adlı hesaplar toplanır. Her bilgisayarın sınırı ayrıdır: birinde süre dolunca ötekinde işlemeye devam eder. Toplamı sınırlamak için süreyi bilgisayarlar arasında bölün.",
+  "allBalanceMissing": "Bazı bilgisayarlardan bilgi alınamadı, toplam eksik olabilir.",
+  "allBalanceSeparate": "Her bilgisayarın süresi ayrıdır. Birinde süre dolunca ötekinde işlemeye devam eder.",
   "allBalanceNoReach": "Ulaşılamadı",
   "allBalanceLoading": "Bağlanılıyor…",
   "allBalanceNone": "Sınırı olan hesap yok",
   "allBalanceNoneHint": "Süre koymak için dokunun",
   "balanceSetupName": "Dijital denge",
   "setupAbsent": "Dijital denge bu bilgisayarda kurulu değil",
-  "setupAbsentHint": "Süre sınırlarını bu bilgisayarda uygular. Yalnız sınır konacak bilgisayara kurun.",
-  "setupWaiting": "Önceki sınırlar şu anda uygulanmıyor. Kurunca ayarlar, profiller ve süreler olduğu gibi taşınır.",
-  "setupStopped": "Dijital denge çalışmıyor; sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.",
-  "setupMismatch": "Dijital denge ile uygulamanın sürümleri uyuşmuyor; sınırlar uygulanmıyor. İkisini de güncelleyin.",
+  "setupAbsentHint": "Süre sınırı koyacağınız bilgisayara kurun.",
+  "setupWaiting": "Önceki sınırlar şu an çalışmıyor. Kurunca hepsi geri gelir.",
+  "setupStopped": "Dijital denge çalışmıyor, sınırlar uygulanmıyor. Bilgisayarı yeniden başlatın.",
+  "setupMismatch": "Sürümler uyuşmadığı için sınırlar uygulanmıyor. Dijital dengeyi ve uygulamayı güncelleyin.",
   "setupInstallTitle": "Dijital denge kurulsun mu?",
   "setupUpdateTitle": "Dijital denge güncellensin mi?",
-  "setupInstallBody": "Sürüm {version} GitHub'dan indirilir, doğrulanır ve kurulur. Windows yönetici onayı sorar.",
+  "setupInstallBody": "Sürüm {version} indirilip kurulur. Windows onayınızı ister.",
   "@setupInstallBody": {
     "placeholders": {
       "version": {
@@ -870,7 +867,7 @@
       }
     }
   },
-  "setupInstallEffect": "Kurmak yeni sınır koymaz; önceden konmuş sınırlar varsa yeniden uygulanır.",
+  "setupInstallEffect": "Önceden koyduğunuz sınırlar varsa yeniden çalışır.",
   "setupUpdateKeeps": "Sınırlar ve süreler kalır.",
   "setupInstall": "Kur",
   "setupUpdate": "Güncelle",
@@ -902,18 +899,18 @@
   "setupRemove": "Dijital dengeyi bu bilgisayardan kaldır",
   "setupRemoveHint": "Uygulama kurulu kalır",
   "setupRemoveTitle": "Dijital denge kaldırılsın mı?",
-  "setupRemoveBody": "Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir. Ebeveyn parolası kalır.",
+  "setupRemoveBody": "Bu bilgisayardaki sınırlar, profiller ve kullanım süreleri silinir, geri alamazsınız. Ebeveyn parolası kalır.",
   "setupRemoveYes": "Kaldır",
   "setupRemoveFailed": "Dijital denge kaldırılamadı",
-  "setupCancelled": "Onay verilmedi; bir şey değişmedi.",
-  "setupOffline": "İndirilemedi. İnternet bağlantısını denetleyin.",
+  "setupCancelled": "Onay verilmedi, bir şey değişmedi.",
+  "setupOffline": "İndirilemedi. İnternet bağlantınıza bakın.",
   "setupMissing": "Bu sürüm indirme sayfasında bulunamadı.",
-  "setupUntrusted": "İnen dosya beklenen dosya değil; kurulmadı.",
+  "setupUntrusted": "İndirilen dosya güvenlik kontrolünden geçmedi, kurulmadı.",
   "setupBusy": "Başka bir kurulum sürüyor.",
   "setupFailed": "Kurulamadı.",
   "phoneChildTitle": "Çocuk modu",
   "phoneChildHint": "Telefonu çocuğa verirken yalnız seçtiğiniz uygulamalar açılır",
-  "phoneChildIntro": "Açınca yalnız seçtiğiniz uygulamalar ve telefon (aramalar, acil arama) kullanılabilir. Çıkmak için parola gerekir.",
+  "phoneChildIntro": "Yalnız seçtiğiniz uygulamalar ve telefon kullanılabilir, acil arama hep açıktır. Çıkmak için parola gerekir.",
   "phoneChildNeedAccess": "Erişilebilirlik izni gerekiyor",
   "phoneChildAccessWhy": "Öndeki uygulamanın adını görüp izinli olmayanı kapatmak için",
   "phoneChildNeedPassword": "Önce çocuk modu parolası belirleyin",
@@ -928,21 +925,21 @@
     }
   },
   "phoneChildTime": "Süre",
-  "phoneChildTimeHint": "Yalnız ekran açıkken işler; bitince uygulamalar kapanır",
+  "phoneChildTimeHint": "Süre bitince uygulamalar kapanır",
   "phoneChildNoLimit": "Sınırsız",
   "phoneChildPassword": "Çocuk modu parolası",
-  "phoneChildPasswordSet": "Belirlendi; değiştirmek için dokunun",
+  "phoneChildPasswordSet": "Değiştirmek için dokunun",
   "phoneChildPasswordNone": "Belirlenmedi",
-  "phoneChildPasswordRule": "4–12 rakam. Telefonun ekran kilidinden farklı seçin.",
+  "phoneChildPasswordRule": "4 ile 12 arası rakam girin. Telefonun ekran kilidinden farklı olsun.",
   "phoneChildPasswordAgain": "Parola yeniden",
   "phoneChildPasswordMismatch": "Parolalar aynı değil",
   "phoneChildFinger": "Parmak iziyle de çıkılsın",
   "phoneChildFingerHint": "Telefonda çocuğun parmak izi kayıtlıysa açmayın",
   "phoneChildStart": "Çocuk modunu başlat",
-  "phoneChildLimits": "Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol'ün erişilebilirlik iznini kapatın. Bu yolu bilen bir çocuk da kullanabilir; mod kesin bir kilit değildir.",
+  "phoneChildLimits": "Parolayı unutursanız telefonu güvenli modda açıp Uzaktan Kontrol'ün erişilebilirlik iznini kapatın. Bunu bilen bir çocuk da çıkabilir.",
   "phoneChildGrant": "Ver",
   "phoneChildSearch": "Uygulama veya pencere ara",
-  "phoneChildError": "Beklenmeyen bir hata oluştu. Yeniden deneyin; sürerse uygulamayı yeniden başlatın.",
+  "phoneChildError": "Bir hata oluştu. Yeniden deneyin, düzelmezse uygulamayı yeniden başlatın.",
   "personEveryone": "Herkes",
   "personPick": "Kimin süresi?",
   "personPickHint": "{device} üzerindeki kişiler",
@@ -1024,7 +1021,6 @@
   "appsExempt": "Süreye sayılmayanlar",
   "appsGate": "Hangi uygulamalar açılır?",
   "earnedToday": "Bugün kazanılan süre",
-  "earnedHint": "Onaylanan görevlerden",
   "profilePerson": "Kişi",
   "profileAccount": "Windows hesabı",
   "linkedAccounts": "Kullandığı Windows hesabı",
@@ -1096,12 +1092,12 @@
   "personNone": "Yok",
   "quickGiveOther": "Başka süre ver",
   "lendTitle": "Bu hesabı kardeşim de kullanıyor",
-  "lendHint": "Bilgisayarı ona verirken tek dokunuşla onun süresi ve kuralları geçer. Sizin süreniz sayılmaz",
+  "lendHint": "Bilgisayarı ona verirken dokunun, onun süresi ve kuralları geçer. Sizin süreniz sayılmaz.",
   "lendAlone": "Verirken \"Kardeşime verdim\"e dokunun. Unutursanız sınır uygulanmaz",
-  "lendTotal": "{name} için süre tek toplam: {accounts} hesaplarında geçen süre birlikte sayılır",
+  "lendTotal": "{accounts} hesaplarındaki süre {name} için birlikte sayılır",
   "@lendTotal": {"placeholders": {"name": {"type": "String"}, "accounts": {"type": "String"}}},
   "lendWho": "Bu hesabı kim kullanıyor?",
-  "lendWhoHint": "Kendi hesabı da varsa onu seçin: süresi iki hesapta tek toplam olur, kuralları aynı kalır.",
+  "lendWhoHint": "Kendi hesabı da varsa onu seçin, süresi iki hesapta birlikte sayılır.",
   "lendOwnAccount": "Kendi hesabıyla birlikte sayılır",
   "lendNew": "Başka biri",
   "lendNewHint": "Bu bilgisayarda kendi hesabı yok",
@@ -1110,13 +1106,13 @@
   "lendBack": "Geri aldım",
   "lendOn": "verildi",
   "lendOff": "geri alındı",
-  "lendOnKid": "{name} kullanıyor: onun süresi işliyor, kuralları geçerli. Geri almak parola ister",
+  "lendOnKid": "{name} kullanıyor, onun süresi işliyor. Geri almak parola ister.",
   "@lendOnKid": {"placeholders": {"name": {"type": "String"}}},
   "lendOnHint": "Süre işliyor, kurallar geçerli. Geri almak parola ister",
-  "lendOffKid": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız {name} için sınır uygulanmaz",
+  "lendOffKid": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız {name} için sınır uygulanmaz.",
   "@lendOffKid": {"placeholders": {"name": {"type": "String"}}},
-  "lendOffHint": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunun; unutursanız sınır uygulanmaz",
+  "lendOffHint": "Şimdi siz kullanıyorsunuz, süreniz sayılmıyor. Verirken dokunmayı unutursanız sınır uygulanmaz.",
   "lendStop": "Hesabı artık yalnız siz mi kullanıyorsunuz?",
-  "lendStopBody": "Süreniz sayılmaz ve bu hesapta kardeşinin kuralları uygulanmaz. Onun kendi hesabındaki süresi ve kuralları kalır.",
+  "lendStopBody": "Süreniz sayılmaz ve bu hesapta kardeşinizin kuralları uygulanmaz. Kendi hesabındaki süresi ve kuralları kalır.",
   "lendStopConfirm": "Yalnız ben"
 }

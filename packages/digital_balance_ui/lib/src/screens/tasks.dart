@@ -153,7 +153,6 @@ class _TasksBodyState extends ConsumerState<TasksBody>
           children: [
             ValueRow(
               title: l10n.earnedToday,
-              subtitle: l10n.earnedHint,
               value: balanceTime(l10n, Duration(minutes: earned)),
             ),
           ],
