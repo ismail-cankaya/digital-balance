@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../widgets.dart';
 
@@ -16,7 +17,7 @@ Future<BalanceApp?> pickBalanceApp(
   BalanceHost host,
 ) {
   final n = ref.read(balanceProvider(host).notifier);
-  return showDialog<BalanceApp>(
+  return showBalanceDialog<BalanceApp>(
     context: context,
     builder: (_) => _AppPicker(host: host, load: n.apps),
   );

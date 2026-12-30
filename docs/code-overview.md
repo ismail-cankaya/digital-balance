@@ -33,5 +33,6 @@ Bilinen sınırlar: Windows yöneticisi olan kişi hizmeti durdurabilir. `sessio
 |---|---|
 | 1.1.1 | Süre, saat ve tarih silindirle seçilir (`wheel.dart`); `ChoiceButtons` yazılar sığmayınca liste olur, kelime bölünmez. Motor değişmedi |
 | 1.2.0 | Kişi sayfası: kalan süre, 15 dk ver, Şimdi kilitle ve dört ayar; kalanı **Diğer ayarlar**'da (`PersonSection.more`). "Bu hesabı kardeşim de kullanıyor" ve "Kardeşime verdim" (`lend.dart`) var olan ortak hesap, `childOnly` ve profil çağrılarını sırayla yapar. `BalanceView.top` ilk sayfanın üstüne cihaz seçimi koyar. Motor değişmedi |
+| 1.2.1 | Pencereler `showBalanceDialog` (`motion.dart`) ile açılır: telefonda alttan, geniş ekranda ortadan, 0,2 sn. Motor değişmedi |
 | 1.1.0 | Ekranlar cihaz → kişi → başlık düzeninde ([yer tablosu](screens-1.1.md)); ek süre bir güne kadar her dakika (`giveMax`) |
 | 1.0.0 | Uzaktan kontrol 6.4.3'ten ayrıldı |

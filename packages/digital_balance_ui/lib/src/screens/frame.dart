@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../widgets.dart';
 
@@ -140,7 +141,7 @@ Future<T?> showBalanceSheet<T>(
       builder: body,
     );
   }
-  return showDialog<T>(
+  return showBalanceDialog<T>(
     context: context,
     builder: (context) => Dialog(
       child: ConstrainedBox(

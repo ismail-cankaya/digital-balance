@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../text.dart';
 import '../widgets.dart';
 import 'frame.dart';
@@ -59,7 +60,7 @@ String kidAgeText(BalanceLocalizations l10n, String age) =>
 Future<({String name, String age})?> showKidDialog(
   BuildContext context, [
   BalanceAccount? kid,
-]) => showDialog(context: context, builder: (_) => _KidDialog(kid));
+]) => showBalanceDialog(context: context, builder: (_) => _KidDialog(kid));
 
 class _KidDialog extends StatefulWidget {
   const _KidDialog(this.kid);
@@ -141,7 +142,7 @@ Future<String?> showKidPicker(
   List<BalanceAccount> kids, {
   required String title,
   String? none,
-}) => showDialog(
+}) => showBalanceDialog(
   context: context,
   builder: (context) => SimpleDialog(
     title: Text(title),

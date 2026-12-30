@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../host.dart';
 import '../l10n.dart';
 import '../model.dart';
+import '../motion.dart';
 import '../state.dart';
 import '../text.dart';
 import '../wheel.dart';
@@ -298,7 +299,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     final l10n = balanceL10n(context);
     final p = _parent;
     final ok = p == null
-        ? await showDialog<bool>(
+        ? await showBalanceDialog<bool>(
             context: context,
             builder: (context) => AlertDialog(
               title: Text(l10n.balanceNoLimit),
@@ -355,7 +356,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     final rule = app == null
         ? a.limit
         : a.appRules.where((r) => r.app!.id == app.id).firstOrNull;
-    final picked = await showDialog<_LimitChoice>(
+    final picked = await showBalanceDialog<_LimitChoice>(
       context: context,
       builder: (_) => _LimitDialog(
         account: a,
@@ -377,7 +378,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
   Future<void> _editHours() async {
     if (!await _ready() || !mounted) return;
     final a = _latest;
-    final picked = await showDialog<_LimitChoice>(
+    final picked = await showBalanceDialog<_LimitChoice>(
       context: context,
       builder: (_) => _HoursDialog(
         account: a,
@@ -392,7 +393,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
     if (!await _ready() || !mounted) return;
     final a = _latest;
     final h = a.homework!;
-    final picked = await showDialog<_LimitChoice>(
+    final picked = await showBalanceDialog<_LimitChoice>(
       context: context,
       builder: (_) =>
           _HoursDialog(account: a, note: _note(a), canAsk: false, homework: h),
