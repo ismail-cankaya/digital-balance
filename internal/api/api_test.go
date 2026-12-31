@@ -244,6 +244,10 @@ func TestVectors(t *testing.T) {
 			if m["sites"] != true { // 1.7
 				t.Errorf("%d %s sites yok", i, x.Method)
 			}
+			if m["hoursMax"] != float64(balance.MaxWindows) { // 1.8
+				t.Errorf("%d %s hoursMax %v", i, x.Method, m["hoursMax"])
+			}
+			delete(m, "hoursMax")
 			delete(m, "sites")
 			delete(m, "giveMax")
 			delete(m, "adopt")

@@ -60,6 +60,25 @@ func TestEvaluateHours(t *testing.T) {
 	if v := EvaluateHours(Rule{Hours: two}, "x", at(16, 3, 0), none); !v.Over || !v.Until.Equal(at(16, 22, 0)) {
 		t.Errorf("gece dilimi bitti %+v", v)
 	}
+	// Kapalı gün: cuma 22:00 – 02:00 cumartesiye sarkar, sonra pazar gece yarısına dek kapalıdır.
+	shut := []Window{{days(5), 22 * 60, 2 * 60}, ClosedOn(days(6))}
+	for _, c := range []struct {
+		now   time.Time
+		over  bool
+		until time.Time
+	}{{at(16, 1, 0), false, at(16, 2, 0)}, {at(16, 2, 0), true, at(17, 0, 0)}, {at(16, 23, 59), true, at(17, 0, 0)}, {at(17, 0, 0), false, at(22, 0, 0)}} {
+		if v := EvaluateHours(Rule{Hours: shut}, "x", c.now, none); v.Over != c.over || !v.Until.Equal(c.until) || v.FreeDay != (c.now.Day() == 17) {
+			t.Errorf("kapalı gün %v %+v", c.now, v)
+		}
+	}
+	if v := EvaluateHours(Rule{Hours: shut}, "x", at(16, 12, 0), at(16, 12, 30)); v.Over || v.Remaining != 30*time.Minute {
+		t.Errorf("kapalı günde ek süre %+v", v)
+	}
+	// Uzun tatilde her gün cumartesidir: ne zaman açılacağı söylenmez.
+	long := calendar{{First: "2027-01-01", Last: "2027-02-28"}}
+	if v := EvaluateHours(Rule{Hours: shut, cal: long}, "x", at(12, 12, 0), none); !v.Over || !v.Until.IsZero() {
+		t.Errorf("tatilde kapalı %+v", v)
+	}
 	// Bütün gün serbest olan iki dilimin sonu yoktur.
 	full := []Window{{allDays, 0, 12 * 60}, {allDays, 12 * 60, 0}}
 	if v := EvaluateHours(Rule{Hours: full}, "x", at(10, 5, 0), none); !v.Endless || v.Over {
@@ -438,7 +457,8 @@ func TestExemptDoesNotResetGrace(t *testing.T) {
 
 func TestSaveHoursAndDays(t *testing.T) {
 	r := newRig(t)
-	for _, w := range [][]Window{nil, {{0, 60, 120}}, {{allDays, 60, 60}}, {{allDays, -1, 60}}, {{allDays, 60, dayMinutes}}, make([]Window, maxWindows+1)} {
+	for _, w := range [][]Window{nil, {{0, 60, 120}}, {{allDays, 60, 60}}, {{allDays, -1, 60}}, {{allDays, 60, dayMinutes}}, make([]Window, MaxWindows+1),
+		{ClosedOn(allDays)}, {ClosedOn(0)}, {ClosedOn(days(1)), {allDays, 60, 120}}, {{allDays, closedMark, 60}}} {
 		if err := r.SaveHours(kid, w, ActionLock); err == nil {
 			t.Errorf("%v kabul edildi", w)
 		}

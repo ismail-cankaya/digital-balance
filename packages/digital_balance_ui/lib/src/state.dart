@@ -255,7 +255,7 @@ bool balanceCanAsk(BalanceRule r) =>
     !r.off &&
     !r.exempt &&
     !r.asking &&
-    !(r.isHours && r.until == null);
+    !(r.isHours && r.until == null && !r.over);
 
 /// Tepside gösterilen, menüden ek süre istenen sınır.
 BalanceRule? balanceTrayRule(List<BalanceAccount>? accounts) {

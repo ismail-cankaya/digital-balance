@@ -59,6 +59,14 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 6. Ödev saatinde eba.gov.tr açık kalmalı.
 7. Varsa Firefox, Brave ve Opera ile deneyin.
 
+## Kullanım saatleri (1.8)
+
+1. Haftaya farklı saatler koyun, birini başka günlere kopyalayın, kaydedip yeniden açın: aynı görünmeli.
+2. Bugünü **Kapalı** yapın: ekran kararmalı ve bir sonraki açılış yazmalı.
+3. Kapalı günde 15 dakika verin: ekran açılmalı, süre bitince yeniden kararmalı.
+4. Dünü 22:00–02:00, bugünü **Kapalı** yapın: gece 02:00'ye kadar açık kalmalı.
+5. Eski bir uygulamadan saatleri değiştirin: kapalı gün kapalı kalmalı.
+
 ## Telefon: günlük süre
 
 1. Telefonda anahtarı açın, bilgisayardan 6 dakika koyun. 5 dakika ve 1 dakika kala haber gelmeli, sonra ekran kapanmalı.

@@ -111,7 +111,7 @@ func (r Rule) matches(a *App) bool {
 
 func (r Rule) valid() bool {
 	if r.hours() {
-		return r.whole() && len(r.Hours) <= maxWindows && !slices.ContainsFunc(r.Hours, func(w Window) bool { return !w.valid() }) &&
+		return r.whole() && validHours(r.Hours) &&
 			actionRank(r.Action) >= 0
 	}
 	return (r.whole() || r.App.valid()) && r.Minutes >= 1 && r.Minutes <= MaxMinutes &&

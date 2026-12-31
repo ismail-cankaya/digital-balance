@@ -53,7 +53,7 @@ func (s *Service) fail(method string, err error) *contract.Error {
 	case errors.Is(err, balance.ErrTooMany) && method == "balance.holidays":
 		return newErr(contract.CodeConflict, "En çok 20 tatil konabilir")
 	case errors.Is(err, balance.ErrInvalid) && (method == "balance.hours" || method == "balance.homework"):
-		return newErr(contract.CodeInvalid, "windows 1-20 dilim, days 1-7, from ve to farklı HH:MM olmalı")
+		return newErr(contract.CodeInvalid, "windows 1-60 dilim, days 1-7, from ve to farklı HH:MM olmalı")
 	case errors.Is(err, balance.ErrInvalid) && method == "balance.taskSave":
 		return newErr(contract.CodeInvalid, "name 1-60 karakter, minutes 5-120 olmalı")
 	case errors.Is(err, balance.ErrTooMany) && method == "balance.taskSave":

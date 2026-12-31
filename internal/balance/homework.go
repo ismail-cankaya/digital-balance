@@ -43,7 +43,7 @@ func (a *account) distracts(front *App, awake time.Duration) bool {
 
 // SetHomework ödev saatlerini değiştirir; boş liste kaldırır.
 func (e *Engine) SetHomework(sid string, windows []Window) error {
-	if len(windows) > maxWindows || slices.ContainsFunc(windows, func(w Window) bool { return !w.valid() }) {
+	if len(windows) > MaxWindows || slices.ContainsFunc(windows, func(w Window) bool { return !w.valid() }) {
 		return ErrInvalid
 	}
 	return e.changeGate(sid, func(a *account, list []Account) error {

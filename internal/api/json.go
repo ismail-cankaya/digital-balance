@@ -35,9 +35,36 @@ func windowsOf(list []hourWindow) []balance.Window {
 func windowsJSON(ws []balance.Window) []hourWindow {
 	list := []hourWindow{}
 	for _, w := range ws {
+		if w.Closed() { // hours.closed
+			continue
+		}
 		list = append(list, hourWindow{w.Days.List(), clockText(w.From), clockText(w.To)})
 	}
 	return list
+}
+
+// withClosed kapalı günleri saatlere ekler; geçersizse nil. closed gelmediyse (1.7 ve öncesinin
+// uygulaması) kapalı günlerden saat almayanlar kapalı kalır.
+func withClosed(list []balance.Window, closed *[]int, now balance.Days) []balance.Window {
+	if list == nil {
+		return nil
+	}
+	d := now
+	if closed != nil {
+		x, ok := balance.DaysOf(*closed)
+		if !ok {
+			return nil
+		}
+		d = x
+	} else {
+		for _, w := range list {
+			d &^= w.Days
+		}
+	}
+	if d == 0 {
+		return list
+	}
+	return append(list, balance.ClosedOn(d))
 }
 
 func usesJSON(list []balance.AppUse) []map[string]any {
@@ -149,6 +176,9 @@ func stateJSON(list []balance.AccountState) map[string]any {
 		if a.Hours != nil { // rules içinde değil: eski uygulama onu günlük sınır sanardı
 			h := ruleJSON(*a.Hours)
 			h["windows"] = windowsJSON(a.Hours.Hours)
+			if d := balance.ClosedDays(a.Hours.Hours); d > 0 { // ayrı alan: eski uygulama onu saat sanardı
+				h["closed"] = d.List()
+			}
 			x["hours"] = h
 		}
 		if a.Kid {

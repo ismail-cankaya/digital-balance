@@ -52,7 +52,11 @@ func randomRun(t *testing.T, seed uint64) {
 	var log []string
 	do := func(name string, err error) { log = append(log, fmt.Sprintf("%s: %v", name, err)) }
 	windows := func() []Window {
-		return []Window{{Days: Days(1 + pick(127)), From: pick(24) * 60, To: pick(24)*60 + 30}}
+		w := Window{Days: Days(1 + pick(127)), From: pick(24) * 60, To: pick(24)*60 + 30}
+		if shut := Days(pick(128)) &^ w.Days; shut > 0 && pick(3) == 0 {
+			return []Window{w, ClosedOn(shut)}
+		}
+		return []Window{w}
 	}
 	for step := range 120 {
 		sid := who[pick(2)]

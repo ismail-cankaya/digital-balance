@@ -29,7 +29,7 @@ class HourSpan {
   String toString() => '$from-$to';
 }
 
-/// Haftanın düzenlenen saatleri. Bir günün listesi null ise o gün serbesttir.
+/// Haftanın düzenlenen saatleri. Bir günün listesi null ise o gün serbest, boşsa kapalıdır.
 @immutable
 class WeekHours {
   const WeekHours._(this._days);
@@ -38,9 +38,15 @@ class WeekHours {
   WeekHours.free() : this._(List.filled(7, null));
 
   /// Bilgisayardaki aralıklar; aynı güne düşen ve kesişenler birleşir.
-  factory WeekHours.of(List<BalanceWindow> windows) {
+  factory WeekHours.of(
+    List<BalanceWindow> windows, {
+    List<int> closed = const [],
+  }) {
     var w = WeekHours.free();
     final days = List<List<HourSpan>?>.filled(7, null);
+    for (final d in closed) {
+      if (d >= 1 && d <= 7) days[d - 1] = [];
+    }
     for (final x in windows) {
       final span = HourSpan.clock(_minute(x.from), _minute(x.to));
       if (span == null) continue;
@@ -78,6 +84,12 @@ class WeekHours {
   }
 
   bool get isFree => _days.every((d) => d == null);
+
+  /// Bütün gün kapalı günler.
+  List<int> get closed => [
+    for (var d = 1; d <= 7; d++)
+      if (on(d)?.isEmpty ?? false) d,
+  ];
 
   /// [day] gününü değiştirir. Kesişen ya da uç uca gelen aralıklar birleşir, bütün günü kaplayan
   /// gün serbest olur.

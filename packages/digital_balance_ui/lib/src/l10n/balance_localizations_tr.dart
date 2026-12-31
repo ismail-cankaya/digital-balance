@@ -2030,4 +2030,21 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String hoursTooMany(int n) {
     return 'En çok $n farklı saat aralığı kaydedilebilir.';
   }
+
+  @override
+  String get hoursClosed => 'Kapalı';
+
+  @override
+  String get hoursClosedNote => 'Bu gün bilgisayar kullanılmaz.';
+
+  @override
+  String get hoursClosedNow => 'Kullanım saati dışında';
+
+  @override
+  String get hoursAllClosed => 'En az bir gün açık olmalı.';
+
+  @override
+  String hoursClosedDays(String days) {
+    return '$days kapalı';
+  }
 }

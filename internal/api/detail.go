@@ -70,7 +70,11 @@ func (s *Service) detail(method string, raw json.RawMessage) string {
 		}
 		switch method {
 		case "balance.hours":
-			return fmt.Sprintf("%s: kullanım saati %s, %s", who, hoursDetail(p.Windows), actionName(p.Action))
+			hours := hoursDetail(p.Windows)
+			if p.Closed != nil && len(*p.Closed) > 0 {
+				hours = strings.Trim(fmt.Sprintf("%s, kapalı gün %.20s", hours, strings.Trim(strings.ReplaceAll(fmt.Sprint(*p.Closed), " ", "-"), "[]")), ", ")
+			}
+			return fmt.Sprintf("%s: kullanım saati %s, %s", who, hours, actionName(p.Action))
 		case "balance.taskSave":
 			return fmt.Sprintf("%s: görev %.60s, %d dk", a.Name, p.Name, p.Minutes)
 		case "balance.taskRemove", "balance.taskAnswer":

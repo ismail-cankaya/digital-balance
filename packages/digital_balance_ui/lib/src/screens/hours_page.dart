@@ -23,6 +23,7 @@ class WeekHoursPage extends StatefulWidget {
     this.bar,
     this.max = 20,
     this.school = false,
+    this.closes = false,
     this.extra,
     this.extraChanged,
   });
@@ -39,6 +40,9 @@ class WeekHoursPage extends StatefulWidget {
 
   /// Hazır okul düzeni sunulur.
   final bool school;
+
+  /// Bir gün bütünüyle kapatılabilir.
+  final bool closes;
 
   /// true: kaydedildi, sayfa kapanır.
   final Future<bool> Function(WeekHours hours) save;
@@ -115,6 +119,7 @@ class _WeekHoursPageState extends State<WeekHoursPage> {
         hours: _hours,
         day: day,
         fresh: widget.fresh,
+        closes: widget.closes,
       ),
     ),
   );
@@ -123,7 +128,11 @@ class _WeekHoursPageState extends State<WeekHoursPage> {
   Widget build(BuildContext context) {
     final l10n = balanceL10n(context);
     final hours = _hours.value;
-    final tooMany = hours.windows.length > widget.max;
+    final error = hours.windows.length > widget.max
+        ? l10n.hoursTooMany(widget.max)
+        : hours.closed.length == 7
+        ? l10n.hoursAllClosed
+        : null;
     return PopScope(
       canPop: _leaving || !_changed && !_busy,
       onPopInvokedWithResult: (done, _) {
@@ -135,9 +144,9 @@ class _WeekHoursPageState extends State<WeekHoursPage> {
         bar: widget.bar,
         bottom: _changed || _busy
             ? _SaveBar(
-                error: tooMany ? l10n.hoursTooMany(widget.max) : null,
+                error: error,
                 onBack: _busy ? null : _leave,
-                onSave: _busy || tooMany ? null : _save,
+                onSave: _busy || error != null ? null : _save,
               )
             : null,
         child: Column(
@@ -329,6 +338,7 @@ class _DayRow extends StatelessWidget {
         ? l10n.hoursFree
         : [
             if (tail > 0) l10n.hoursTail(minuteText(tail)),
+            if (spans.isEmpty) l10n.hoursClosed,
             for (final s in spans) _spanText(s),
           ].join(', ');
     return MergeSemantics(
@@ -446,6 +456,8 @@ class _BarPainter extends CustomPainter {
       old.track != track || old.parts.toString() != parts.toString();
 }
 
+enum _Mode { timed, free, closed }
+
 /// Bir günün aralıkları.
 class _DayPage extends StatefulWidget {
   const _DayPage({
@@ -454,9 +466,11 @@ class _DayPage extends StatefulWidget {
     required this.hours,
     required this.day,
     required this.fresh,
+    required this.closes,
   });
   final BalanceHost host;
   final BalanceBar? bar;
+  final bool closes;
   final ValueNotifier<WeekHours> hours;
   final int day;
   final HourSpan fresh;
@@ -466,7 +480,7 @@ class _DayPage extends StatefulWidget {
 }
 
 class _DayPageState extends State<_DayPage> {
-  /// Serbest yapılan günün saatleri; yeniden Saatli seçilince geri gelir.
+  /// Serbest ya da kapalı yapılan günün saatleri; yeniden Saatli seçilince geri gelir.
   List<HourSpan>? _before;
 
   WeekHours get _hours => widget.hours.value;
@@ -475,13 +489,13 @@ class _DayPageState extends State<_DayPage> {
   void _set(List<HourSpan>? spans) =>
       widget.hours.value = _hours.put(widget.day, spans);
 
-  void _mode(bool timed) {
-    if (timed) {
-      _set(_before ?? [widget.fresh]);
-    } else {
-      _before = _spans;
-      _set(null);
-    }
+  void _mode(_Mode m) {
+    if (_spans case final s? when s.isNotEmpty) _before = s;
+    _set(switch (m) {
+      _Mode.timed => _before ?? [widget.fresh],
+      _Mode.free => null,
+      _Mode.closed => const [],
+    });
   }
 
   /// Yeni aralık son aralıktan bir saat sonra başlar, gün biterse boş yere konur.
@@ -537,22 +551,32 @@ class _DayPageState extends State<_DayPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ChoiceButtons<bool>(
-                options: {true: l10n.hoursTimed, false: l10n.hoursFree},
-                value: spans != null,
+              ChoiceButtons<_Mode>(
+                options: {
+                  _Mode.timed: l10n.hoursTimed,
+                  _Mode.free: l10n.hoursFree,
+                  if (widget.closes) _Mode.closed: l10n.hoursClosed,
+                },
+                value: spans == null
+                    ? _Mode.free
+                    : spans.isEmpty
+                    ? _Mode.closed
+                    : _Mode.timed,
                 onChanged: _mode,
               ),
               const SizedBox(height: 20),
               _DayBar(hours, widget.day),
               const SizedBox(height: 16),
+              if (tail > 0)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(l10n.hoursTailNote(minuteText(tail))),
+                ),
               if (spans == null)
                 Text(l10n.hoursFreeNote)
+              else if (spans.isEmpty)
+                Text(l10n.hoursClosedNote)
               else ...[
-                if (tail > 0)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Text(l10n.hoursTailNote(minuteText(tail))),
-                  ),
                 SettingsGroup(
                   children: [
                     for (final s in spans)
@@ -562,7 +586,7 @@ class _DayPageState extends State<_DayPage> {
                             ? Text(l10n.balanceOvernight)
                             : null,
                         onTap: () => _edit(s),
-                        trailing: spans.length == 1
+                        trailing: spans.length == 1 && !widget.closes
                             ? null
                             : IconButton(
                                 icon: const Icon(Icons.delete_outline),

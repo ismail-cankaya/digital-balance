@@ -2053,4 +2053,21 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String hoursTooMany(int n) {
     return 'You can save up to $n different time ranges.';
   }
+
+  @override
+  String get hoursClosed => 'Closed';
+
+  @override
+  String get hoursClosedNote => 'The computer can\'t be used on this day.';
+
+  @override
+  String get hoursClosedNow => 'Outside usage hours';
+
+  @override
+  String get hoursAllClosed => 'At least one day must be open.';
+
+  @override
+  String hoursClosedDays(String days) {
+    return '$days closed';
+  }
 }

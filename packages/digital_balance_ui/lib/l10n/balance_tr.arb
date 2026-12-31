@@ -1238,5 +1238,17 @@
         "type": "int"
       }
     }
+  },
+  "hoursClosed": "Kapalı",
+  "hoursClosedNote": "Bu gün bilgisayar kullanılmaz.",
+  "hoursClosedNow": "Kullanım saati dışında",
+  "hoursAllClosed": "En az bir gün açık olmalı.",
+  "hoursClosedDays": "{days} kapalı",
+  "@hoursClosedDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
   }
 }

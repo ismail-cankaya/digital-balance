@@ -98,6 +98,9 @@ func (v ShadeView) body() string {
 	s := fmt.Sprintf(lang.T("Günlük sınır: %s. Yeni süre gece yarısı başlar.", "Daily limit: %s. New time starts at midnight."), spell(v.Minutes))
 	if v.Hours {
 		s = fmt.Sprintf(lang.T("Bilgisayar yeniden şu zaman kullanılabilir: %s.", "The computer can be used again: %s."), cleanApp(v.Until))
+		if v.Until == "" {
+			s = lang.T("Bilgisayar bugün kapalı.", "The computer is off limits today.")
+		}
 	}
 	if v.App != "" {
 		s += others

@@ -99,6 +99,7 @@ class BalanceRule {
     this.offDays = const [],
     this.exempt = false,
     this.windows = const [],
+    this.closed = const [],
     this.until,
     this.dayMinutes = const [],
     this.todayMinutes,
@@ -133,7 +134,10 @@ class BalanceRule {
 
   /// Doluysa kural günlük sınır değil, kullanım saatleridir; [minutes] 0'dır.
   final List<BalanceWindow> windows;
-  bool get isHours => windows.isNotEmpty;
+
+  /// Kullanım saatlerinde bütün gün kapalı günler (1.8).
+  final List<int> closed;
+  bool get isHours => windows.isNotEmpty || closed.isNotEmpty;
 
   /// Kullanım saatinin bitişi, [over] ise yeniden başlaması; bilgisayarın saatiyle. null: yok.
   final DateTime? until;
@@ -163,7 +167,9 @@ class BalanceRule {
       if (json['windows'] case final List<Object?> list)
         for (final w in list) ?BalanceWindow.fromJson(w),
     ];
-    final id = json['id'], minutes = windows.isEmpty ? json['minutes'] : 0;
+    final closed = _days(json['closed']);
+    final id = json['id'];
+    final minutes = windows.isEmpty && closed.isEmpty ? json['minutes'] : 0;
     if (id is! int || minutes is! int) return null;
     return BalanceRule(
       id: id,
@@ -179,6 +185,7 @@ class BalanceRule {
       offDays: _days(json['offDays']),
       exempt: json['exempt'] == true,
       windows: windows,
+      closed: closed,
       until: _date(json['until']),
       dayMinutes: switch (json['dayMinutes']) {
         final List<Object?> l when l.length == 7 && l.every((m) => m is int) =>
@@ -917,6 +924,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.hasWeek = false,
     this.canAdopt = false,
     this.giveMax = 60,
+    this.hoursMax,
     this.engine,
     this.links,
     this.sites = false,
@@ -940,6 +948,9 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
 
   /// Bir kerede verilebilecek en uzun ek süre, dakika. 1.1 öncesi motor yalnız 15, 30 ve 60 alır.
   final int giveMax;
+
+  /// Farklı saat aralığı sayısı; null: 1.8 öncesi, 20 aralık ve kapalı gün yok.
+  final int? hoursMax;
 
   /// Kategorisi elle seçilen uygulamalar; kategorisi null olan: hiçbiri. null: 5.6.10 öncesi
   /// bilgisayar, kategori yok.
@@ -991,6 +1002,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
         final int n when n >= 60 => n,
         _ => 60,
       },
+      hoursMax: m['hoursMax'] is int ? m['hoursMax'] as int : null,
       engine: switch (m['engine']) {
         {'state': final String state} && final Map<Object?, Object?> e =>
           BalanceEngine(state, limits: e['limits'] == true),
@@ -1061,11 +1073,13 @@ abstract interface class BalanceApi {
   Future<BalanceList> holidays(List<BalanceHoliday> list);
 
   /// Bilgisayarın kullanım saatlerini koyar ya da değiştirir; [remove] ile kalkar.
+  /// [closed]: bütün gün kapalı günler; yalnız [BalanceList.hoursMax] bildiren bilgisayarda.
   Future<BalanceList> hours(
     String sid,
     List<BalanceWindow> windows,
-    BalanceAction action,
-  );
+    BalanceAction action, {
+    List<int>? closed,
+  });
 
   /// Uygulamayı sınıra sayılmayanlara ekler ya da çıkarır.
   Future<BalanceList> exempt(String sid, String app, bool on);
@@ -1255,9 +1269,11 @@ class BalanceClient implements BalanceApi {
   Future<BalanceList> hours(
     String sid,
     List<BalanceWindow> windows,
-    BalanceAction action,
-  ) => _call('balance.hours', {
+    BalanceAction action, {
+    List<int>? closed,
+  }) => _call('balance.hours', {
     'sid': sid,
+    'closed': ?closed,
     'windows': [for (final w in windows) w.toJson()],
     'action': action.name,
   });

@@ -583,7 +583,9 @@ func (e *Engine) count(wall time.Time, up, awake, step time.Duration, woke bool,
 				if dim == nil {
 					dim = &Shade{App: r.App.Name, Site: l.app != nil && l.app.isSite() && (r.App.isSite() || r.Category() != ""), Minutes: v.Today, Ask: a.asks[r.ID].State, Hours: r.hours(), rule: r.ID}
 					if dim.Hours {
-						dim.Until = openText(e.local(a, wall), v.Until)
+						if !v.Until.IsZero() {
+							dim.Until = openText(e.local(a, wall), v.Until)
+						}
 					}
 					e.padFor(w, dim)
 				}

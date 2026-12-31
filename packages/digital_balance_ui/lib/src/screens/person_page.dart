@@ -392,7 +392,12 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           note: balanceL10n(context).balanceHoursNote,
           host: host,
           bar: widget.bar,
-          initial: WeekHours.of(a.hours?.windows ?? const []),
+          initial: WeekHours.of(
+            a.hours?.windows ?? const [],
+            closed: a.hours?.closed ?? const [],
+          ),
+          closes: widget.list.hoursMax != null,
+          max: widget.list.hoursMax ?? 20,
           fresh: const HourSpan(9 * 60, 21 * 60),
           school: true,
           extraChanged: () => action != before,
@@ -411,7 +416,12 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           ),
           save: (hours) => switch (a.hours) {
             _ when !hours.isFree => _change(
-              (api) => api.hours(a.sid, hours.windows, action),
+              (api) => api.hours(
+                a.sid,
+                hours.windows,
+                action,
+                closed: widget.list.hoursMax == null ? null : hours.closed,
+              ),
             ),
             final r? => _remove(r),
             null => Future.value(true),
@@ -801,10 +811,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           NavRow(
             icon: Icons.nights_stay_outlined,
             title: l10n.balanceHoursTitle,
-            subtitle: h == null
-                ? null
-                : [for (final w in h.windows) balanceWindowText(l10n, w)]
-                      .join('\n'),
+            subtitle: h == null ? null : balanceHoursLines(l10n, h).join('\n'),
             value: h == null ? l10n.personNone : null,
             onTap: _when(_editHours),
           ),
@@ -1109,7 +1116,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
                 ActionRow(
                   title: l10n.balanceHoursTitle,
                   subtitle: [
-                    for (final w in r.windows) balanceWindowText(l10n, w),
+                    ...balanceHoursLines(l10n, r),
                     '${balanceRuleState(l10n, r, a.day)} · ${balanceActionText(l10n, r.action)}',
                   ].join('\n'),
                   label: l10n.balanceChange,

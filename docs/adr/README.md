@@ -16,3 +16,4 @@ Dizin `index.sh` ile üretilir.
 | [0010](0010-phone-limit.md) | Telefonun günlük süresini telefon sayar |
 | [0011](0011-shared-time.md) | İki bilgisayarın süresini köprüler bildirir, her motor kendi uygular |
 | [0012](0012-browser-sites.md) | Tarayıcıdaki site adres çubuğundan okunur |
+| [0013](0013-closed-days.md) | Kapalı gün saatlerin içinde bir işarettir |

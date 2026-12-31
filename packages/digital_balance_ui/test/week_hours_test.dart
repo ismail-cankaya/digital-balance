@@ -1,6 +1,7 @@
 import 'package:digital_balance_ui/digital_balance_ui.dart';
 import 'package:digital_balance_ui/src/week_hours.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 BalanceWindow w(List<int> days, String from, String to) =>
     BalanceWindow(days: days, from: from, to: to);
@@ -9,6 +10,8 @@ List<String> text(WeekHours h) => [
 ];
 
 void main() {
+  setUpAll(() => initializeDateFormatting('tr'));
+
   test('kayıtlı saatler korunur ve aynı saatler tek satır olur', () {
     final h = WeekHours.of([
       w([1, 2, 3, 4, 7], '09:00', '20:30'),
@@ -51,6 +54,30 @@ void main() {
     h = h.put(1, const [HourSpan(0, 720), HourSpan(700, 1560)]);
     expect(text(h), ['1 00:00-12:00', '1 12:00-02:00']);
     expect(WeekHours.of(h.windows), h);
+  });
+
+  test('kapalı gün', () {
+    final h = WeekHours.of(
+      [
+        w([6], '20:00', '01:30'),
+      ],
+      closed: const [7],
+    );
+    expect(h.on(7), isEmpty);
+    expect(h.closed, [7]);
+    expect(h.tail(7), 90, reason: 'cumartesinin saati sürer');
+    expect(h.isFree, isFalse);
+    expect(h.windows.single.days, [6]);
+    expect(h == h.put(7, null), isFalse);
+    final r = BalanceRule.fromJson(const {
+      'id': 1,
+      'action': 'dim',
+      'windows': <Object?>[],
+      'closed': [7],
+      'over': true,
+    })!;
+    expect(r.isHours, isTrue);
+    expect(balanceHoursLines(balanceL10nOf('tr'), r), ['Paz kapalı']);
   });
 
   test('kopyalama ve eşitlik', () {

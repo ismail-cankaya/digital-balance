@@ -610,5 +610,10 @@
   "hoursRemoved": "{time} deleted",
   "hoursTail": "until {time} from the day before",
   "hoursTailNote": "The hours of the day before end at {time}.",
-  "hoursTooMany": "You can save up to {n} different time ranges."
+  "hoursTooMany": "You can save up to {n} different time ranges.",
+  "hoursClosed": "Closed",
+  "hoursClosedNote": "The computer can't be used on this day.",
+  "hoursClosedNow": "Outside usage hours",
+  "hoursAllClosed": "At least one day must be open.",
+  "hoursClosedDays": "{days} closed"
 }

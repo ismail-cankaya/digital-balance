@@ -38,9 +38,11 @@ type params struct {
 	DayMinutes *[]int       `json:"dayMinutes"`
 	Holidays   *[]holiday   `json:"holidays"`
 	Windows    []hourWindow `json:"windows"`
-	Exempt     *bool        `json:"exempt"`
-	Shared     *bool        `json:"shared"`
-	On         *bool        `json:"on"` // balance.childOnly
+	// Closed: balance.hours'un bütün gün kapalı günleri; gelmezse değişmez.
+	Closed *[]int `json:"closed"`
+	Exempt *bool  `json:"exempt"`
+	Shared *bool  `json:"shared"`
+	On     *bool  `json:"on"` // balance.childOnly
 	// Name ve Age balance.kidSave ile balance.adopt'un, Profile balance.profile, balance.adopt ve
 	// balance.childOn'un.
 	Name    string `json:"name"`
@@ -117,7 +119,7 @@ func (s *Service) request(ctx context.Context, from contract.From, method string
 		}
 		err = b.SaveLimit(ctx, p.SID, p.App, p.Minutes, p.Action, days)
 	case "balance.hours":
-		err = b.SaveHours(p.SID, windowsOf(p.Windows), p.Action)
+		err = b.SaveHours(p.SID, withClosed(windowsOf(p.Windows), p.Closed, b.ClosedDaysOf(p.SID)), p.Action)
 	case "balance.exempt":
 		if p.Exempt == nil {
 			return nil, newErr(contract.CodeInvalid, "exempt gerekli")
@@ -256,7 +258,7 @@ func (s *Service) state(from contract.From) (any, *contract.Error) {
 		categories = append(categories, map[string]any{"id": x.Keys[0], "name": x.Name, "category": x.Category})
 	}
 	out["categories"], out["week"], out["giveMax"], out["adopt"] = categories, true, balance.MaxExtra, true
-	out["sites"] = true
+	out["sites"], out["hoursMax"] = true, balance.MaxWindows
 	holidays := []holiday{}
 	for _, h := range b.Holidays() {
 		holidays = append(holidays, holiday(h))

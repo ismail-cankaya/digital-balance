@@ -3547,6 +3547,36 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'En çok {n} farklı saat aralığı kaydedilebilir.'**
   String hoursTooMany(int n);
+
+  /// No description provided for @hoursClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get hoursClosed;
+
+  /// No description provided for @hoursClosedNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün bilgisayar kullanılmaz.'**
+  String get hoursClosedNote;
+
+  /// No description provided for @hoursClosedNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım saati dışında'**
+  String get hoursClosedNow;
+
+  /// No description provided for @hoursAllClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir gün açık olmalı.'**
+  String get hoursAllClosed;
+
+  /// No description provided for @hoursClosedDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} kapalı'**
+  String hoursClosedDays(String days);
 }
 
 class _BalanceLocalizationsDelegate

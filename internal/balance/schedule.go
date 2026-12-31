@@ -16,8 +16,9 @@ import (
 
 const (
 	// hoursKey, kullanım saati kuralının tablodaki adıdır; uygulama adları "tür:ad" biçimindedir.
-	hoursKey   = "@hours"
-	maxWindows = 20
+	hoursKey = "@hours"
+	// MaxWindows bir hesabın kullanım ya da ödev saati aralıklarının sayısıdır (1.8; öncesi 20).
+	MaxWindows = 60
 	dayMinutes = 24 * 60
 	// horizon'dan sonra da serbestse kullanım saatinin sonu yoktur.
 	horizon = 8 * 24 * time.Hour
@@ -61,6 +62,36 @@ type Window struct {
 	To   int  `json:"to"`
 }
 
+// closedMark kapalı günlerin From ve To'sudur; 1.7 onu bütün gün açık okur.
+const closedMark = -1
+
+// ClosedOn bütün gün kapalı günlerdir (ADR-0013). Önceki günden sarkan saat yine geçer.
+func ClosedOn(d Days) Window { return Window{d, closedMark, closedMark} }
+
+// Closed: saat değil, kapalı günler.
+func (w Window) Closed() bool { return w.From == closedMark && w.To == closedMark }
+
+// ClosedDays saatlerin içindeki kapalı günlerdir.
+func ClosedDays(list []Window) (d Days) {
+	for _, w := range list {
+		if w.Closed() {
+			d |= w.Days
+		}
+	}
+	return d
+}
+
+// validHours: kapalı günün başka saati yoktur ve en az bir gün açılır.
+func validHours(list []Window) bool {
+	closed := ClosedDays(list)
+	return len(list) <= MaxWindows && closed != 1<<7-1 && !slices.ContainsFunc(list, func(w Window) bool {
+		if w.Closed() {
+			return w.Days == 0 || w.Days >= 1<<7
+		}
+		return !w.valid() || w.Days&closed != 0
+	})
+}
+
 func (w Window) valid() bool {
 	return w.Days > 0 && w.Days < 1<<7 && w.From >= 0 && w.From < dayMinutes && w.To >= 0 && w.To < dayMinutes && w.From != w.To
 }
@@ -79,6 +110,9 @@ func (r Rule) inside(t time.Time) (in, chosen bool) {
 	for _, w := range r.Hours {
 		today := r.cal.has(w.Days, t)
 		chosen = chosen || today
+		if w.Closed() {
+			continue
+		}
 		if w.From < w.To {
 			in = in || today && m >= w.From && m < w.To
 		} else {
@@ -127,7 +161,9 @@ func EvaluateHours(r Rule, day string, now, extra time.Time) Verdict {
 		for !r.open(t) && t.Sub(now) < horizon {
 			t = r.edge(t)
 		}
-		v.Until = t
+		if v.Until = t; !r.open(t) { // uzun tatilde her gün kapalı güne denk gelebilir
+			v.Until = time.Time{}
+		}
 	}
 	return v
 }
@@ -270,6 +306,20 @@ func openText(now, at time.Time) string {
 // SaveHours hesabın kullanım saatlerini koyar ya da değiştirir; bilgisayarın tamamınadır.
 func (e *Engine) SaveHours(sid string, windows []Window, action string) error {
 	return e.saveRule(sid, Rule{Hours: slices.Clone(windows), Action: action}, LimitDays{})
+}
+
+// ClosedDaysOf hesabın bütün gün kapalı günleridir.
+func (e *Engine) ClosedDaysOf(sid string) Days {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if a := e.accounts[sid]; a != nil {
+		for _, r := range a.rules {
+			if r.hours() {
+				return ClosedDays(r.Hours)
+			}
+		}
+	}
+	return 0
 }
 
 // SetExempt uygulamayı sınıra sayılmayanlara ekler ya da çıkarır.
