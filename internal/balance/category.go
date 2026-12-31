@@ -130,7 +130,8 @@ func (e *Engine) tag(a *App) *App {
 // usedFor kuralın saydığı bugünkü süredir. e.mu altında.
 func (e *Engine) usedFor(a *account, r Rule) time.Duration {
 	if r.whole() {
-		return a.used
+		used, _ := e.away(a)
+		return a.used + used
 	}
 	var d time.Duration
 	if c := r.Category(); c != "" {

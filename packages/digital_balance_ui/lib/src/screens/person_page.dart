@@ -20,6 +20,7 @@ import 'lend.dart';
 import 'parent_password.dart';
 import 'quick.dart';
 import 'requests.dart';
+import 'shared_time.dart';
 import 'tasks.dart';
 import 'week_chart.dart';
 import 'week_page.dart';
@@ -85,9 +86,9 @@ String personState(
 /// Bugünkü sınırın ne kadarının kullanıldığı; sınır işlemiyorsa null.
 double? personMeter(BalanceAccount a) => switch (a.limit) {
   final r? when !a.private && !a.hasProfile && !r.skipped && !r.off =>
-    r.over || a.used + r.remaining == Duration.zero
+    r.over || a.counted + r.remaining == Duration.zero
         ? 1
-        : a.used.inSeconds / (a.used + r.remaining).inSeconds,
+        : a.counted.inSeconds / (a.counted + r.remaining).inSeconds,
   _ => null,
 };
 
@@ -419,7 +420,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
         :final offDays,
         :final dayMinutes,
       ):
-        await _change(
+        final saved = await _change(
           (api) => api.save(
             a.sid,
             app: app?.id,
@@ -429,6 +430,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
             dayMinutes: dayMinutes,
           ),
         );
+        if (saved && app == null && mounted) await _copyLimit();
       case _SaveHours(:final windows, :final action):
         await _change((api) => api.hours(a.sid, windows, action));
       case _SaveHomework(:final windows):
@@ -440,6 +442,26 @@ class _PersonBodyState extends ConsumerState<PersonBody>
       case _RemoveLimit():
         await _remove(rule!);
     }
+  }
+
+  /// Günlük süre ortaksa öbür bilgisayarda da aynı olur.
+  Future<void> _copyLimit() async {
+    final missed = await copyLimitToShared(
+      context,
+      ref,
+      host,
+      widget.account.sid,
+    );
+    if (missed.isEmpty || !mounted) return;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            balanceL10n(context).sharedLimitMissed(missed.join(', ')),
+          ),
+        ),
+      );
   }
 
   /// Hesabı kullanan kişiyi seçtirir: listeden biri, yeni kişi ya da hiçbiri.
@@ -893,9 +915,15 @@ class _PersonBodyState extends ConsumerState<PersonBody>
             Text(
               r == null || a.hasProfile
                   ? l10n.todayUsed(balanceTime(l10n, a.used))
-                  : l10n.todayUsedOf(balanceTime(l10n, a.used), _minutes(r)),
+                  : l10n.todayUsedOf(balanceTime(l10n, a.counted), _minutes(r)),
               style: muted,
             ),
+            if (r != null && !a.hasProfile)
+              for (final x in a.elsewhere)
+                Text(
+                  l10n.todayElsewhere(x.name, balanceTime(l10n, x.used)),
+                  style: muted,
+                ),
             if (counting && r.extra > Duration.zero)
               Text(l10n.balanceExtra(balanceTime(l10n, r.extra)), style: muted),
             if (a.current) Text(l10n.balanceCurrent, style: muted),
@@ -1036,6 +1064,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
               ),
           ],
         ),
+        SharedTimeGroup(host: host, account: a, list: widget.list),
       ],
       right: [
         if (a.hours != null ||

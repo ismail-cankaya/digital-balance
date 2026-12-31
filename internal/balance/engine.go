@@ -253,6 +253,7 @@ type Engine struct {
 	askedAt     map[int64]time.Duration // kural → son yanıtın Awake zamanı
 	gone        []int64                 // düşen istekler; tick duyurur
 	host        Host
+	elsewhere   map[string][]Elsewhere // Sync
 
 	// yalnız tick
 	started                      bool
@@ -951,6 +952,8 @@ type AccountState struct {
 	Own      bool // ekrandaki kişinin: süresi şu an buraya işler
 	Now      Now
 	Apps     []AppUse // bugün kullanılanlar, çoktan aza
+	// Elsewhere: bugün bağlı bilgisayarlarda geçen süre; Used'a girmez, günlük sınırdan düşer.
+	Elsewhere []Elsewhere
 }
 
 // AppUse, bir uygulamanın bugünkü süresidir.
@@ -1105,6 +1108,11 @@ func (e *Engine) State() ([]AccountState, error) {
 		}
 		st.Paused = a.paused
 		st.Apps = e.used(a)
+		for _, x := range e.elsewhere[a.sid] {
+			if x.Day == a.day && x.Used > 0 {
+				st.Elsewhere = append(st.Elsewhere, x)
+			}
+		}
 		out = append(out, st)
 	}
 	slices.SortStableFunc(out, func(x, y AccountState) int {

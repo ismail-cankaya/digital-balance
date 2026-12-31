@@ -40,6 +40,15 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 5. Süre dolunca sizin hesabınızda da ekran kararmalı ve parolanızla açılmalı.
 6. Anahtarı kapatın: kardeşinizin kuralları kendi hesabında sürmeli.
 
+## İki bilgisayar: ortak süre (1.6)
+
+1. İki bilgisayarda da 1.6.0 kurulu olsun. Birinde kişinin **Süre** sayfasından öbürünü ekleyin: ikisinde de **Bağlı** yazmalı, günlük süre aynı olmalı.
+2. Birinde 5 dakika kullanın: öbüründe kalan süre bir dakika içinde 5 dakika azalmalı.
+3. Birinden 15 dakika verin: ikisinde de artmalı.
+4. Birini kapatın: öbüründe onun süresi sayılmaya devam etmeli.
+5. Modemi yeniden başlatın ya da bir bilgisayarın adresini değiştirin: birkaç dakikada yeniden **Bağlı** yazmalı.
+6. **Kaldır**: ikisinden de kalkmalı.
+
 ## Telefon: günlük süre
 
 1. Telefonda anahtarı açın, bilgisayardan 6 dakika koyun. 5 dakika ve 1 dakika kala haber gelmeli, sonra ekran kapanmalı.

@@ -1904,4 +1904,77 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String phoneLimitOutside(String time) {
     return 'Outside allowed hours, opens at $time';
   }
+
+  @override
+  String get sharedTitle => 'Shared time';
+
+  @override
+  String get sharedHint =>
+      'Time on both computers counts toward one daily limit';
+
+  @override
+  String get sharedAdd => 'Add another computer';
+
+  @override
+  String get sharedPickComputer => 'Which computer?';
+
+  @override
+  String sharedPickPerson(String device) {
+    return '$device: which person?';
+  }
+
+  @override
+  String sharedConfirm(String name) {
+    return 'Combine time for $name?';
+  }
+
+  @override
+  String get sharedConfirmBody => 'Time on both computers is added together.';
+
+  @override
+  String sharedConfirmLimit(String time) {
+    return 'The daily limit becomes $time on both.';
+  }
+
+  @override
+  String get sharedJoin => 'Combine';
+
+  @override
+  String sharedRemove(String device) {
+    return 'Stop sharing time with $device?';
+  }
+
+  @override
+  String get sharedRemoveBody => 'Each computer then counts only its own time.';
+
+  @override
+  String get sharedNow => 'Connected';
+
+  @override
+  String get sharedNever => 'Not connected yet';
+
+  @override
+  String sharedSeen(String time) {
+    return 'Last connected $time';
+  }
+
+  @override
+  String sharedOff(String device) {
+    return '$device can\'t be reached';
+  }
+
+  @override
+  String sharedOld(String device) {
+    return 'Update Digital balance on $device first';
+  }
+
+  @override
+  String sharedLimitMissed(String device) {
+    return 'The new limit wasn\'t changed on: $device. Save it again when it\'s on.';
+  }
+
+  @override
+  String todayElsewhere(String device, String time) {
+    return '$device: $time';
+  }
 }

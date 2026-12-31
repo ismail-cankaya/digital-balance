@@ -79,7 +79,9 @@ type Rule struct {
 	// DayMinutes, pazartesiden başlayarak o günün sınırıdır; 0 ise Minutes geçer.
 	DayMinutes DayMinutes `json:"-"`
 
-	cal calendar // tatiller; judge ve grant doldurur
+	// fill doldurur: tatiller ve öbür bilgisayarda verilen ek süre.
+	cal  calendar
+	more time.Duration
 }
 
 // DayMinutes haftanın günlerinin dakikasıdır; ilki pazartesi.
@@ -128,7 +130,7 @@ func (r Rule) allowed(day string) time.Duration {
 	if r.ExtraDay != "" && r.ExtraDay == day {
 		d += r.Extra
 	}
-	return d
+	return d + r.more
 }
 
 // Verdict, kuralın o andaki sonucudur.

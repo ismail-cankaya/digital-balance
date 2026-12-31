@@ -281,7 +281,7 @@ func (s *Service) dispatch(ctx context.Context, l *link, m contract.Message) (an
 		return nil, newErr(contract.CodeUpdate, "sözleşme sürümleri uyuşmuyor")
 	}
 	switch m.Method {
-	case contract.MethodHello, contract.MethodImport, contract.MethodHost, contract.MethodAccounts, contract.MethodDescribe:
+	case contract.MethodHello, contract.MethodImport, contract.MethodHost, contract.MethodAccounts, contract.MethodDescribe, contract.MethodSync:
 		if !from.Bridge {
 			return nil, newErr(contract.CodeForbidden, "yalnız köprü")
 		}
@@ -301,7 +301,7 @@ func (s *Service) dispatch(ctx context.Context, l *link, m contract.Message) (an
 			s.log.Error("taşıma durumu okunamadı", "err", err)
 			return nil, newErr(contract.CodeInternal, "veritabanı okunamadı")
 		}
-		return map[string]any{"contract": contract.Version, "minContract": contract.MinVersion, "engine": s.o.Version, "features": []string{}, "imported": done}, nil
+		return map[string]any{"contract": contract.Version, "minContract": contract.MinVersion, "engine": s.o.Version, "features": []string{contract.FeatureSync}, "imported": done}, nil
 	case contract.MethodImport:
 		var in contract.Import
 		d := json.NewDecoder(bytes.NewReader(m.Params))
@@ -325,6 +325,8 @@ func (s *Service) dispatch(ctx context.Context, l *link, m contract.Message) (an
 		return s.host(l, m.Params)
 	case contract.MethodAccounts:
 		return s.accounts()
+	case contract.MethodSync:
+		return s.sync(m.Params)
 	}
 	var p struct {
 		Method string          `json:"method"`
@@ -363,6 +365,28 @@ func (s *Service) host(l *link, raw json.RawMessage) (any, *contract.Error) {
 	l.poke()
 	s.poke()
 	return struct{}{}, nil
+}
+
+// sync öbür bilgisayarların sürelerini alır, buradakileri döner.
+func (s *Service) sync(raw json.RawMessage) (any, *contract.Error) {
+	var p contract.Sync
+	if err := decode(raw, &p); err != nil {
+		return nil, err
+	}
+	list := make([]balance.Elsewhere, 0, len(p.Peers))
+	for _, x := range p.Peers {
+		if x.UsedSeconds < 0 || x.UsedSeconds > contract.MaxDay || x.ExtraSeconds < 0 || x.ExtraSeconds > contract.MaxDay {
+			return nil, newErr(contract.CodeInvalid, "süre bir günü aşamaz")
+		}
+		list = append(list, balance.Elsewhere{SID: x.SID, Peer: x.Peer, Name: x.Name, Day: x.Day,
+			Used: time.Duration(x.UsedSeconds) * time.Second, Extra: time.Duration(x.ExtraSeconds) * time.Second})
+	}
+	out := []contract.Use{}
+	for _, h := range s.e.Sync(list) {
+		out = append(out, contract.Use{SID: h.SID, Day: h.Day,
+			UsedSeconds: min(int(h.Used/time.Second), contract.MaxDay), ExtraSeconds: min(int(h.Extra/time.Second), contract.MaxDay)})
+	}
+	return map[string]any{"accounts": out}, nil
 }
 
 func (s *Service) accounts() (any, *contract.Error) {

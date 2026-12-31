@@ -134,7 +134,7 @@ func EvaluateHours(r Rule, day string, now, extra time.Time) Verdict {
 
 // judge kuralı wall anında uygular. e.mu altında çağrılır.
 func (e *Engine) judge(a *account, r Rule, wall time.Time) Verdict {
-	r.cal = e.holidays
+	e.fill(a, &r)
 	if !r.hours() {
 		return Evaluate(r, a.day, e.usedFor(a, r))
 	}

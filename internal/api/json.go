@@ -139,6 +139,13 @@ func stateJSON(list []balance.AccountState) map[string]any {
 		}
 		x := map[string]any{"sid": a.SID, "name": a.Name, "admin": a.Admin, "current": a.Current,
 			"day": a.Day, "usedSeconds": int(a.Used / time.Second), "rules": rules, "apps": usesJSON(a.Apps), "exempt": exempt, "now": nowJSON(a.Now)}
+		if len(a.Elsewhere) > 0 {
+			away := []map[string]any{}
+			for _, e := range a.Elsewhere {
+				away = append(away, map[string]any{"peer": e.Peer, "name": e.Name, "usedSeconds": int(e.Used / time.Second)})
+			}
+			x["elsewhere"] = away
+		}
 		if a.Hours != nil { // rules içinde değil: eski uygulama onu günlük sınır sanardı
 			h := ruleJSON(*a.Hours)
 			h["windows"] = windowsJSON(a.Hours.Hours)

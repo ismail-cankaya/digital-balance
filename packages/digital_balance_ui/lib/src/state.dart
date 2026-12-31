@@ -75,6 +75,13 @@ class BalanceNotifier extends AsyncNotifier<BalanceList?> {
     return api.week(sid, back);
   }
 
+  /// Bilgisayarın öbür bilgisayara tanıtılacak hâli.
+  Future<BalancePc> computer() async {
+    final api = _source;
+    if (api == null) throw const BalanceClosedError();
+    return api.linkInfo();
+  }
+
   Future<void> change(Future<BalanceList> Function(BalanceApi api) f) async {
     final api = _source;
     if (api == null) throw const BalanceClosedError();

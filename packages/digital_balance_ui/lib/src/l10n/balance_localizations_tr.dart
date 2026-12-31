@@ -1881,4 +1881,77 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String phoneLimitOutside(String time) {
     return 'Kullanım saati dışında, $time açılır';
   }
+
+  @override
+  String get sharedTitle => 'Ortak süre';
+
+  @override
+  String get sharedHint =>
+      'İki bilgisayarda geçen süre tek günlük süreden düşer';
+
+  @override
+  String get sharedAdd => 'Başka bilgisayar ekle';
+
+  @override
+  String get sharedPickComputer => 'Hangi bilgisayarla?';
+
+  @override
+  String sharedPickPerson(String device) {
+    return '$device: hangi kişi?';
+  }
+
+  @override
+  String sharedConfirm(String name) {
+    return '$name için süreler birleşsin mi?';
+  }
+
+  @override
+  String get sharedConfirmBody => 'İki bilgisayarda geçen süre toplanır.';
+
+  @override
+  String sharedConfirmLimit(String time) {
+    return 'Günlük süre ikisinde de $time olur.';
+  }
+
+  @override
+  String get sharedJoin => 'Birleştir';
+
+  @override
+  String sharedRemove(String device) {
+    return '$device ile ortak süre bitsin mi?';
+  }
+
+  @override
+  String get sharedRemoveBody => 'Her bilgisayar yalnız kendi süresini sayar.';
+
+  @override
+  String get sharedNow => 'Bağlı';
+
+  @override
+  String get sharedNever => 'Henüz bağlanmadı';
+
+  @override
+  String sharedSeen(String time) {
+    return 'Son bağlantı $time';
+  }
+
+  @override
+  String sharedOff(String device) {
+    return '$device bilgisayarına ulaşılamıyor';
+  }
+
+  @override
+  String sharedOld(String device) {
+    return 'Önce $device bilgisayarında Dijital dengeyi güncelleyin';
+  }
+
+  @override
+  String sharedLimitMissed(String device) {
+    return 'Yeni süre şu bilgisayarda değişmedi: $device. Açıkken yeniden kaydedin.';
+  }
+
+  @override
+  String todayElsewhere(String device, String time) {
+    return '$device: $time';
+  }
 }

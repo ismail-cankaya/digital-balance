@@ -27,6 +27,9 @@ abstract class BalanceHost implements ErrorTexts {
   /// Cihaz bir telefonsa onun günlük süresi; null: desteklemiyor.
   Future<PhoneLimitApi?> phone(Ref ref) async => null;
 
+  /// Süresi bununla birleşebilecek öteki bilgisayarlar.
+  List<BalancePeer> peers(WidgetRef ref) => const [];
+
   /// Yönetici Modu açılınca ya da kapanınca [changed] çağrılır. Uzak bilgisayarda gerekmez.
   void listenAdmin(Ref ref, void Function() changed) {}
 
@@ -65,6 +68,9 @@ abstract class BalanceHost implements ErrorTexts {
   /// Ek süre isteği bildirimi kapalıyken gösterilecek öneri; [text] açıklaması.
   Widget askOffer(String text) => const SizedBox.shrink();
 }
+
+/// Başka bir bilgisayar ve görünen adı.
+typedef BalancePeer = ({BalanceHost host, String name});
 
 /// Hızlı işlemlerin onayı. Anahtar telefondan çıkmaz; her imza yeniden onay ister.
 abstract interface class BalanceApprover {

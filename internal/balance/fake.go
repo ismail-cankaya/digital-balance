@@ -12,6 +12,8 @@ import (
 // hiçbir şey kilitlenmez.
 func OpenFake(d *db.DB, verify func(key, password string) error, log *slog.Logger) (*Engine, error) {
 	start := time.Now()
+	// Saat öğlenden başlar: sınamalar gece koşunca da kullanım saatleri açıktır, gün dönmez.
+	noon := start.UTC().Truncate(24 * time.Hour).Add(12 * time.Hour)
 	since := func() time.Duration { return time.Hour + time.Since(start) }
 	return Open(Options{
 		DB: d, Log: log,
@@ -34,6 +36,7 @@ func OpenFake(d *db.DB, verify func(key, password string) error, log *slog.Logge
 		Verify: verify,
 		Zone:   func() string { return "UTC" },
 		Offset: func(string, time.Time) (int, bool) { return 0, true },
+		Now:    func() time.Time { return noon.Add(time.Since(start)) },
 		Uptime: since, Awake: since, LockWait: time.Millisecond,
 	})
 }

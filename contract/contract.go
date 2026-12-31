@@ -31,6 +31,7 @@ const (
 	MethodHost     = "balance.host"
 	MethodAccounts = "balance.accounts"
 	MethodDescribe = "balance.describe"
+	MethodSync     = "balance.sync"
 	MethodShare    = "balance.share"
 	MethodPause    = "balance.pause"
 	MethodGive     = "balance.give"
@@ -38,6 +39,12 @@ const (
 	// MethodVerify motorun köprüye tek isteğidir: karartılan ekranda yazılan parola doğru mu.
 	MethodVerify = "balance.verify"
 )
+
+// FeatureSync: motor MethodSync'i bilir (hello.features).
+const FeatureSync = "sync"
+
+// MaxDay, bir günde bildirilebilecek en uzun süredir (saniye): saat değişen gün 25 saattir.
+const MaxDay = 25 * 60 * 60
 
 // Olaylar.
 const (
@@ -135,6 +142,22 @@ type Account struct {
 	Limited bool   `json:"limited,omitempty"` // sınırı ya da çocuk profili var
 	Shared  bool   `json:"shared,omitempty"`  // ortak hesap
 	Current bool   `json:"current,omitempty"` // ekranda ya da süresi işliyor
+}
+
+// Use, bir hesabın bir bilgisayarda bir günde geçen süresidir. Peer ve Name yalnız MethodSync
+// isteğinde: öbür bilgisayar.
+type Use struct {
+	SID          string `json:"sid"`
+	Peer         string `json:"peer,omitempty"`
+	Name         string `json:"name,omitempty"`
+	Day          string `json:"day"`
+	UsedSeconds  int    `json:"usedSeconds"`
+	ExtraSeconds int    `json:"extraSeconds,omitempty"`
+}
+
+// Sync, MethodSync isteğidir: bağlı bilgisayarların bütün süreleri. Yanıtı `{accounts: [Use]}`.
+type Sync struct {
+	Peers []Use `json:"peers"`
 }
 
 // Event, köprünün günlüğe yazacağı ve telefonlara bildireceği olaydır (EventLog).

@@ -3307,6 +3307,114 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Kullanım saati dışında, {time} açılır'**
   String phoneLimitOutside(String time);
+
+  /// No description provided for @sharedTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak süre'**
+  String get sharedTitle;
+
+  /// No description provided for @sharedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki bilgisayarda geçen süre tek günlük süreden düşer'**
+  String get sharedHint;
+
+  /// No description provided for @sharedAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka bilgisayar ekle'**
+  String get sharedAdd;
+
+  /// No description provided for @sharedPickComputer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi bilgisayarla?'**
+  String get sharedPickComputer;
+
+  /// No description provided for @sharedPickPerson.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device}: hangi kişi?'**
+  String sharedPickPerson(String device);
+
+  /// No description provided for @sharedConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için süreler birleşsin mi?'**
+  String sharedConfirm(String name);
+
+  /// No description provided for @sharedConfirmBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'İki bilgisayarda geçen süre toplanır.'**
+  String get sharedConfirmBody;
+
+  /// No description provided for @sharedConfirmLimit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük süre ikisinde de {time} olur.'**
+  String sharedConfirmLimit(String time);
+
+  /// No description provided for @sharedJoin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birleştir'**
+  String get sharedJoin;
+
+  /// No description provided for @sharedRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device} ile ortak süre bitsin mi?'**
+  String sharedRemove(String device);
+
+  /// No description provided for @sharedRemoveBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her bilgisayar yalnız kendi süresini sayar.'**
+  String get sharedRemoveBody;
+
+  /// No description provided for @sharedNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı'**
+  String get sharedNow;
+
+  /// No description provided for @sharedNever.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bağlanmadı'**
+  String get sharedNever;
+
+  /// No description provided for @sharedSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son bağlantı {time}'**
+  String sharedSeen(String time);
+
+  /// No description provided for @sharedOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device} bilgisayarına ulaşılamıyor'**
+  String sharedOff(String device);
+
+  /// No description provided for @sharedOld.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce {device} bilgisayarında Dijital dengeyi güncelleyin'**
+  String sharedOld(String device);
+
+  /// No description provided for @sharedLimitMissed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni süre şu bilgisayarda değişmedi: {device}. Açıkken yeniden kaydedin.'**
+  String sharedLimitMissed(String device);
+
+  /// No description provided for @todayElsewhere.
+  ///
+  /// In tr, this message translates to:
+  /// **'{device}: {time}'**
+  String todayElsewhere(String device, String time);
 }
 
 class _BalanceLocalizationsDelegate

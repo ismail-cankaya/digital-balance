@@ -577,6 +577,7 @@ class BalanceAccount {
     this.current = false,
     this.day = '',
     this.used = Duration.zero,
+    this.elsewhere = const [],
     this.rules = const [],
     this.zone,
     this.clockBehind = false,
@@ -607,6 +608,12 @@ class BalanceAccount {
   final bool current;
   final String day;
   final Duration used;
+
+  /// Bugün ortak süresi olan bilgisayarlarda geçen; [used] içinde değildir.
+  final List<({String name, Duration used})> elsewhere;
+
+  /// Günlük sınırdan düşen süre.
+  Duration get counted => elsewhere.fold(used, (s, x) => s + x.used);
   final List<BalanceRule> rules;
 
   /// Bugün önde duran uygulamalar, çoktan aza; null: 5.1 öncesi bilgisayar.
@@ -691,6 +698,12 @@ class BalanceAccount {
       current: a['current'] == true,
       day: a['day'] is String ? a['day'] as String : '',
       used: _seconds(a['usedSeconds']),
+      elsewhere: [
+        if (a['elsewhere'] case final List<Object?> l)
+          for (final x in l)
+            if (x case {'name': final String name})
+              (name: name, used: _seconds(x['usedSeconds'])),
+      ],
       rules: [
         if (a['rules'] case final List<Object?> rules)
           for (final r in rules) ?BalanceRule.fromJson(r),
@@ -757,7 +770,41 @@ class BalanceDoor {
   final String? account;
 }
 
-/// Bilgisayardaki hesaplar ve hepsine ortak ebeveyn parolası.
+/// Başka bir bilgisayarla ortak süre. Öbür tarafta [id] aynıdır.
+class SharedTime {
+  const SharedTime({
+    required this.id,
+    required this.sid,
+    required this.peerName,
+    this.seenAt,
+  });
+  final String id, sid, peerName;
+
+  /// Öbür bilgisayarın süreyi son bildirdiği an; null: henüz bildirmedi.
+  final DateTime? seenAt;
+
+  static SharedTime? fromJson(Object? json) => switch (json) {
+    {
+      'id': final String id,
+      'sid': final String sid,
+      'peer': {'name': final String name},
+    } =>
+      SharedTime(
+        id: id,
+        sid: sid,
+        peerName: name,
+        seenAt: switch (json['seenAt']) {
+          final String s => DateTime.tryParse(s),
+          _ => null,
+        },
+      ),
+    _ => null,
+  };
+}
+
+/// Öbür bilgisayara tanıtılacak bilgisayar; içeriği olduğu gibi iletilir.
+extension type const BalancePc(Map<String, Object?> json) {}
+
 /// Haftalık özetin bir günü.
 class BalanceDay {
   const BalanceDay({
@@ -856,7 +903,15 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.canAdopt = false,
     this.giveMax = 60,
     this.engine,
+    this.links,
   });
+
+  /// Başka bilgisayarlarla ortak süreler; null: bilgisayar desteklemiyor.
+  final List<SharedTime>? links;
+  List<SharedTime> linksOf(String sid) => [
+    for (final x in links ?? const <SharedTime>[])
+      if (x.sid == sid) x,
+  ];
 
   /// Motor çalışmıyor; hesaplar boştur. null: çalışıyor.
   final BalanceEngine? engine;
@@ -904,6 +959,10 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
       parent: BalanceParent.fromJson(m['parent']),
       quickKey: switch (m['quick']) {
         final Map<Object?, Object?> q => q['key'] == true,
+        _ => null,
+      },
+      links: switch (m['links']) {
+        final List<Object?> l => [for (final x in l) ?SharedTime.fromJson(x)],
         _ => null,
       },
       hasWeek: m['week'] == true,
@@ -1106,6 +1165,21 @@ abstract interface class BalanceApi {
     String? account,
     String? password,
   });
+
+  /// Bilgisayarın öbür bilgisayara tanıtılacak hâli.
+  Future<BalancePc> linkInfo();
+
+  /// [sid] hesabının süresini [peer] bilgisayarındakiyle birleştirir. Aynı [id] ve [key] ile iki
+  /// bilgisayarda da çağrılır.
+  Future<BalanceList> link(
+    String sid, {
+    required String id,
+    required String key,
+    required BalancePc peer,
+  });
+
+  /// Ortak süreyi iki bilgisayarda da bitirir.
+  Future<BalanceList> unlink(String id);
 
   /// Bir şey değişti; [get] ile okunur.
   Stream<void> get changes;
@@ -1326,6 +1400,31 @@ class BalanceClient implements BalanceApi {
             'balance.quickNonce',
           )['nonce']!
           as String;
+  @override
+  Future<BalancePc> linkInfo() async => BalancePc(
+    _object(
+      await _request(
+        'balance.linkInfo',
+        const <String, Object?>{},
+        const Duration(seconds: 15),
+      ),
+      'balance.linkInfo',
+    ).cast(),
+  );
+  @override
+  Future<BalanceList> link(
+    String sid, {
+    required String id,
+    required String key,
+    required BalancePc peer,
+  }) => _call('balance.link', {
+    'sid': sid,
+    'id': id,
+    'key': key,
+    'peer': peer.json,
+  });
+  @override
+  Future<BalanceList> unlink(String id) => _call('balance.unlink', {'id': id});
   @override
   Future<BalanceList> quickKey(String key) =>
       _call('balance.quickKey', {'key': key});

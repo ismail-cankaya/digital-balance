@@ -173,13 +173,13 @@ func eventually(t *testing.T, what string, ok func() bool) {
 	}
 }
 
-// strip saate ve güne bağlı alanları siler; örnekler de böyle yazılmıştır.
+// strip saate ve güne bağlı alanları siler (ek süre gece yarısını aşmaz); örnekler de böyle yazılmıştır.
 func strip(v any, in string) any {
 	switch v := v.(type) {
 	case map[string]any:
 		for k, x := range v {
 			if k == "at" || k == "day" || k == "now" || k == "until" ||
-				(in == "hours" || in == "homework") && (k == "over" || k == "remainingSeconds" || k == "on") {
+				(in == "hours" || in == "homework") && (k == "over" || k == "remainingSeconds" || k == "on" || k == "extraSeconds") {
 				delete(v, k)
 				continue
 			}
@@ -244,7 +244,7 @@ func TestVectors(t *testing.T) {
 			delete(m, "giveMax")
 			delete(m, "adopt")
 		}
-		if got = strip(got, ""); !reflect.DeepEqual(got, x.Result) {
+		if got = strip(got, ""); !reflect.DeepEqual(got, strip(x.Result, "")) {
 			a, _ := json.Marshal(got)
 			b, _ := json.Marshal(x.Result)
 			t.Errorf("%d %s\n  gelen    %s\n  beklenen %s", i, x.Method, a, b)
