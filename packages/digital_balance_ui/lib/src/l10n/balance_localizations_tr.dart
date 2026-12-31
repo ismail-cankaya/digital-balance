@@ -1960,4 +1960,74 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String todayElsewhere(String device, String time) {
     return '$device: $time';
   }
+
+  @override
+  String get hoursFree => 'Serbest';
+
+  @override
+  String get hoursTimed => 'Saatli';
+
+  @override
+  String get hoursFreeNote => 'Bu gün saat sınırı yok.';
+
+  @override
+  String get hoursSchool => 'Okul düzeni';
+
+  @override
+  String get hoursSchoolDone => 'Okul düzeni kondu';
+
+  @override
+  String get hoursAllFree => 'Hepsi serbest';
+
+  @override
+  String get hoursAllFreeDone => 'Bütün günler serbest';
+
+  @override
+  String get hoursCopy => 'Başka günlere kopyala';
+
+  @override
+  String get hoursCopyTitle => 'Saatleri kopyala';
+
+  @override
+  String get hoursCopyAll => 'Hepsi';
+
+  @override
+  String get hoursCopyDo => 'Kopyala';
+
+  @override
+  String get hoursEdit => 'Saat aralığı';
+
+  @override
+  String get hoursUndo => 'Geri al';
+
+  @override
+  String get hoursLeave => 'Kaydetmeden çıkılsın mı?';
+
+  @override
+  String get hoursLeaveDo => 'Çık';
+
+  @override
+  String hoursCopied(String days) {
+    return 'Kopyalandı: $days';
+  }
+
+  @override
+  String hoursRemoved(String time) {
+    return '$time silindi';
+  }
+
+  @override
+  String hoursTail(String time) {
+    return 'önceki günden $time\'a kadar';
+  }
+
+  @override
+  String hoursTailNote(String time) {
+    return 'Önceki günün saati $time bitiyor.';
+  }
+
+  @override
+  String hoursTooMany(int n) {
+    return 'En çok $n farklı saat aralığı kaydedilebilir.';
+  }
 }

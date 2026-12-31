@@ -231,6 +231,86 @@ class _RuleButtons extends StatelessWidget {
   }
 }
 
+/// Kullanım saatleri sayfasının altı: saat dışında ne olacağı, ek süre ve bugün uygulamama.
+class _HoursExtra extends ConsumerWidget {
+  const _HoursExtra({
+    required this.host,
+    required this.account,
+    required this.note,
+    required this.canAsk,
+    required this.onAsk,
+    required this.onSkip,
+    required this.action,
+    required this.onAction,
+  });
+  final BalanceHost host;
+  final BalanceAccount account;
+  final String note;
+  final bool Function(BalanceRule r) canAsk;
+  final void Function(BalanceRule r) onAsk, onSkip;
+  final BalanceAction action;
+  final ValueChanged<BalanceAction> onAction;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = balanceL10n(context);
+    // Sayfa açıkken durum değişebilir.
+    final rule = ref
+        .watch(balanceProvider(host))
+        .value
+        ?.where((a) => a.sid == account.sid)
+        .firstOrNull
+        ?.hours;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GroupTitle(l10n.balanceHoursActionLabel),
+        ChoiceButtons<BalanceAction>(
+          options: {
+            for (final a
+                in account.shared || account.kid
+                    ? balanceSharedActions
+                    : balanceActions(ref, host))
+              a: balanceActionText(l10n, a),
+          },
+          value: action,
+          onChanged: onAction,
+        ),
+        const SizedBox(height: 16),
+        if (rule case final r?) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (canAsk(r))
+                SoftButton(
+                  label: l10n.balanceAskMore,
+                  onPressed: () => onAsk(r),
+                ),
+              SoftButton(
+                label: r.skipped
+                    ? l10n.balanceApplyAgain
+                    : l10n.balanceSkipToday,
+                onPressed: () => onSkip(r),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+        ],
+        if (account.admin) ...[
+          Text(
+            account.shared
+                ? l10n.balanceSharedAdminWarning
+                : l10n.balanceAdminWarning,
+          ),
+          const SizedBox(height: 12),
+        ],
+        Text(note),
+      ],
+    );
+  }
+}
+
 /// Düzenlenen bir kullanım saati.
 class _Window {
   _Window(this.days, this.from, this.to);

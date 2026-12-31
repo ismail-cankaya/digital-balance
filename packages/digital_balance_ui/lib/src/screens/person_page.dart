@@ -7,6 +7,7 @@ import '../model.dart';
 import '../motion.dart';
 import '../state.dart';
 import '../text.dart';
+import '../week_hours.dart';
 import '../wheel.dart';
 import '../widgets.dart';
 import 'app_picker.dart';
@@ -15,6 +16,7 @@ import 'breaks.dart';
 import 'categories.dart';
 import 'day_limits.dart';
 import 'frame.dart';
+import 'hours_page.dart';
 import 'kids.dart';
 import 'lend.dart';
 import 'parent_password.dart';
@@ -379,15 +381,44 @@ class _PersonBodyState extends ConsumerState<PersonBody>
   Future<void> _editHours() async {
     if (!await _ready() || !mounted) return;
     final a = _latest;
-    final picked = await showBalanceDialog<_LimitChoice>(
-      context: context,
-      builder: (_) => _HoursDialog(
-        account: a,
-        note: _note(a),
-        canAsk: a.hours != null && _canAsk(a.hours!),
+    final group = a.shared || a.kid;
+    final before =
+        a.hours?.action ?? (group ? BalanceAction.dim : BalanceAction.lock);
+    var action = before;
+    await Navigator.of(context).push(
+      balanceRoute(
+        (_) => WeekHoursPage(
+          title: balanceL10n(context).balanceHoursTitle,
+          note: balanceL10n(context).balanceHoursNote,
+          host: host,
+          bar: widget.bar,
+          initial: WeekHours.of(a.hours?.windows ?? const []),
+          fresh: const HourSpan(9 * 60, 21 * 60),
+          school: true,
+          extraChanged: () => action != before,
+          extra: (context, refresh) => _HoursExtra(
+            host: host,
+            account: a,
+            note: _note(a),
+            canAsk: _canAsk,
+            onAsk: _ask,
+            onSkip: (r) => _change((api) => api.skip(a.sid, r.id, !r.skipped)),
+            action: action,
+            onAction: (v) {
+              action = v;
+              refresh();
+            },
+          ),
+          save: (hours) => switch (a.hours) {
+            _ when !hours.isFree => _change(
+              (api) => api.hours(a.sid, hours.windows, action),
+            ),
+            final r? => _remove(r),
+            null => Future.value(true),
+          },
+        ),
       ),
     );
-    if (picked != null && mounted) await _apply(picked, a.hours, null);
   }
 
   Future<void> _editHomework() async {
@@ -615,7 +646,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
   Future<void> _exempt(BalanceApp app, bool on) =>
       _change((api) => api.exempt(widget.account.sid, app.id, on));
 
-  Future<void> _remove(BalanceRule r) async {
+  Future<bool> _remove(BalanceRule r) async {
     final l10n = balanceL10n(context);
     final ok = await confirmDialog(
       context,
@@ -627,12 +658,12 @@ class _PersonBodyState extends ConsumerState<PersonBody>
       confirmLabel: l10n.balanceRemove,
       cancelLabel: l10n.back,
     );
-    if (ok && mounted) {
-      await _change(
-        (api) => api.remove(widget.account.sid, r.id),
-        done: l10n.doneRemoved,
-      );
-    }
+    return ok &&
+        mounted &&
+        await _change(
+          (api) => api.remove(widget.account.sid, r.id),
+          done: l10n.doneRemoved,
+        );
   }
 
   VoidCallback? _when(VoidCallback f) => busy ? null : f;

@@ -3427,6 +3427,126 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'{device}: {time}'**
   String todayElsewhere(String device, String time);
+
+  /// No description provided for @hoursFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest'**
+  String get hoursFree;
+
+  /// No description provided for @hoursTimed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatli'**
+  String get hoursTimed;
+
+  /// No description provided for @hoursFreeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün saat sınırı yok.'**
+  String get hoursFreeNote;
+
+  /// No description provided for @hoursSchool.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okul düzeni'**
+  String get hoursSchool;
+
+  /// No description provided for @hoursSchoolDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okul düzeni kondu'**
+  String get hoursSchoolDone;
+
+  /// No description provided for @hoursAllFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi serbest'**
+  String get hoursAllFree;
+
+  /// No description provided for @hoursAllFreeDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün günler serbest'**
+  String get hoursAllFreeDone;
+
+  /// No description provided for @hoursCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka günlere kopyala'**
+  String get hoursCopy;
+
+  /// No description provided for @hoursCopyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatleri kopyala'**
+  String get hoursCopyTitle;
+
+  /// No description provided for @hoursCopyAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsi'**
+  String get hoursCopyAll;
+
+  /// No description provided for @hoursCopyDo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get hoursCopyDo;
+
+  /// No description provided for @hoursEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat aralığı'**
+  String get hoursEdit;
+
+  /// No description provided for @hoursUndo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get hoursUndo;
+
+  /// No description provided for @hoursLeave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydetmeden çıkılsın mı?'**
+  String get hoursLeave;
+
+  /// No description provided for @hoursLeaveDo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çık'**
+  String get hoursLeaveDo;
+
+  /// No description provided for @hoursCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyalandı: {days}'**
+  String hoursCopied(String days);
+
+  /// No description provided for @hoursRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} silindi'**
+  String hoursRemoved(String time);
+
+  /// No description provided for @hoursTail.
+  ///
+  /// In tr, this message translates to:
+  /// **'önceki günden {time}\'a kadar'**
+  String hoursTail(String time);
+
+  /// No description provided for @hoursTailNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki günün saati {time} bitiyor.'**
+  String hoursTailNote(String time);
+
+  /// No description provided for @hoursTooMany.
+  ///
+  /// In tr, this message translates to:
+  /// **'En çok {n} farklı saat aralığı kaydedilebilir.'**
+  String hoursTooMany(int n);
 }
 
 class _BalanceLocalizationsDelegate

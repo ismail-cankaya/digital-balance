@@ -1183,5 +1183,60 @@
   "sharedLimitMissed": "Yeni süre şu bilgisayarda değişmedi: {device}. Açıkken yeniden kaydedin.",
   "@sharedLimitMissed": {"placeholders": {"device": {"type": "String"}}},
   "todayElsewhere": "{device}: {time}",
-  "@todayElsewhere": {"placeholders": {"device": {"type": "String"}, "time": {"type": "String"}}}
+  "@todayElsewhere": {"placeholders": {"device": {"type": "String"}, "time": {"type": "String"}}},
+  "hoursFree": "Serbest",
+  "hoursTimed": "Saatli",
+  "hoursFreeNote": "Bu gün saat sınırı yok.",
+  "hoursSchool": "Okul düzeni",
+  "hoursSchoolDone": "Okul düzeni kondu",
+  "hoursAllFree": "Hepsi serbest",
+  "hoursAllFreeDone": "Bütün günler serbest",
+  "hoursCopy": "Başka günlere kopyala",
+  "hoursCopyTitle": "Saatleri kopyala",
+  "hoursCopyAll": "Hepsi",
+  "hoursCopyDo": "Kopyala",
+  "hoursEdit": "Saat aralığı",
+  "hoursUndo": "Geri al",
+  "hoursLeave": "Kaydetmeden çıkılsın mı?",
+  "hoursLeaveDo": "Çık",
+  "hoursCopied": "Kopyalandı: {days}",
+  "@hoursCopied": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursRemoved": "{time} silindi",
+  "@hoursRemoved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursTail": "önceki günden {time}'a kadar",
+  "@hoursTail": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursTailNote": "Önceki günün saati {time} bitiyor.",
+  "@hoursTailNote": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursTooMany": "En çok {n} farklı saat aralığı kaydedilebilir.",
+  "@hoursTooMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -38,6 +38,7 @@ class BalanceFrame extends StatelessWidget {
     required this.child,
     this.bar,
     this.person,
+    this.bottom,
   });
   final String title;
   final BalanceHost host;
@@ -45,9 +46,13 @@ class BalanceFrame extends StatelessWidget {
   final BalancePersonPick? person;
   final Widget child;
 
+  /// Altta sabit duran çubuk.
+  final Widget? bottom;
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(title)),
+    bottomNavigationBar: bottom,
     body: host.activity(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

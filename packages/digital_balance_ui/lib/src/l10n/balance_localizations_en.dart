@@ -1983,4 +1983,74 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String todayElsewhere(String device, String time) {
     return '$device: $time';
   }
+
+  @override
+  String get hoursFree => 'Free';
+
+  @override
+  String get hoursTimed => 'Set hours';
+
+  @override
+  String get hoursFreeNote => 'No hours are set for this day.';
+
+  @override
+  String get hoursSchool => 'School schedule';
+
+  @override
+  String get hoursSchoolDone => 'School schedule applied';
+
+  @override
+  String get hoursAllFree => 'All free';
+
+  @override
+  String get hoursAllFreeDone => 'Every day is free';
+
+  @override
+  String get hoursCopy => 'Copy to other days';
+
+  @override
+  String get hoursCopyTitle => 'Copy hours';
+
+  @override
+  String get hoursCopyAll => 'All';
+
+  @override
+  String get hoursCopyDo => 'Copy';
+
+  @override
+  String get hoursEdit => 'Time range';
+
+  @override
+  String get hoursUndo => 'Undo';
+
+  @override
+  String get hoursLeave => 'Leave without saving?';
+
+  @override
+  String get hoursLeaveDo => 'Leave';
+
+  @override
+  String hoursCopied(String days) {
+    return 'Copied: $days';
+  }
+
+  @override
+  String hoursRemoved(String time) {
+    return '$time deleted';
+  }
+
+  @override
+  String hoursTail(String time) {
+    return 'until $time from the day before';
+  }
+
+  @override
+  String hoursTailNote(String time) {
+    return 'The hours of the day before end at $time.';
+  }
+
+  @override
+  String hoursTooMany(int n) {
+    return 'You can save up to $n different time ranges.';
+  }
 }
