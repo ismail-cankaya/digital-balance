@@ -115,6 +115,8 @@ type Shade struct {
 	Paused bool `json:"paused"`
 	// Blocked: süre dolmadı, App bu hesapta kapalı; Ask izin isteğinindir, "closed": istenemez.
 	Blocked bool `json:"blocked"`
+	// Site: kapalı olan tarayıcıdaki site; ekranda sekmeyi kapatma düğmesi olur.
+	Site bool `json:"site,omitempty"`
 	// Homework: Blocked, ama yalnız ödev saatinde; Until biteceği an.
 	Homework bool `json:"homework"`
 	// Break: zorunlu mola; Until biteceği saat.
@@ -221,6 +223,7 @@ type live struct {
 
 	due        []int64       // karartan kurallar
 	blocked    *App          // karartan kapalı uygulama
+	last       *App          // son sayılan uygulama
 	pad        bool          // parola kutusu dinleniyor
 	openUntil  time.Duration // Awake; parola doğru, seçim bu ana dek yapılabilir
 	parent     bool          // "Ben kullanıyorum": kilide, uykuya ya da parentIdle'a dek sayılmaz
@@ -512,7 +515,15 @@ func (e *Engine) count(wall time.Time, up, awake, step time.Duration, woke bool,
 		if act.Sound {
 			l.lastSound = awake
 		}
+		if known {
+			l.app = e.siteIn(a, act.App)
+			if b := l.last; act.raw && b != nil && l.app != nil && b.isSite() && slices.ContainsFunc(l.app.Keys, func(k string) bool { return slices.Contains(b.Keys[1:], k) }) {
+				l.app = b // siteyi yalnız yardımcı okur: onu kapatmak siteyi unutturmasın
+			}
+			act.App = l.app
+		}
 		l.app = e.tag(l.app)
+		l.last = l.app
 		// Yardımcı yanıt vermezken istisna tanınmaz: onu kapatmak süreyi serbest bırakmasın.
 		l.exempt = nil
 		if known && !act.raw {
@@ -570,7 +581,7 @@ func (e *Engine) count(wall time.Time, up, awake, step time.Duration, woke bool,
 			case r.Action == ActionDim:
 				l.due = append(l.due, r.ID)
 				if dim == nil {
-					dim = &Shade{App: r.App.Name, Minutes: v.Today, Ask: a.asks[r.ID].State, Hours: r.hours(), rule: r.ID}
+					dim = &Shade{App: r.App.Name, Site: l.app != nil && l.app.isSite() && (r.App.isSite() || r.Category() != ""), Minutes: v.Today, Ask: a.asks[r.ID].State, Hours: r.hours(), rule: r.ID}
 					if dim.Hours {
 						dim.Until = openText(e.local(a, wall), v.Until)
 					}
@@ -587,10 +598,12 @@ func (e *Engine) count(wall time.Time, up, awake, step time.Duration, woke bool,
 		}
 		l.blocked = nil
 		if a.blocks(l.app, awake) && (dim == nil || dim.App != "") {
-			dim, l.due, l.blocked = a.appShade(l.app), nil, l.app
+			x := e.closedApp(l.app, awake, a.blocks)
+			dim, l.due, l.blocked = a.appShade(x), nil, x
 			e.padFor(w, dim)
 		} else if h := e.homeworkState(a, wall); h.On && a.distracts(l.app, awake) && (dim == nil || dim.App != "") {
-			dim, l.due, l.blocked = &Shade{App: l.app.Name, Blocked: true, Homework: true, Ask: appClosed, Until: openText(e.local(a, wall), h.Until)}, nil, l.app
+			x := e.closedApp(l.app, awake, a.distracts)
+			dim, l.due, l.blocked = &Shade{App: x.Name, Blocked: true, Site: x.isSite(), Homework: true, Ask: appClosed, Until: openText(e.local(a, wall), h.Until)}, nil, x
 			e.padFor(w, dim)
 		}
 		l.onBreak = false
@@ -662,13 +675,20 @@ func (e *Engine) seen(a *App) {
 	if a == nil {
 		return
 	}
-	if old, ok := e.apps[a.Keys[0]]; ok && old.Name == a.Name && slices.Equal(old.Keys, a.Keys) {
-		return
+	if a.isSite() {
+		b := a.browser()
+		e.seen(&b)
 	}
 	x := *a
-	x.Category, x.System = "", false // yalnız öndeki uygulamanındır
+	x.Category, x.System, x.In = "", false, "" // yalnız öndeki uygulamanındır
+	if x.isSite() {
+		x.Keys = x.Keys[:1] // tarayıcı değişebilir
+	}
+	if old, ok := e.apps[x.Keys[0]]; ok && old.Name == x.Name && slices.Equal(old.Keys, x.Keys) {
+		return
+	}
 	e.apps[x.Keys[0]] = x
-	if err := e.s.saveApp(*a); err != nil {
+	if err := e.s.saveApp(x); err != nil {
 		e.o.Log.Warn("uygulama adı yazılamadı", "err", err)
 	}
 }
@@ -976,6 +996,9 @@ func (e *Engine) used(a *account) []AppUse {
 func (e *Engine) useList(a *account, apps map[string]time.Duration) []AppUse {
 	sum := map[string]time.Duration{}
 	for k, d := range apps {
+		if strings.HasPrefix(k, insideKey) {
+			continue
+		}
 		for _, r := range a.rules {
 			if slices.Contains(r.App.Keys, k) {
 				k = r.App.Keys[0]
@@ -1087,9 +1110,9 @@ func (e *Engine) State() ([]AccountState, error) {
 		}
 		st.Homework = e.homeworkState(a, now)
 		if a.blocks(front, e.o.Awake()) && !(st.Now.Over && st.Now.App == "") {
-			st.Now = Now{Reason: NowBlocked, App: front.Name}
+			st.Now = Now{Reason: NowBlocked, App: e.closedApp(front, e.o.Awake(), a.blocks).Name}
 		} else if st.Homework.On && a.distracts(front, e.o.Awake()) && !(st.Now.Over && st.Now.App == "") {
-			st.Now = Now{Reason: NowHomework, App: front.Name}
+			st.Now = Now{Reason: NowHomework, App: e.closedApp(front, e.o.Awake(), a.distracts).Name}
 		}
 		if st.Breaks = a.breaks; st.Own && a.rest.until > e.o.Uptime() && !(st.Now.Over && st.Now.App == "") {
 			st.Now = Now{Reason: NowBreak}
@@ -1187,6 +1210,9 @@ func (e *Engine) saveRule(sid string, r Rule, days LimitDays) error {
 func (e *Engine) resolve(ctx context.Context, sid, id string) (App, error) {
 	if _, ok := categoryApp(id); ok { // yalnız SaveLimit kabul eder
 		return App{}, ErrNoApp
+	}
+	if x, ok := siteApp(id); ok {
+		return x, nil
 	}
 	e.mu.Lock()
 	known, ok := e.apps[id]

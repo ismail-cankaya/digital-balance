@@ -21,6 +21,8 @@ type FrontApp struct {
 	Shade bool `json:"-"`
 	// System: Windows'un ya da bu programın kendi dosyası.
 	System bool `json:"system,omitempty"`
+	// Site: öndeki tarayıcıda açık olan site.
+	Site string `json:"site,omitempty"`
 }
 
 const maxFrontKeys = 8

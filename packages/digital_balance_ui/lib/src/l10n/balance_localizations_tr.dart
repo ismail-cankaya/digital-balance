@@ -191,6 +191,12 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceSearchApp => 'Uygulama ara';
 
   @override
+  String get balanceSearchAppOrSite => 'Uygulama ya da site ara';
+
+  @override
+  String get balanceSite => 'Bütün sayfaları';
+
+  @override
   String get balanceNoApps => 'Uygulama bulunamadı';
 
   @override

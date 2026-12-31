@@ -68,6 +68,7 @@ const (
 // Karartma düğmeleri.
 const (
 	shadeMinimize = iota
+	shadeCloseTab
 	shadeAsk
 	shadeSwitch
 	shadeShutdown
@@ -398,6 +399,9 @@ func (s *WindowsShade) buttons(v ShadeView, p padView) (b []int) {
 	if v.Ask != "pending" && v.Ask != "closed" && !v.Paused {
 		b = append(b, shadeAsk)
 	}
+	if v.Site {
+		return append(b, shadeCloseTab, shadeMinimize)
+	}
 	if v.App != "" {
 		return append(b, shadeMinimize, shadeShutdown)
 	}
@@ -408,6 +412,8 @@ func (s *WindowsShade) label(b int, v ShadeView) string {
 	switch b {
 	case shadeMinimize:
 		return lang.T("Uygulamayı küçült", "Minimize the app")
+	case shadeCloseTab:
+		return lang.T("Sekmeyi kapat", "Close the tab")
 	case shadeAsk:
 		if v.Blocked {
 			return lang.T("İzin iste", "Ask for permission")
@@ -584,6 +590,16 @@ func (s *WindowsShade) press(hwnd uintptr, b int) {
 		}
 		if fg != 0 {
 			procShowWindowAsync.Call(fg, swMinimize)
+		}
+	case shadeCloseTab:
+		fg := foreground()
+		if fg == hwnd {
+			fg = s.appWnd
+		}
+		if fg != 0 {
+			closeTab(fg)
+			shellcom.AllowForeground() // odak karartmada kalırsa kapanan site sürüyor sanılır
+			procSetForegroundWindow.Call(fg)
 		}
 	case shadeAsk:
 		s.mu.Lock()

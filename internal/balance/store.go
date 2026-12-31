@@ -167,6 +167,21 @@ func (a *account) countApp(app *App, step time.Duration) {
 	if app == nil || step == 0 {
 		return
 	}
+	if app.isSite() {
+		// Tarayıcının sınırı siteyi de kapsar ama site kendi adına sayılır.
+		site, browser := *app, app.browser()
+		site.Keys = site.Keys[:1]
+		a.addTime(&site, "", step)
+		a.addTime(&browser, insideKey, step)
+		return
+	}
+	a.addTime(app, "", step)
+}
+
+func (a *account) addTime(app *App, prefix string, step time.Duration) {
+	if len(app.Keys) == 0 {
+		return
+	}
 	key := app.Keys[0]
 	for _, r := range a.rules {
 		if r.Category() == "" && r.matches(app) && !slices.Contains(r.App.Keys, key) {
@@ -174,8 +189,8 @@ func (a *account) countApp(app *App, step time.Duration) {
 			break
 		}
 	}
-	a.apps[key] += step
-	a.dirty[key] = true
+	a.apps[prefix+key] += step
+	a.dirty[prefix+key] = true
 }
 
 type store struct {

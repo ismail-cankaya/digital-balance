@@ -19,13 +19,22 @@ Future<BalanceApp?> pickBalanceApp(
   final n = ref.read(balanceProvider(host).notifier);
   return showBalanceDialog<BalanceApp>(
     context: context,
-    builder: (_) => _AppPicker(host: host, load: n.apps),
+    builder: (_) => _AppPicker(
+      host: host,
+      load: n.apps,
+      sites: ref.read(balanceProvider(host)).value?.sites ?? false,
+    ),
   );
 }
 
 /// Yüklü uygulamalardan biri; bilgisayar listeyi hazırlarken yeniden sorulur.
 class _AppPicker extends StatefulWidget {
-  const _AppPicker({required this.host, required this.load});
+  const _AppPicker({
+    required this.host,
+    required this.load,
+    required this.sites,
+  });
+  final bool sites;
   final BalanceHost host;
   final Future<BalanceAppList> Function() load;
 
@@ -79,6 +88,7 @@ class _AppPickerState extends State<_AppPicker> {
       for (final a in _apps)
         if (q.isEmpty || foldForSearch(a.name).contains(q)) a,
     ];
+    final site = widget.sites ? balanceSite(_query) : null;
     return AlertDialog(
       title: Text(l10n.balancePickApp),
       contentPadding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -90,14 +100,26 @@ class _AppPickerState extends State<_AppPicker> {
           children: [
             TextField(
               decoration: InputDecoration(
-                labelText: l10n.balanceSearchApp,
+                labelText: widget.sites
+                    ? l10n.balanceSearchAppOrSite
+                    : l10n.balanceSearchApp,
+                hintText: widget.sites ? 'poki.com' : null,
                 prefixIcon: const Icon(Icons.search),
               ),
               onChanged: (v) => setState(() => _query = v),
             ),
             if (_loading) const LinearProgressIndicator(),
+            if (site != null)
+              ListTile(
+                leading: const Icon(Icons.language),
+                title: Text(site.name),
+                subtitle: Text(l10n.balanceSite),
+                onTap: () => Navigator.of(context).pop(site),
+              ),
             Expanded(
-              child: shown.isEmpty && !_loading
+              child: shown.isEmpty && site != null
+                  ? const SizedBox()
+                  : shown.isEmpty && !_loading
                   ? Center(
                       child: Text(
                         _error == null

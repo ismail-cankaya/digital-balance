@@ -28,6 +28,8 @@ type ShadeView struct {
 	Paused bool `json:"paused"`
 	// Blocked: süre dolmadı, App bu hesapta kapalı.
 	Blocked bool `json:"blocked"`
+	// Site: App tarayıcıdaki bir site; sekmesi buradan kapatılabilir.
+	Site bool `json:"site"`
 	// Homework: yalnız ödev saatinde kapalı, Until biteceği an.
 	Homework bool `json:"homework"`
 	// Break: zorunlu mola, Until'de biter.
@@ -82,6 +84,9 @@ func (v ShadeView) body() string {
 			"“%s” is closed during homework time. Ends: %s.\nYou can use study apps."), cleanApp(v.App), cleanApp(v.Until))
 	case v.Blocked:
 		s := lang.T("Bu uygulamayı ebeveyniniz kapattı.", "A parent closed this app.")
+		if v.Site {
+			s = lang.T("Bu siteyi ebeveyniniz kapattı.", "A parent closed this site.")
+		}
 		switch v.Ask {
 		case "":
 			s = lang.T("Ebeveyniniz izin verince açılır.", "It opens when a parent allows it.")

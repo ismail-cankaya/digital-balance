@@ -191,6 +191,12 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceSearchApp => 'Search apps';
 
   @override
+  String get balanceSearchAppOrSite => 'Search apps or a site';
+
+  @override
+  String get balanceSite => 'All of its pages';
+
+  @override
   String get balanceNoApps => 'No apps found';
 
   @override

@@ -241,6 +241,10 @@ func TestVectors(t *testing.T) {
 			if m["adopt"] != true { // 1.3
 				t.Errorf("%d %s adopt yok", i, x.Method)
 			}
+			if m["sites"] != true { // 1.7
+				t.Errorf("%d %s sites yok", i, x.Method)
+			}
+			delete(m, "sites")
 			delete(m, "giveMax")
 			delete(m, "adopt")
 		}

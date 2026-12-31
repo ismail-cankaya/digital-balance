@@ -37,7 +37,12 @@ type AppAsk struct {
 
 // isKnown: uygulama onay açılırken bilgisayardaydı. Asıl adı bilinen bir uygulamanın adlarından
 // biriyse yeter; yardımcı kapalıyken yalnız dosyanın adı okunur.
-func (a *account) isKnown(front *App) bool { return a.known[front.Keys[0]] }
+func (a *account) isKnown(front *App) bool {
+	if front.isSite() { // yeni olan tarayıcıdır
+		return a.known[front.Keys[1]]
+	}
+	return a.known[front.Keys[0]]
+}
 
 func (a *account) want(front *App) int {
 	return slices.IndexFunc(a.wants, func(q AppAsk) bool { return slices.Contains(front.Keys, q.Keys[0]) })
@@ -45,7 +50,7 @@ func (a *account) want(front *App) int {
 
 // appShade kapalı uygulamanın karartma ekranıdır.
 func (a *account) appShade(front *App) *Shade {
-	v := &Shade{App: front.Name, Blocked: true}
+	v := &Shade{App: front.Name, Blocked: true, Site: front.isSite()}
 	switch {
 	case a.listed(front) == AppBlocked:
 		v.Ask = appClosed

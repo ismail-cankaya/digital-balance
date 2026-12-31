@@ -49,6 +49,16 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 5. Modemi yeniden başlatın ya da bir bilgisayarın adresini değiştirin: birkaç dakikada yeniden **Bağlı** yazmalı.
 6. **Kaldır**: ikisinden de kalkmalı.
 
+## Tarayıcı siteleri (1.7)
+
+1. Chrome ve Edge'de YouTube ve poki.com açın: kişinin uygulama listesinde ayrı görünmeli.
+2. Oyunlara 1 dakika koyun, poki.com'da bekleyin: ekran kararmalı. **Sekmeyi kapat** sekmeyi kapatmalı ve ekran açılmalı.
+3. Bir siteyi engelleyin: açınca ekran kararmalı, başka sitede açık kalmalı.
+4. YouTube'da videoyu tam ekran yapın: YouTube'dan saymaya devam etmeli.
+5. Adres çubuğuna başka adres yazıp Enter'a basmadan bekleyin: açık olan site sayılmalı.
+6. Ödev saatinde eba.gov.tr açık kalmalı.
+7. Varsa Firefox, Brave ve Opera ile deneyin.
+
 ## Telefon: günlük süre
 
 1. Telefonda anahtarı açın, bilgisayardan 6 dakika koyun. 5 dakika ve 1 dakika kala haber gelmeli, sonra ekran kapanmalı.

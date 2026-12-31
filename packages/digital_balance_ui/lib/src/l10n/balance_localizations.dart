@@ -404,6 +404,18 @@ abstract class BalanceLocalizations {
   /// **'Uygulama ara'**
   String get balanceSearchApp;
 
+  /// No description provided for @balanceSearchAppOrSite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama ya da site ara'**
+  String get balanceSearchAppOrSite;
+
+  /// No description provided for @balanceSite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün sayfaları'**
+  String get balanceSite;
+
   /// No description provided for @balanceNoApps.
   ///
   /// In tr, this message translates to:

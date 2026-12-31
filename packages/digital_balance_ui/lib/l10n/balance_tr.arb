@@ -138,6 +138,8 @@
   "balancePickApp": "Uygulama seç",
   "balancePick": "Seç",
   "balanceSearchApp": "Uygulama ara",
+  "balanceSearchAppOrSite": "Uygulama ya da site ara",
+  "balanceSite": "Bütün sayfaları",
   "balanceNoApps": "Uygulama bulunamadı",
   "balanceAppLockHint": "Bu uygulama öne gelince ekran kilitlenir. Kilidi açan kişinin kapatmak için 60 saniyesi olur.",
   "balanceApplyAgain": "Bugün yeniden uygula",

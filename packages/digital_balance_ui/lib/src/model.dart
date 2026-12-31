@@ -29,6 +29,21 @@ class BalanceClosedError implements Exception {
 Map<Object?, Object?> _object(Object? v, String what) =>
     v is Map ? v : throw BalanceFormatError(what);
 
+/// Yazılan ya da yapıştırılan adresin sitesi; adres değilse null.
+BalanceApp? balanceSite(String text) {
+  var s = text.trim().toLowerCase();
+  final scheme = s.indexOf('://');
+  if (scheme >= 0) s = s.substring(scheme + 3);
+  s = s.split(RegExp(r'[/?#:]')).first;
+  if (s.startsWith('www.')) s = s.substring(4);
+  return s.length <= 253 &&
+          RegExp(
+            r'^([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$',
+          ).hasMatch(s)
+      ? BalanceApp(id: 'site:$s', name: s)
+      : null;
+}
+
 /// Sınır konabilecek uygulamalar; [ready] false: bilgisayar hâlâ tarıyor.
 class BalanceAppList {
   const BalanceAppList(this.apps, {required this.ready});
@@ -904,7 +919,11 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.giveMax = 60,
     this.engine,
     this.links,
+    this.sites = false,
   });
+
+  /// Tarayıcıdaki sitelere de sınır konabiliyor (motor 1.7).
+  final bool sites;
 
   /// Başka bilgisayarlarla ortak süreler; null: bilgisayar desteklemiyor.
   final List<SharedTime>? links;
@@ -965,6 +984,7 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
         final List<Object?> l => [for (final x in l) ?SharedTime.fromJson(x)],
         _ => null,
       },
+      sites: m['sites'] == true,
       hasWeek: m['week'] == true,
       canAdopt: m['adopt'] == true,
       giveMax: switch (m['giveMax']) {

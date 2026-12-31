@@ -89,6 +89,9 @@ func (e *Engine) categoryOf(a App) string {
 		}
 		return ""
 	}
+	if a.isSite() {
+		return e.siteCategory(a)
+	}
 	return guessCategory(a)
 }
 
@@ -136,6 +139,9 @@ func (e *Engine) usedFor(a *account, r Rule) time.Duration {
 	var d time.Duration
 	if c := r.Category(); c != "" {
 		for k, t := range a.apps {
+			if strings.HasPrefix(k, insideKey) {
+				continue
+			}
 			app := e.appOf(a, k)
 			if e.categoryOf(app) == c && a.exemptApp(&app) == nil {
 				d += t
@@ -148,7 +154,7 @@ func (e *Engine) usedFor(a *account, r Rule) time.Duration {
 			d += a.apps[k]
 		}
 	}
-	return d
+	return d + a.inside(r)
 }
 
 // SetCategory uygulamanın kategorisini seçer; "none" hiçbiri, "" yeniden tahmin edilsin.

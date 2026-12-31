@@ -51,6 +51,8 @@
   "balancePickApp": "Choose app",
   "balancePick": "Choose",
   "balanceSearchApp": "Search apps",
+  "balanceSearchAppOrSite": "Search apps or a site",
+  "balanceSite": "All of its pages",
   "balanceNoApps": "No apps found",
   "balanceAppLockHint": "The screen locks when this app comes to the front. Whoever unlocks it has 60 seconds to close the app.",
   "balanceApplyAgain": "Apply again today",

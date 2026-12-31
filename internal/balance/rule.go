@@ -52,6 +52,10 @@ type App struct {
 	System bool `json:"system,omitempty"`
 	// Category yalnız öndeki uygulamada, kullanım listesinde ve kategori sınırında dolar.
 	Category string `json:"-"`
+	// Site: öndeki tarayıcının sitesi; ayrı sayılan site siteIn ile uygulamanın kendisi olur ve In
+	// tarayıcının adıdır.
+	Site string `json:"site,omitempty"`
+	In   string `json:"-"`
 }
 
 func (a App) valid() bool {

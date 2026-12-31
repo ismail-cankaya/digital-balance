@@ -21,13 +21,14 @@ const maxCachedFiles = 500
 // WindowsApps yüklü uygulamaları ve öndekini tanır.
 type WindowsApps struct {
 	catalog *apps.Catalog
+	sites   *siteReader
 
 	mu    sync.Mutex
 	files map[string]winlist.FileInfo
 }
 
 func NewWindowsApps(log *slog.Logger) *WindowsApps {
-	return &WindowsApps{catalog: apps.NewCatalog(log, apps.Sources()...), files: map[string]winlist.FileInfo{}}
+	return &WindowsApps{catalog: apps.NewCatalog(log, apps.Sources()...), files: map[string]winlist.FileInfo{}, sites: newSiteReader()}
 }
 
 // fileInfo dosyayı bir kez okur.
@@ -63,6 +64,9 @@ func (w *WindowsApps) Front() (FrontApp, bool) {
 	}
 	a, ok := frontApp(f, w.catalog.Match, w.fileInfo)
 	a.System = ownFile(f.Exe)
+	if ok && isBrowser(f.Exe) {
+		a.Site = w.sites.Site(rootOwner(foreground()))
+	}
 	return a, ok
 }
 

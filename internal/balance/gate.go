@@ -39,6 +39,17 @@ type pass struct {
 	day   string
 }
 
+// closedApp karartan uygulamadır: kapalı olan tarayıcının kendisiyse site değil odur. closed, blocks
+// ya da distracts'tır. e.mu altında.
+func (e *Engine) closedApp(front *App, awake time.Duration, closed func(*App, time.Duration) bool) *App {
+	if front.isSite() {
+		if b := front.browser(); closed(e.tag(&b), awake) {
+			return &b
+		}
+	}
+	return front
+}
+
 // gated: hesapta kapalı uygulama olabilir.
 func (a *account) gated() bool {
 	return a.gate != GateOpen || len(a.homework) > 0 || slices.ContainsFunc(a.list, func(x GatedApp) bool { return x.Rule == AppBlocked })
@@ -75,8 +86,14 @@ func (a *account) blocks(front *App, awake time.Duration) bool {
 	return closed && !a.passed(front, awake)
 }
 
-// passed: uygulama ekranda parolayla geçici olarak açıldı.
+// passed: uygulama ekranda parolayla geçici olarak açıldı. Tarayıcı açıldıysa siteleri de açılır;
+// adıyla engellenen site açılmaz.
 func (a *account) passed(front *App, awake time.Duration) bool {
+	if front.isSite() && !slices.ContainsFunc(a.list, func(x GatedApp) bool { return x.Keys[0] == front.Keys[0] && x.Rule == AppBlocked }) {
+		if b := front.browser(); a.passed(&b, awake) {
+			return true
+		}
+	}
 	p, ok := a.passes[front.Keys[0]]
 	return ok && (p.until == 0 && p.day == a.day || p.until > awake)
 }
