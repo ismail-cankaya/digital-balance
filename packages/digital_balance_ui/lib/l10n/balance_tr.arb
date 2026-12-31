@@ -260,17 +260,8 @@
   },
   "balanceHoursTitle": "Kullanım saatleri",
   "balanceNoHours": "Kullanım saati yok",
-  "balanceHoursDialog": "{name}: kullanım saatleri",
-  "@balanceHoursDialog": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "balanceHoursNote": "Bilgisayar seçtiğiniz günlerde yalnız bu saatlerde kullanılır. Günlük süre yine geçerlidir.",
   "balanceHoursActionLabel": "Saat dolunca",
-  "balanceHoursRemove": "Saatleri kaldır",
   "balanceHoursRemoveConfirm": "{name} için kullanım saatleri kaldırılsın mı?",
   "@balanceHoursRemoveConfirm": {
     "placeholders": {
@@ -283,7 +274,6 @@
   "balanceTo": "Bitiş",
   "balanceOvernight": "Bitiş ertesi gündür.",
   "balanceWindowSame": "Başlangıç ve bitiş aynı olamaz.",
-  "balanceWindowNoDay": "En az bir gün seçin.",
   "balanceWindowAdd": "Saat aralığı ekle",
   "balanceWindowRemove": "Saat aralığını sil",
   "balanceExemptAdd": "Sınıra sayılmayan uygulama",
@@ -362,7 +352,6 @@
   "balanceDaysWeekend": "Hafta sonu",
   "balanceDayFree": "Sınır yok",
   "balanceDaysNone": "En az bir güne süre verin",
-  "balanceSchoolNight": "Okul gecesi düzenini doldur",
   "balanceSchoolNightHint": "Okul akşamı 20:30'da, cuma ve cumartesi 22:00'de biter",
   "balanceHolidays": "Tatiller",
   "balanceHolidayAdd": "Tatil ekle",
@@ -644,16 +633,7 @@
   "categoryShared": "Ortak süre",
   "homeworkTitle": "Ödev saati",
   "homeworkHint": "Seçtiğiniz saatlerde yalnız ders uygulamaları açılır",
-  "homeworkDialog": "{name}: ödev saati",
-  "@homeworkDialog": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "homeworkNote": "Bu saatlerde yalnız Ders kategorisindeki uygulamalar açılır. Tarayıcı da gerekiyorsa kategorisini Ders yapın.",
-  "homeworkRemove": "Ödev saatini kaldır",
   "homeworkOn": "Şu an ödev saati, bitiş {when}",
   "@homeworkOn": {
     "placeholders": {
@@ -1095,7 +1075,16 @@
   "lendHint": "Verirken dokunun, onun süresi ve kuralları geçer. Sizin süreniz sayılmaz.",
   "lendAlone": "Verirken \"Birine ver\"e dokunun. Unutursanız sınır uygulanmaz",
   "lendTotal": "{accounts} hesaplarındaki süre {name} için birlikte sayılır",
-  "@lendTotal": {"placeholders": {"name": {"type": "String"}, "accounts": {"type": "String"}}},
+  "@lendTotal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "accounts": {
+        "type": "String"
+      }
+    }
+  },
   "lendWho": "Bu hesabı kim kullanıyor?",
   "lendWhoHint": "Kendi hesabı da varsa onu seçin, süresi iki hesapta birlikte sayılır.",
   "lendOwnAccount": "Kendi hesabıyla birlikte sayılır",
@@ -1113,7 +1102,13 @@
   "lendYouOff": "Süreniz sayılmıyor. Birine verirken dokunmazsanız sınır uygulanmaz.",
   "lendYouNew": "Verdiğiniz kişinin süresi ve kuralları geçerli olur.",
   "lendUsing": "{name} kullanıyor",
-  "@lendUsing": {"placeholders": {"name": {"type": "String"}}},
+  "@lendUsing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "lendUsingAny": "Başkası kullanıyor",
   "lendNoLimit": "Süre sınırı yok, kullanımı sayılıyor.",
   "lendStop": "Hesabı artık yalnız siz mi kullanıyorsunuz?",
@@ -1131,14 +1126,38 @@
   "personFree": "Hafta sonu",
   "personLink": "Bağla",
   "personLinkTitle": "{account} hesabı {name} için bağlansın mı?",
-  "@personLinkTitle": {"placeholders": {"account": {"type": "String"}, "name": {"type": "String"}}},
+  "@personLinkTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "personLinkBody": "Bu hesabın sınırları, bugünkü süresi ve kaydı kişiye geçer. Aynı sınır ikisinde de varsa kişininki kalır, süre dolunca ekran kararır.",
   "personUnlink": "Ayır",
   "personUnlinkTitle": "{account} hesabı {name} kişisinden ayrılsın mı?",
-  "@personUnlinkTitle": {"placeholders": {"account": {"type": "String"}, "name": {"type": "String"}}},
+  "@personUnlinkTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "personUnlinkBody": "Kişinin sınırları bu hesapta artık uygulanmaz. Süresi ve kaydı kişide kalır.",
   "personAccountOf": "{name}: kendi Windows hesabı",
-  "@personAccountOf": {"placeholders": {"name": {"type": "String"}}},
+  "@personAccountOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "phoneLimitDaily": "Günlük süre",
   "phoneLimitAllDay": "Bütün gün",
   "phoneLimitApps": "Her zaman açık uygulamalar",
@@ -1156,34 +1175,97 @@
   "phoneChildWrong": "Parola yanlış",
   "phoneChildWait": "Çok fazla deneme oldu, biraz sonra yeniden deneyin",
   "phoneLimitOutside": "Kullanım saati dışında, {time} açılır",
-  "@phoneLimitOutside": {"placeholders": {"time": {"type": "String"}}},
+  "@phoneLimitOutside": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sharedTitle": "Ortak süre",
   "sharedHint": "İki bilgisayarda geçen süre tek günlük süreden düşer",
   "sharedAdd": "Başka bilgisayar ekle",
   "sharedPickComputer": "Hangi bilgisayarla?",
   "sharedPickPerson": "{device}: hangi kişi?",
-  "@sharedPickPerson": {"placeholders": {"device": {"type": "String"}}},
+  "@sharedPickPerson": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "sharedConfirm": "{name} için süreler birleşsin mi?",
-  "@sharedConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@sharedConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sharedConfirmBody": "İki bilgisayarda geçen süre toplanır.",
   "sharedConfirmLimit": "Günlük süre ikisinde de {time} olur.",
-  "@sharedConfirmLimit": {"placeholders": {"time": {"type": "String"}}},
+  "@sharedConfirmLimit": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sharedJoin": "Birleştir",
   "sharedRemove": "{device} ile ortak süre bitsin mi?",
-  "@sharedRemove": {"placeholders": {"device": {"type": "String"}}},
+  "@sharedRemove": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "sharedRemoveBody": "Her bilgisayar yalnız kendi süresini sayar.",
   "sharedNow": "Bağlı",
   "sharedNever": "Henüz bağlanmadı",
   "sharedSeen": "Son bağlantı {time}",
-  "@sharedSeen": {"placeholders": {"time": {"type": "String"}}},
+  "@sharedSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sharedOff": "{device} bilgisayarına ulaşılamıyor",
-  "@sharedOff": {"placeholders": {"device": {"type": "String"}}},
+  "@sharedOff": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "sharedOld": "Önce {device} bilgisayarında Dijital dengeyi güncelleyin",
-  "@sharedOld": {"placeholders": {"device": {"type": "String"}}},
+  "@sharedOld": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "sharedLimitMissed": "Yeni süre şu bilgisayarda değişmedi: {device}. Açıkken yeniden kaydedin.",
-  "@sharedLimitMissed": {"placeholders": {"device": {"type": "String"}}},
+  "@sharedLimitMissed": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
   "todayElsewhere": "{device}: {time}",
-  "@todayElsewhere": {"placeholders": {"device": {"type": "String"}, "time": {"type": "String"}}},
+  "@todayElsewhere": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "hoursFree": "Serbest",
   "hoursTimed": "Saatli",
   "hoursFreeNote": "Bu gün saat sınırı yok.",
@@ -1240,7 +1322,7 @@
     }
   },
   "hoursClosed": "Kapalı",
-  "hoursClosedNote": "Bu gün bilgisayar kullanılmaz.",
+  "hoursClosedNote": "Bu gün hiç kullanılamaz.",
   "hoursClosedNow": "Kullanım saati dışında",
   "hoursAllClosed": "En az bir gün açık olmalı.",
   "hoursClosedDays": "{days} kapalı",
@@ -1250,5 +1332,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "homeworkNone": "Ödev yok",
+  "homeworkNoneNote": "Bu gün ödev saati yok.",
+  "homeworkRemoveAll": "Hepsini kaldır",
+  "homeworkRemoved": "Ödev saatleri kaldırıldı",
+  "phoneLimitHoursUpdate": "Değiştirmek için telefondaki uygulamayı güncelleyin."
 }

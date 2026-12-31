@@ -327,19 +327,11 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceNoHours => 'No allowed hours set';
 
   @override
-  String balanceHoursDialog(String name) {
-    return '$name: allowed hours';
-  }
-
-  @override
   String get balanceHoursNote =>
       'On the days you choose, the computer can be used only in these hours. The daily time still applies.';
 
   @override
   String get balanceHoursActionLabel => 'When the hours end';
-
-  @override
-  String get balanceHoursRemove => 'Remove hours';
 
   @override
   String balanceHoursRemoveConfirm(String name) {
@@ -357,9 +349,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceWindowSame => 'Start and end can\'t be the same.';
-
-  @override
-  String get balanceWindowNoDay => 'Choose at least one day.';
 
   @override
   String get balanceWindowAdd => 'Add time range';
@@ -531,9 +520,6 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get balanceDaysNone => 'Give time to at least one day';
-
-  @override
-  String get balanceSchoolNight => 'Fill in school night hours';
 
   @override
   String get balanceSchoolNightHint =>
@@ -1027,16 +1013,8 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get homeworkHint => 'Only study apps open during the hours you choose';
 
   @override
-  String homeworkDialog(String name) {
-    return '$name: homework time';
-  }
-
-  @override
   String get homeworkNote =>
       'Only apps in the Study category open in these hours. If the browser is needed too, set its category to Study.';
-
-  @override
-  String get homeworkRemove => 'Remove homework time';
 
   @override
   String homeworkOn(String when) {
@@ -2058,7 +2036,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get hoursClosed => 'Closed';
 
   @override
-  String get hoursClosedNote => 'The computer can\'t be used on this day.';
+  String get hoursClosedNote => 'No use at all on this day.';
 
   @override
   String get hoursClosedNow => 'Outside usage hours';
@@ -2070,4 +2048,20 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String hoursClosedDays(String days) {
     return '$days closed';
   }
+
+  @override
+  String get homeworkNone => 'No homework';
+
+  @override
+  String get homeworkNoneNote => 'No homework time on this day.';
+
+  @override
+  String get homeworkRemoveAll => 'Remove all';
+
+  @override
+  String get homeworkRemoved => 'Homework times removed';
+
+  @override
+  String get phoneLimitHoursUpdate =>
+      'Update the app on the phone to change these.';
 }

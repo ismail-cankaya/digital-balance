@@ -131,7 +131,7 @@ class _ChildPageState extends ConsumerState<ChildPage> {
                 SettingRow(
                   title: l10n.balanceHoursTitle,
                   subtitle: [
-                    ...balanceHoursLines(l10n, r),
+                    ...balanceHoursLines(l10n, r.windows, r.closed),
                     _then(l10n, r.action),
                   ].join('\n'),
                 ),

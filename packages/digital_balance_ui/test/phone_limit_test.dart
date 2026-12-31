@@ -6,7 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _Api implements PhoneLimitApi {
-  PhoneLimit now = const PhoneLimit(allowed: true);
+  PhoneLimit now = const PhoneLimit(allowed: true, windows: []);
   final log = <String>[];
   Object? error;
 
@@ -14,22 +14,23 @@ class _Api implements PhoneLimitApi {
   Future<PhoneLimit> get() async => now;
 
   @override
-  Future<PhoneLimit> set({
-    required List<int> days,
-    required int from,
-    required int to,
-    required Set<String> apps,
-  }) async {
+  Future<PhoneLimit> set(PhoneLimit r) async {
     if (error case final e?) throw e;
-    log.add('set $days $from-$to ${apps.join(',')}');
+    final hours = [
+      for (final w in r.windows ?? const <BalanceWindow>[])
+        '${w.days.join()} ${w.from}-${w.to}',
+    ];
+    log.add('set ${r.days} $hours ${r.closed} ${r.apps.join(',')}');
     return now = PhoneLimit(
       allowed: true,
-      days: days,
-      from: from,
-      to: to,
-      apps: apps,
-      today: days.first,
-      left: Duration(minutes: days.first),
+      days: r.days,
+      from: r.from,
+      to: r.to,
+      windows: r.windows,
+      closed: r.closed,
+      apps: r.apps,
+      today: r.days.first,
+      left: Duration(minutes: r.days.first),
     );
   }
 
@@ -119,12 +120,23 @@ void main() {
 
     await tap(t, l10n.phoneLimitDaily);
     await tap(t, l10n.balanceSave);
-    expect(api.log.last, 'set [120, 120, 120, 120, 120, 120, 120] 0-0 ');
+    expect(api.log.last, 'set [120, 120, 120, 120, 120, 120, 120] [] [] ');
 
     await tap(t, l10n.balanceHoursTitle);
+    await tap(t, l10n.hoursSchool);
+    await t.tap(find.byKey(const ValueKey(('hoursDay', 6))));
+    await t.pumpAndSettle();
+    await tap(t, l10n.hoursClosed);
+    expect(find.text(l10n.hoursClosedNote), findsOne);
+    await t.tap(find.byType(BackButton).last);
+    await t.pumpAndSettle();
     await tap(t, l10n.balanceSave);
-    expect(api.log.last, 'set [120, 120, 120, 120, 120, 120, 120] 480-1260 ');
-    expect(find.text('08:00–21:00'), findsOne);
+    expect(
+      api.log.last,
+      'set [120, 120, 120, 120, 120, 120, 120] '
+      '[12347 09:00-20:30, 5 09:00-22:00] [6] ',
+    );
+    expect(find.textContaining(l10n.hoursClosedDays('Sat')), findsOne);
 
     await tap(t, l10n.phoneLimitApps);
     expect(
@@ -133,14 +145,41 @@ void main() {
     );
     await tap(t, 'Ders');
     await tap(t, l10n.balanceSave);
-    expect(api.log.last, endsWith('480-1260 d'));
+    expect(api.log.last, endsWith('[6] d'));
 
     await tap(t, l10n.phoneLimitDaily);
     await tap(t, l10n.balanceRemove);
-    expect(api.log.last, 'set [0, 0, 0, 0, 0, 0, 0] 480-1260 d');
+    expect(api.log.last, startsWith('set [0, 0, 0, 0, 0, 0, 0] [12347'));
     await tap(t, l10n.balanceHoursTitle);
-    await tap(t, l10n.balanceRemove);
-    expect(api.log.last, 'set [0, 0, 0, 0, 0, 0, 0] 0-0 d');
+    await tap(t, l10n.hoursAllFree);
+    await tap(t, l10n.balanceSave);
+    expect(api.log.last, 'set [0, 0, 0, 0, 0, 0, 0] [] [] d');
+  });
+
+  testWidgets('eski telefonun saati görünür ama değişmez', (t) async {
+    await open(t, const PhoneLimit(allowed: true, from: 480, to: 1260));
+    expect(find.text('08:00–21:00'), findsOne);
+    expect(find.text(l10n.phoneLimitHoursUpdate), findsOne);
+    await tap(t, l10n.balanceHoursTitle);
+    expect(find.text(l10n.hoursSchool), findsNothing);
+  });
+
+  testWidgets('kullanım saati dışında ne zaman açılacağını yazar', (t) async {
+    await open(
+      t,
+      PhoneLimit(
+        allowed: true,
+        windows: const [
+          BalanceWindow(days: [1], from: '09:00', to: '20:00'),
+        ],
+        left: Duration.zero,
+        over: true,
+        outside: true,
+        opens: DateTime(2027, 1, 11, 9),
+        date: '2027-01-09',
+      ),
+    );
+    expect(find.text(l10n.phoneLimitOutside('Mon 09:00')), findsOne);
   });
 
   testWidgets('süre verilir, bugün sınır kaldırılır', (t) async {
@@ -191,12 +230,47 @@ void main() {
     expect(s.outside && s.over && s.hasHours && s.on, isTrue);
     expect(s.left, const Duration(seconds: 30));
     expect(PhoneLimit.fromJson({...m}..remove('left')).left, isNull);
+    expect(s.windows, isNull);
+    expect(s.rule(days: List.filled(7, 0)).toJson(), {
+      'days': List.filled(7, 0),
+      'from': 480,
+      'to': 1260,
+      'apps': ['a'],
+    });
+    final now = PhoneLimit.fromJson({
+      ...m,
+      'windows': [
+        {
+          'days': [1],
+          'from': '09:00',
+          'to': '20:00',
+        },
+      ],
+      'closed': [6],
+      'opens': '2027-01-11T09:00:00',
+      'date': '2027-01-09',
+    });
+    expect(now.opens, DateTime(2027, 1, 11, 9));
+    expect(now.toJson(), containsPair('closed', [6]));
+    expect(now.toJson()['windows'], [
+      {
+        'days': [1],
+        'from': '09:00',
+        'to': '20:00',
+      },
+    ]);
     for (final bad in [
       {
         'days': <Object?>[1],
       },
       {'used': 'x'},
       {'allowed': null},
+      {
+        'windows': [1],
+      },
+      {
+        'closed': ['x'],
+      },
     ]) {
       expect(
         () => PhoneLimit.fromJson({...m, ...bad}),

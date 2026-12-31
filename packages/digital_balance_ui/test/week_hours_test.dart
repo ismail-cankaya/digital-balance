@@ -77,7 +77,9 @@ void main() {
       'over': true,
     })!;
     expect(r.isHours, isTrue);
-    expect(balanceHoursLines(balanceL10nOf('tr'), r), ['Paz kapalı']);
+    expect(balanceHoursLines(balanceL10nOf('tr'), r.windows, r.closed), [
+      'Paz kapalı',
+    ]);
   });
 
   test('kopyalama ve eşitlik', () {

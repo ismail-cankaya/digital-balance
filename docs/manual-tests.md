@@ -66,6 +66,9 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 3. Kapalı günde 15 dakika verin: ekran açılmalı, süre bitince yeniden kararmalı.
 4. Dünü 22:00–02:00, bugünü **Kapalı** yapın: gece 02:00'ye kadar açık kalmalı.
 5. Eski bir uygulamadan saatleri değiştirin: kapalı gün kapalı kalmalı.
+6. Ödev saatini iki güne ayrı koyun: yalnız o saatlerde ders olmayan uygulama kararmalı.
+7. Telefona güncellemeden önce 08:00–21:00 koyun, güncelleyin: yedi günde de aynı saat görünmeli.
+8. Telefonun bugününü **Kapalı** yapın: ekran kapanmalı ve ne zaman açılacağını yazmalı.
 
 ## Telefon: günlük süre
 

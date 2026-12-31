@@ -7,6 +7,8 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.math.abs
 
@@ -26,13 +28,53 @@ data class PhoneClock(
  * dokunmaz. Gün gece yarısı değişir; saati ileri almak yeni gün getirmez.
  */
 class PhoneLimit(private val file: File) {
-    /** Dakika. [days] pazartesiden başlar, 0: o gün sınır yok. [from] ile [to] aynıysa saat sınırı yok. */
+    /** Kullanım saati. [days] 1 (pazartesi) – 7; [to] [from]'dan küçükse ertesi gündür. */
     @Serializable
-    data class Rule(val days: List<Int> = List(7) { 0 }, val from: Int = 0, val to: Int = 0, val apps: Set<String> = emptySet()) {
+    data class Window(val days: List<Int>, val from: Int, val to: Int) {
         val valid
-            get() = days.size == 7 && days.all { it in 0..DAY } && from in 0 until DAY && to in 0 until DAY &&
+            get() = days.isNotEmpty() && days.all { it in 1..7 } && from in 0 until DAY && to in 0 until DAY && from != to
+    }
+
+    /**
+     * Dakika. [days] pazartesiden başlar, 0: o gün sınır yok. Ne [windows] ne [closed] içinde olan günde
+     * saat sınırı yoktur, [closed] günler bütün gün kapalıdır.
+     */
+    @Serializable
+    data class Rule(
+        val days: List<Int> = List(7) { 0 },
+        val windows: List<Window> = emptyList(),
+        val closed: Set<Int> = emptySet(),
+        val apps: Set<String> = emptySet(),
+    ) {
+        val valid
+            get() = days.size == 7 && days.all { it in 0..DAY } &&
+                windows.size <= MAX_WINDOWS && windows.all { it.valid && it.days.none(closed::contains) } &&
+                closed.size < 7 && closed.all { it in 1..7 } &&
                 apps.size <= MAX_APPS && apps.all { it.length in 1..255 }
-        val some get() = from != to || days.any { it > 0 }
+        val some get() = windows.isNotEmpty() || closed.isNotEmpty() || days.any { it > 0 }
+
+        /** [day] gününün [minute] dakikasında kullanılabilir. Önceki geceden sarkan saat de geçer. */
+        fun open(day: Int, minute: Int): Boolean {
+            val before = if (day == 1) 7 else day - 1
+            var chosen = day in closed
+            for (w in windows) {
+                val today = day in w.days
+                chosen = chosen || today
+                if (w.from < w.to) {
+                    if (today && minute in w.from until w.to) return true
+                } else if (today && minute >= w.from || before in w.days && minute < w.to) {
+                    return true
+                }
+            }
+            return !chosen
+        }
+    }
+
+    /** 1.7 ve öncesinin kaydı: her gün aynı tek aralık. */
+    @Serializable
+    private data class Old(val rule: Hours = Hours()) {
+        @Serializable
+        data class Hours(val from: Int = 0, val to: Int = 0)
     }
 
     @Serializable
@@ -55,11 +97,18 @@ class PhoneLimit(private val file: File) {
     enum class Reason { TIME, HOURS }
 
     private val json = Json { ignoreUnknownKeys = true }
-    private var s = runCatching { json.decodeFromString<Saved>(file.readText()) }.getOrDefault(Saved())
+    private var s = runCatching { read(file.readText()) }.getOrDefault(Saved())
     private val front = FrontWindow(false) { it in s.rule.apps }
     private var unsaved = 0L
-    private var minute = 0
+    private var local = LocalDateTime.MIN
+    private val minute get() = local.hour * 60 + local.minute
     private var ticked = false
+
+    private fun read(text: String): Saved {
+        val saved = json.decodeFromString<Saved>(text)
+        val (from, to) = json.decodeFromString<Old>(text).rule
+        return if (from == to) saved else saved.copy(rule = saved.rule.copy(windows = everyDay(from, to)))
+    }
 
     val rule: Rule @Synchronized get() = s.rule
 
@@ -87,17 +136,31 @@ class PhoneLimit(private val file: File) {
             if (!on || s.free) return null
             if (!inHours()) return s.giftMs
             val limit = if (today > 0) (today * MIN - s.usedMs).coerceAtLeast(0) else null
-            val close = if (s.rule.from == s.rule.to) null else Math.floorMod(s.rule.to - minute, DAY) * MIN
+            val close = until(1) { !it }?.let { it * MIN }
             return listOfNotNull(limit, close).minOrNull()?.plus(s.giftMs)
         }
+
+    /** Telefonun günü. */
+    val date: LocalDate @Synchronized get() = local.toLocalDate()
+
+    /** Kullanım saati dışındaysa yeniden açılacağı an, telefonun saatiyle. */
+    val opens: LocalDateTime?
+        @Synchronized get() = if (!on || inHours()) null else until(7) { it }?.let { local.withSecond(0).withNano(0).plusMinutes(it.toLong()) }
+
+    /** [local] gününden [days] gün sonrasına kadar, açıklığın [want] olduğu ilk ana kalan dakika. */
+    private fun until(days: Int, want: (Boolean) -> Boolean): Int? {
+        val edges = (s.rule.windows.flatMap { listOf(it.from, it.to) } + 0).distinct().sorted()
+        for (d in 0..days) for (m in edges) {
+            val left = d * DAY + m - minute
+            if (left > 0 && left <= days * DAY && want(s.rule.open((s.day - 1 + d) % 7 + 1, m))) return left
+        }
+        return null
+    }
 
     /** Ekran kapatılmalı mı: süre doldu ve önde sayılan bir uygulama var. */
     val covered: Boolean @Synchronized get() = over != null && front.closed
 
-    private fun inHours(): Boolean {
-        val (from, to) = s.rule.from to s.rule.to
-        return if (from <= to) from == to || minute in from until to else minute >= from || minute < to
-    }
+    private fun inHours() = s.rule.open(s.day, minute)
 
     @Synchronized
     fun allow(on: Boolean) = save(s.copy(allowed = on))
@@ -136,8 +199,7 @@ class PhoneLimit(private val file: File) {
         val gone = c.elapsed - s.elapsed
         // Aynı açılışta saat, geçen süreden ayrılamaz: ayrılmışsa elle değiştirilmiştir.
         val now = if (same && abs(s.wall + gone - c.wall) > DRIFT) s.wall + gone else c.wall
-        val local = Instant.ofEpochMilli(now).atZone(c.zone)
-        minute = local.hour * 60 + local.minute
+        local = Instant.ofEpochMilli(now).atZone(c.zone).toLocalDateTime()
         val step = if (ticked && same) gone.coerceAtMost(MAX_STEP) else 0
         ticked = true
         var next = s.copy(wall = now, elapsed = c.elapsed, boot = c.boot)
@@ -172,6 +234,10 @@ class PhoneLimit(private val file: File) {
     companion object {
         const val DAY = 24 * 60
         const val MAX_APPS = 200
+        const val MAX_WINDOWS = 60
+
+        /** Aynıysa boş: saat sınırı yok. */
+        fun everyDay(from: Int, to: Int) = if (from == to) emptyList() else listOf(Window((1..7).toList(), from, to))
         private const val MIN = 60_000L
         private const val SAVE_EVERY = 15_000L
         private const val MAX_STEP = 5_000L

@@ -54,7 +54,7 @@ Telefona günlük süre ve kullanım saati koyarsınız, eşli bilgisayardan ya 
 
 1. Süre konacak telefonda **Bu cihaz → Çocuk modu**'nu açın, erişilebilirlik iznini verin ve **Çocuk modu parolası** belirleyin.
 2. Aynı sayfada **Süreyi başka cihazdan ayarla**'yı açın.
-3. Öbür cihazda **Dijital denge**'den telefonu seçin. **Günlük süre**, **Kullanım saatleri** ve **Her zaman açık uygulamalar** oradadır.
+3. Öbür cihazda **Dijital denge**'den telefonu seçin. **Günlük süre**, **Kullanım saatleri** ve **Her zaman açık uygulamalar** oradadır. Saatler bilgisayardaki gibi gün gün konur, bir gün tamamen kapatılabilir (1.8.0). Eskiden koyduğunuz saat bütün günlere geçer.
 
 Süre yalnız ekran açıkken işler. Aramalar ve her zaman açık uygulamalar sayılmaz. Kapanmadan 5 ve 1 dakika önce haber verilir. Süre dolunca telefon, acil arama ve her zaman açık uygulamalar kullanılabilir. **15 dk ver**, **Başka süre ver** ve **Bugün sınır yok** yalnız bugün içindir. Telefonun başında **Süre ver**'e dokunup parolayı yazarak da süre verebilirsiniz.
 

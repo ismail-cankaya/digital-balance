@@ -6,12 +6,14 @@ import '../l10n.dart';
 import '../motion.dart';
 import '../phone_limit.dart';
 import '../text.dart';
+import '../week_hours.dart';
 import '../wheel.dart';
 import '../widgets.dart';
 import 'child_mode.dart' show ChildModeApp;
 import 'day_limits.dart';
 import 'frame.dart';
 import 'give_time.dart';
+import 'hours_page.dart';
 import 'person_page.dart' show PersonMeter;
 
 /// Bir telefonun günlük süresi: bugün kalan, süre verme ve kurallar.
@@ -34,32 +36,19 @@ class _PhoneLimitViewState extends ConsumerState<PhoneLimitView> {
   bool _busy = false;
   BalanceHost get host => widget.host;
 
-  Future<void> _change(
+  Future<bool> _change(
     Future<PhoneLimit> Function(PhoneLimitApi api) f, {
     String? done,
   }) async {
-    if (_busy) return;
+    if (_busy) return false;
     setState(() => _busy = true);
     final n = ref.read(phoneLimitProvider(host).notifier);
     final ok = await saveSetting(context, host, () => n.change(f));
-    if (!mounted) return;
+    if (!mounted) return ok;
     setState(() => _busy = false);
     if (ok) balanceDone(context, host, done ?? balanceL10n(context).doneSaved);
+    return ok;
   }
-
-  Future<void> _set(
-    PhoneLimit s, {
-    List<int>? days,
-    (int, int)? hours,
-    Set<String>? apps,
-  }) => _change(
-    (api) => api.set(
-      days: days ?? s.days,
-      from: hours?.$1 ?? s.from,
-      to: hours?.$2 ?? s.to,
-      apps: apps ?? s.apps,
-    ),
-  );
 
   Future<void> _give(int minutes) => _change(
     (api) => api.give(minutes),
@@ -83,16 +72,28 @@ class _PhoneLimitViewState extends ConsumerState<PhoneLimitView> {
       context: context,
       builder: (_) => _DaysDialog(s.days),
     );
-    if (days != null && mounted) await _set(s, days: days);
+    if (days != null && mounted) {
+      await _change((api) => api.set(s.rule(days: days)));
+    }
   }
 
-  Future<void> _editHours(PhoneLimit s) async {
-    final hours = await showBalanceDialog<(int, int)>(
-      context: context,
-      builder: (_) => _HoursDialog(s),
-    );
-    if (hours != null && mounted) await _set(s, hours: hours);
-  }
+  Future<void> _editHours(PhoneLimit s) => Navigator.of(context).push(
+    balanceRoute(
+      (_) => WeekHoursPage(
+        title: balanceL10n(context).balanceHoursTitle,
+        note: balanceL10n(context).phoneLimitHoursNote,
+        host: host,
+        initial: WeekHours.of(s.windows!, closed: s.closed),
+        max: 60,
+        fresh: const HourSpan(8 * 60, 21 * 60),
+        school: true,
+        closes: true,
+        save: (h) => _change(
+          (api) => api.set(s.rule(windows: h.windows, closed: h.closed)),
+        ),
+      ),
+    ),
+  );
 
   Future<void> _editApps(PhoneLimit s) async {
     final apps = await Navigator.of(context).push(
@@ -103,7 +104,9 @@ class _PhoneLimitViewState extends ConsumerState<PhoneLimitView> {
         ),
       ),
     );
-    if (apps != null && mounted) await _set(s, apps: apps);
+    if (apps != null && mounted) {
+      await _change((api) => api.set(s.rule(apps: apps)));
+    }
   }
 
   List<Widget> _content(BuildContext context, PhoneLimit s) {
@@ -142,10 +145,17 @@ class _PhoneLimitViewState extends ConsumerState<PhoneLimitView> {
           ),
           NavRow(
             title: l10n.balanceHoursTitle,
-            value: s.hasHours
+            subtitle: s.windows == null
+                ? l10n.phoneLimitHoursUpdate
+                : s.hasHours
+                ? balanceHoursLines(l10n, s.windows!, s.closed).join('\n')
+                : null,
+            value: s.windows == null && s.hasHours
                 ? '${_clock(s.from)}–${_clock(s.to)}'
+                : s.hasHours
+                ? null
                 : l10n.phoneLimitAllDay,
-            onTap: _busy ? null : () => _editHours(s),
+            onTap: _busy || s.windows == null ? null : () => _editHours(s),
           ),
           NavRow(
             title: l10n.phoneLimitApps,
@@ -262,7 +272,11 @@ class _Today extends StatelessWidget {
         : s.free
         ? l10n.balanceNowDayOff
         : s.outside
-        ? l10n.phoneLimitOutside(_clock(s.from))
+        ? l10n.phoneLimitOutside(
+            s.opens == null
+                ? _clock(s.from)
+                : balanceWhen(l10n, s.opens!, s.date),
+          )
         : s.over
         ? l10n.balanceOver
         : switch (s.left) {
@@ -377,63 +391,6 @@ class _DaysDialogState extends State<_DaysDialog> {
                 _days.same ? List.filled(7, _minutes) : _days.dayMinutes,
               )
             : null,
-      ),
-    );
-  }
-}
-
-/// Kullanım saatleri; başlangıç ve bitişi dakika olarak döner.
-class _HoursDialog extends StatefulWidget {
-  const _HoursDialog(this.s);
-  final PhoneLimit s;
-  @override
-  State<_HoursDialog> createState() => _HoursDialogState();
-}
-
-class _HoursDialogState extends State<_HoursDialog> {
-  late int _from = widget.s.hasHours ? widget.s.from : 8 * 60;
-  late int _to = widget.s.hasHours ? widget.s.to : 21 * 60;
-
-  Widget _field(String label, int value, ValueChanged<int> set) => PickField(
-    label: label,
-    value: _clock(value),
-    icon: Icons.schedule,
-    onTap: () async {
-      final t = await pickClock(
-        context,
-        TimeOfDay(hour: value ~/ 60, minute: value % 60),
-        title: label,
-      );
-      if (t != null && mounted) setState(() => set(t.hour * 60 + t.minute));
-    },
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = balanceL10n(context);
-    return AlertDialog(
-      scrollable: true,
-      title: Text(l10n.balanceHoursTitle),
-      content: SizedBox(
-        width: 420,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _field(l10n.balanceFrom, _from, (v) => _from = v),
-            const SizedBox(height: 12),
-            _field(l10n.balanceTo, _to, (v) => _to = v),
-            const SizedBox(height: 12),
-            Text(
-              _from == _to ? l10n.balanceWindowSame : l10n.phoneLimitHoursNote,
-            ),
-          ],
-        ),
-      ),
-      actions: _actions(
-        context,
-        remove: widget.s.hasHours ? () => Navigator.pop(context, (0, 0)) : null,
-        save: _from == _to ? null : () => Navigator.pop(context, (_from, _to)),
       ),
     );
   }

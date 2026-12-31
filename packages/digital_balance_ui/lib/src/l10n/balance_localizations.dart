@@ -620,12 +620,6 @@ abstract class BalanceLocalizations {
   /// **'Kullanım saati yok'**
   String get balanceNoHours;
 
-  /// No description provided for @balanceHoursDialog.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name}: kullanım saatleri'**
-  String balanceHoursDialog(String name);
-
   /// No description provided for @balanceHoursNote.
   ///
   /// In tr, this message translates to:
@@ -637,12 +631,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Saat dolunca'**
   String get balanceHoursActionLabel;
-
-  /// No description provided for @balanceHoursRemove.
-  ///
-  /// In tr, this message translates to:
-  /// **'Saatleri kaldır'**
-  String get balanceHoursRemove;
 
   /// No description provided for @balanceHoursRemoveConfirm.
   ///
@@ -673,12 +661,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Başlangıç ve bitiş aynı olamaz.'**
   String get balanceWindowSame;
-
-  /// No description provided for @balanceWindowNoDay.
-  ///
-  /// In tr, this message translates to:
-  /// **'En az bir gün seçin.'**
-  String get balanceWindowNoDay;
 
   /// No description provided for @balanceWindowAdd.
   ///
@@ -979,12 +961,6 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'En az bir güne süre verin'**
   String get balanceDaysNone;
-
-  /// No description provided for @balanceSchoolNight.
-  ///
-  /// In tr, this message translates to:
-  /// **'Okul gecesi düzenini doldur'**
-  String get balanceSchoolNight;
 
   /// No description provided for @balanceSchoolNightHint.
   ///
@@ -1814,23 +1790,11 @@ abstract class BalanceLocalizations {
   /// **'Seçtiğiniz saatlerde yalnız ders uygulamaları açılır'**
   String get homeworkHint;
 
-  /// No description provided for @homeworkDialog.
-  ///
-  /// In tr, this message translates to:
-  /// **'{name}: ödev saati'**
-  String homeworkDialog(String name);
-
   /// No description provided for @homeworkNote.
   ///
   /// In tr, this message translates to:
   /// **'Bu saatlerde yalnız Ders kategorisindeki uygulamalar açılır. Tarayıcı da gerekiyorsa kategorisini Ders yapın.'**
   String get homeworkNote;
-
-  /// No description provided for @homeworkRemove.
-  ///
-  /// In tr, this message translates to:
-  /// **'Ödev saatini kaldır'**
-  String get homeworkRemove;
 
   /// No description provided for @homeworkOn.
   ///
@@ -3557,7 +3521,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @hoursClosedNote.
   ///
   /// In tr, this message translates to:
-  /// **'Bu gün bilgisayar kullanılmaz.'**
+  /// **'Bu gün hiç kullanılamaz.'**
   String get hoursClosedNote;
 
   /// No description provided for @hoursClosedNow.
@@ -3577,6 +3541,36 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'{days} kapalı'**
   String hoursClosedDays(String days);
+
+  /// No description provided for @homeworkNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev yok'**
+  String get homeworkNone;
+
+  /// No description provided for @homeworkNoneNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün ödev saati yok.'**
+  String get homeworkNoneNote;
+
+  /// No description provided for @homeworkRemoveAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hepsini kaldır'**
+  String get homeworkRemoveAll;
+
+  /// No description provided for @homeworkRemoved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev saatleri kaldırıldı'**
+  String get homeworkRemoved;
+
+  /// No description provided for @phoneLimitHoursUpdate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştirmek için telefondaki uygulamayı güncelleyin.'**
+  String get phoneLimitHoursUpdate;
 }
 
 class _BalanceLocalizationsDelegate

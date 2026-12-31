@@ -17,3 +17,4 @@ Dizin `index.sh` ile üretilir.
 | [0011](0011-shared-time.md) | İki bilgisayarın süresini köprüler bildirir, her motor kendi uygular |
 | [0012](0012-browser-sites.md) | Tarayıcıdaki site adres çubuğundan okunur |
 | [0013](0013-closed-days.md) | Kapalı gün saatlerin içinde bir işarettir |
+| [0014](0014-phone-hours-per-day.md) | Telefonun kullanım saatleri de günlere göredir |

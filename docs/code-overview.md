@@ -31,7 +31,7 @@ Bilinen sınırlar: Windows yöneticisi olan kişi hizmeti durdurabilir. `sessio
 
 | Sürüm | Değişiklik |
 |---|---|
-| 1.8.0 | Kullanım saatleri sayfası (`screens/hours_page.dart`): haftanın çubukları, gün sayfası, kopyalama. `WeekHours` (`week_hours.dart`) aralıkları güne göre tutar, birleştirir ve kaydederken aynı saatleri tek satırda toplar. Kapalı gün motorda `ClosedOn` işaretli bir `Window`'dur, en çok aralık 60 ([ADR-0013](adr/0013-closed-days.md)) |
+| 1.8.0 | Kullanım saatleri sayfası (`screens/hours_page.dart`): haftanın çubukları, gün sayfası, kopyalama. `WeekHours` (`week_hours.dart`) aralıkları güne göre tutar, birleştirir ve kaydederken aynı saatleri tek satırda toplar. Kapalı gün motorda `ClosedOn` işaretli bir `Window`'dur, en çok aralık 60 ([ADR-0013](adr/0013-closed-days.md)). Ödev saati ve telefon da aynı sayfayı kullanır; telefonda `PhoneLimit.Rule.open` günün saatine bakar, eski tek aralık okunurken bütün günlere geçer ([ADR-0014](adr/0014-phone-hours-per-day.md)) |
 | 1.1.1 | Süre, saat ve tarih silindirle seçilir (`wheel.dart`); `ChoiceButtons` yazılar sığmayınca liste olur, kelime bölünmez. Motor değişmedi |
 | 1.2.0 | Kişi sayfası: kalan süre, 15 dk ver, Şimdi kilitle ve dört ayar; kalanı **Diğer ayarlar**'da (`PersonSection.more`). "Bu hesabı kardeşim de kullanıyor" ve "Kardeşime verdim" (`lend.dart`) var olan ortak hesap, `childOnly` ve profil çağrılarını sırayla yapar. `BalanceView.top` ilk sayfanın üstüne cihaz seçimi koyar. Motor değişmedi |
 | 1.2.1 | Pencereler `showBalanceDialog` (`motion.dart`) ile açılır: telefonda alttan, geniş ekranda ortadan, 0,2 sn. Motor değişmedi |

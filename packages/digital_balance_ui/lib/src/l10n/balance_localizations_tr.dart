@@ -325,19 +325,11 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceNoHours => 'Kullanım saati yok';
 
   @override
-  String balanceHoursDialog(String name) {
-    return '$name: kullanım saatleri';
-  }
-
-  @override
   String get balanceHoursNote =>
       'Bilgisayar seçtiğiniz günlerde yalnız bu saatlerde kullanılır. Günlük süre yine geçerlidir.';
 
   @override
   String get balanceHoursActionLabel => 'Saat dolunca';
-
-  @override
-  String get balanceHoursRemove => 'Saatleri kaldır';
 
   @override
   String balanceHoursRemoveConfirm(String name) {
@@ -355,9 +347,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceWindowSame => 'Başlangıç ve bitiş aynı olamaz.';
-
-  @override
-  String get balanceWindowNoDay => 'En az bir gün seçin.';
 
   @override
   String get balanceWindowAdd => 'Saat aralığı ekle';
@@ -527,9 +516,6 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get balanceDaysNone => 'En az bir güne süre verin';
-
-  @override
-  String get balanceSchoolNight => 'Okul gecesi düzenini doldur';
 
   @override
   String get balanceSchoolNightHint =>
@@ -1014,16 +1000,8 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
       'Seçtiğiniz saatlerde yalnız ders uygulamaları açılır';
 
   @override
-  String homeworkDialog(String name) {
-    return '$name: ödev saati';
-  }
-
-  @override
   String get homeworkNote =>
       'Bu saatlerde yalnız Ders kategorisindeki uygulamalar açılır. Tarayıcı da gerekiyorsa kategorisini Ders yapın.';
-
-  @override
-  String get homeworkRemove => 'Ödev saatini kaldır';
 
   @override
   String homeworkOn(String when) {
@@ -2035,7 +2013,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get hoursClosed => 'Kapalı';
 
   @override
-  String get hoursClosedNote => 'Bu gün bilgisayar kullanılmaz.';
+  String get hoursClosedNote => 'Bu gün hiç kullanılamaz.';
 
   @override
   String get hoursClosedNow => 'Kullanım saati dışında';
@@ -2047,4 +2025,20 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String hoursClosedDays(String days) {
     return '$days kapalı';
   }
+
+  @override
+  String get homeworkNone => 'Ödev yok';
+
+  @override
+  String get homeworkNoneNote => 'Bu gün ödev saati yok.';
+
+  @override
+  String get homeworkRemoveAll => 'Hepsini kaldır';
+
+  @override
+  String get homeworkRemoved => 'Ödev saatleri kaldırıldı';
+
+  @override
+  String get phoneLimitHoursUpdate =>
+      'Değiştirmek için telefondaki uygulamayı güncelleyin.';
 }

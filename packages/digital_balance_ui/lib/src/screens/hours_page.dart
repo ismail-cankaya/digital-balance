@@ -24,6 +24,7 @@ class WeekHoursPage extends StatefulWidget {
     this.max = 20,
     this.school = false,
     this.closes = false,
+    this.homework = false,
     this.extra,
     this.extraChanged,
   });
@@ -43,6 +44,9 @@ class WeekHoursPage extends StatefulWidget {
 
   /// Bir gün bütünüyle kapatılabilir.
   final bool closes;
+
+  /// Ödev saatleri: aralığı olmayan gün serbest değil, ödevsizdir.
+  final bool homework;
 
   /// true: kaydedildi, sayfa kapanır.
   final Future<bool> Function(WeekHours hours) save;
@@ -120,6 +124,7 @@ class _WeekHoursPageState extends State<WeekHoursPage> {
         day: day,
         fresh: widget.fresh,
         closes: widget.closes,
+        homework: widget.homework,
       ),
     ),
   );
@@ -162,6 +167,7 @@ class _WeekHoursPageState extends State<WeekHoursPage> {
                     key: ValueKey(('hoursDay', d)),
                     hours: hours,
                     day: d,
+                    homework: widget.homework,
                     onTap: _busy ? null : () => _open(d),
                   ),
               ],
@@ -179,11 +185,20 @@ class _WeekHoursPageState extends State<WeekHoursPage> {
                         : () => _put(WeekHours.school(), l10n.hoursSchoolDone),
                   ),
                 SoftButton(
-                  icon: Icons.lock_open_outlined,
-                  label: l10n.hoursAllFree,
+                  icon: widget.homework
+                      ? Icons.delete_outline
+                      : Icons.lock_open_outlined,
+                  label: widget.homework
+                      ? l10n.homeworkRemoveAll
+                      : l10n.hoursAllFree,
                   onPressed: _busy || hours.isFree
                       ? null
-                      : () => _put(WeekHours.free(), l10n.hoursAllFreeDone),
+                      : () => _put(
+                          WeekHours.free(),
+                          widget.homework
+                              ? l10n.homeworkRemoved
+                              : l10n.hoursAllFreeDone,
+                        ),
                 ),
               ],
             ),
@@ -323,10 +338,12 @@ class _DayRow extends StatelessWidget {
     super.key,
     required this.hours,
     required this.day,
+    required this.homework,
     required this.onTap,
   });
   final WeekHours hours;
   final int day;
+  final bool homework;
   final VoidCallback? onTap;
 
   @override
@@ -334,12 +351,12 @@ class _DayRow extends StatelessWidget {
     final l10n = balanceL10n(context);
     final t = Theme.of(context);
     final spans = hours.on(day), tail = hours.tail(day);
-    final text = spans == null
-        ? l10n.hoursFree
+    final text = spans == null && (!homework || tail == 0)
+        ? (homework ? l10n.homeworkNone : l10n.hoursFree)
         : [
             if (tail > 0) l10n.hoursTail(minuteText(tail)),
-            if (spans.isEmpty) l10n.hoursClosed,
-            for (final s in spans) _spanText(s),
+            if (spans?.isEmpty ?? false) l10n.hoursClosed,
+            for (final s in spans ?? const <HourSpan>[]) _spanText(s),
           ].join(', ');
     return MergeSemantics(
       child: Semantics(
@@ -369,7 +386,7 @@ class _DayRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _DayBar(hours, day),
+                      _DayBar(hours, day, homework: homework),
                       const SizedBox(height: 5),
                       Text(
                         text,
@@ -397,9 +414,10 @@ class _DayRow extends StatelessWidget {
 
 /// Günün 24 saati. Açık saatler dolu, önceki günden sarkan ve serbest gün daha soluktur.
 class _DayBar extends StatelessWidget {
-  const _DayBar(this.hours, this.day);
+  const _DayBar(this.hours, this.day, {required this.homework});
   final WeekHours hours;
   final int day;
+  final bool homework;
 
   @override
   Widget build(BuildContext context) {
@@ -412,7 +430,7 @@ class _DayBar extends StatelessWidget {
         painter: _BarPainter(
           track: c.surfaceContainerHighest,
           parts: [
-            if (spans == null) (0, 1440, soft),
+            if (spans == null && !homework) (0, 1440, soft),
             if (hours.tail(day) case final m when m > 0) (0, m, soft),
             for (final s in spans ?? const <HourSpan>[])
               (s.from, s.to > 1440 ? 1440 : s.to, c.primary),
@@ -467,10 +485,11 @@ class _DayPage extends StatefulWidget {
     required this.day,
     required this.fresh,
     required this.closes,
+    required this.homework,
   });
   final BalanceHost host;
   final BalanceBar? bar;
-  final bool closes;
+  final bool closes, homework;
   final ValueNotifier<WeekHours> hours;
   final int day;
   final HourSpan fresh;
@@ -554,7 +573,9 @@ class _DayPageState extends State<_DayPage> {
               ChoiceButtons<_Mode>(
                 options: {
                   _Mode.timed: l10n.hoursTimed,
-                  _Mode.free: l10n.hoursFree,
+                  _Mode.free: widget.homework
+                      ? l10n.homeworkNone
+                      : l10n.hoursFree,
                   if (widget.closes) _Mode.closed: l10n.hoursClosed,
                 },
                 value: spans == null
@@ -565,7 +586,7 @@ class _DayPageState extends State<_DayPage> {
                 onChanged: _mode,
               ),
               const SizedBox(height: 20),
-              _DayBar(hours, widget.day),
+              _DayBar(hours, widget.day, homework: widget.homework),
               const SizedBox(height: 16),
               if (tail > 0)
                 Padding(
@@ -573,7 +594,9 @@ class _DayPageState extends State<_DayPage> {
                   child: Text(l10n.hoursTailNote(minuteText(tail))),
                 ),
               if (spans == null)
-                Text(l10n.hoursFreeNote)
+                Text(
+                  widget.homework ? l10n.homeworkNoneNote : l10n.hoursFreeNote,
+                )
               else if (spans.isEmpty)
                 Text(l10n.hoursClosedNote)
               else ...[

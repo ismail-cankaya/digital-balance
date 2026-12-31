@@ -48,9 +48,13 @@ String balanceWindowText(BalanceLocalizations l10n, BalanceWindow w) =>
     '${balanceDays(l10n, w.days)} ${w.from}–${w.to}';
 
 /// Kullanım saatlerinin satırları: "Hafta içi 09:00–21:00", "Paz kapalı".
-List<String> balanceHoursLines(BalanceLocalizations l10n, BalanceRule r) => [
-  for (final w in r.windows) balanceWindowText(l10n, w),
-  if (r.closed.isNotEmpty) l10n.hoursClosedDays(balanceDays(l10n, r.closed)),
+List<String> balanceHoursLines(
+  BalanceLocalizations l10n,
+  List<BalanceWindow> windows,
+  List<int> closed,
+) => [
+  for (final w in windows) balanceWindowText(l10n, w),
+  if (closed.isNotEmpty) l10n.hoursClosedDays(balanceDays(l10n, closed)),
 ];
 
 String _hoursState(

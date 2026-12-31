@@ -1,6 +1,7 @@
 package io.digitalbalance.phone
 
 import android.content.Context
+import java.time.format.DateTimeFormatter
 
 /** Kapatan ekranın neyi gösterdiği: çocuk modu ya da dolan günlük süre. */
 internal interface CoverFace {
@@ -54,8 +55,15 @@ internal class LimitFace(private val limit: PhoneLimit, private val done: () -> 
         done()
     }
 
+    /** "09:00", yarından sonraysa "salı 09:00". */
+    private fun opens(ctx: Context): String {
+        val at = limit.opens ?: return ""
+        val far = at.toLocalDate() > limit.date.plusDays(1)
+        return at.format(DateTimeFormatter.ofPattern(if (far) "EEEE HH:mm" else "HH:mm", PhoneChildMode.app(ctx).resources(ctx).resources.configuration.locales[0]))
+    }
+
     override fun note(ctx: Context) = if (limit.over == PhoneLimit.Reason.HOURS) {
-        ctx.localized(R.string.limit_opens, "%02d:%02d".format(limit.rule.from / 60, limit.rule.from % 60))
+        ctx.localized(R.string.limit_opens, opens(ctx))
     } else {
         ctx.localized(R.string.limit_tomorrow)
     }

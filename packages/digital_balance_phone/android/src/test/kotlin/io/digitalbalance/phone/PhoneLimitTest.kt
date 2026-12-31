@@ -1,5 +1,7 @@
 package io.digitalbalance.phone
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -35,7 +37,7 @@ class PhoneLimitTest {
 
     private fun limit(minutes: Int = 60, from: Int = 0, to: Int = 0) = PhoneLimit(file).apply {
         allow(true)
-        assertTrue(set(PhoneLimit.Rule(List(5) { minutes } + listOf(120, 0), from, to, setOf("okul"))))
+        assertTrue(set(PhoneLimit.Rule(List(5) { minutes } + listOf(120, 0), PhoneLimit.everyDay(from, to), apps = setOf("okul"))))
         tick()
         open("oyun")
     }
@@ -142,6 +144,72 @@ class PhoneLimitTest {
             wall = next
             l.tick()
             assertEquals(open, l.over == null, "$h")
+        }
+    }
+
+    private fun PhoneLimit.go(day: Int, hour: Int, minute: Int = 0) {
+        elapsed += at(day, hour, minute) - wall
+        wall = at(day, hour, minute)
+        tick()
+    }
+
+    private val weekdays = PhoneLimit.Window(listOf(1, 2, 3, 4), 9 * 60, 20 * 60)
+    private val friday = PhoneLimit.Window(listOf(5), 20 * 60, 60)
+    private val week = PhoneLimit.Rule(windows = listOf(weekdays, friday), closed = setOf(6))
+
+    @Test
+    fun `günlerin saatleri ayrıdır, kapalı gün açılmaz`() {
+        val l = limit(minutes = 0).apply { set(week) }
+        assertEquals(10 * 60 * 60_000L, l.leftMs)
+        l.go(7, 21) // perşembe
+        assertEquals(PhoneLimit.Reason.HOURS, l.over)
+        assertEquals("2027-01-08T20:00", l.opens.toString())
+        l.go(8, 23) // cuma, cumartesi 01:00'e sarkar
+        assertNull(l.opens)
+        assertEquals(2 * 60 * 60_000L, l.leftMs)
+        l.go(9, 0, 59)
+        assertNull(l.over)
+        l.go(9, 1)
+        assertEquals(PhoneLimit.Reason.HOURS, l.over)
+        assertEquals("2027-01-10T00:00", l.opens.toString())
+        l.give(15)
+        assertNull(l.over)
+        l.go(10, 8) // pazar serbest
+        assertNull(l.over)
+        assertEquals(16 * 60 * 60_000L, l.leftMs, "pazartesi gece kapanır")
+        assertEquals(week, PhoneLimit(file).rule)
+    }
+
+    @Test
+    fun `eski kaydın saati bütün günlere geçer`() {
+        file.writeText("""{"allowed":true,"rule":{"days":[60,60,60,60,60,0,0],"from":480,"to":1260,"apps":["okul"]},"usedMs":5000}""")
+        val l = PhoneLimit(file)
+        assertEquals(PhoneLimit.Rule(listOf(60, 60, 60, 60, 60, 0, 0), PhoneLimit.everyDay(480, 1260), apps = setOf("okul")), l.rule)
+        assertEquals(5000L, l.usedMs)
+        l.give(1) // kaydeder
+        assertEquals(l.rule, PhoneLimit(file).rule)
+    }
+
+    private fun ask(text: String, now: PhoneLimit.Rule = PhoneLimit.Rule()) = ruleOf(Json.parseToJsonElement(text).jsonObject, now)
+
+    @Test
+    fun `istek çözülür, eski uygulamanın isteği günlerin saatini silmez`() {
+        val days = """"days":[0,0,0,0,0,0,0],"apps":[]"""
+        assertEquals(
+            PhoneLimit.Rule(windows = listOf(weekdays), closed = setOf(6, 7)),
+            ask("""{$days,"windows":[{"days":[1,2,3,4],"from":"09:00","to":"20:00"}],"closed":[7,6]}"""),
+        )
+        assertEquals(week, ask("""{$days,"from":0,"to":0}""", week))
+        assertEquals(480 to 1260, oldHours(ask("""{$days,"from":480,"to":1260}""", week)!!))
+        assertEquals(PhoneLimit.Rule(), ask("""{$days,"from":0,"to":0}""", PhoneLimit.Rule(windows = PhoneLimit.everyDay(480, 1260))))
+        for (bad in listOf("{}", """{$days}""", """{$days,"windows":[{"days":["x"],"from":"09:00","to":"20:00"}]}""", """{"days":[],"apps":[1],"windows":[]}""", """{$days,"windows":[{"days":[1],"from":"9","to":"20:00"}]}""")) {
+            assertNull(ask(bad), bad)
+        }
+        for (bad in listOf(
+            week.copy(closed = (1..7).toSet()), week.copy(closed = setOf(1)), week.copy(closed = setOf(8)),
+            week.copy(windows = List(61) { friday }), week.copy(windows = listOf(friday.copy(days = emptyList()))),
+        )) {
+            assertFalse(bad.valid)
         }
     }
 

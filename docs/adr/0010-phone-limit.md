@@ -1,6 +1,6 @@
 # ADR-0010: Telefonun günlük süresini telefon sayar
 
-- **Durum:** Kabul (1.5.0)
+- **Durum:** Kabul (1.5.0). Kullanım saatleri 1.8.0'da günlere ayrıldı: [ADR-0014](0014-phone-hours-per-day.md)
 - **Tarih:** 2026-12-31
 - **Karar veren:** Kullanıcı (süre ve kural uzaktan konsun); yöntem öneri
 
@@ -10,7 +10,7 @@ Telefonda yalnız çocuk modu var: ebeveyn telefonu verirken başlatır. Çocuğ
 ## Karar
 1. Süreyi telefonun kendisi sayar ve uygular (`PhoneLimit`). Bilgisayar kapalıyken de geçerlidir. Çocuk modunun erişilebilirlik hizmeti ve kapatan ekranı kullanılır, yeni izin istenmez.
 2. Kural başka cihazdan konur. **Telefonun başında bir kez izin verilir**, bunun için çocuk modu parolası konmuş olmalıdır. Süre konmuşken izni kapatmak ve parolayı değiştirmek şimdiki parolayı ister.
-3. Kural küçüktür: günlere göre süre, tek saat aralığı, her zaman açık uygulamalar. Bilgisayardaki görev, mola ve kategori yoktur.
+3. Kural küçüktür: günlere göre süre, kullanım saatleri, her zaman açık uygulamalar. Bilgisayardaki görev, mola ve kategori yoktur.
 4. Verilen süre günün süresinden önce harcanır, kullanım saati dışında da açar, ertesi güne kalmaz.
 5. Aynı açılışta saat 5 dakikadan çok oynatılırsa geçen süreye güvenilir: tarihi ileri almak yeni gün getirmez.
 6. Çocuk modu açıkken onun süresi geçerlidir, günlük süre işlemez.

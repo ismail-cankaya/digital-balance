@@ -434,18 +434,26 @@ class _PersonBodyState extends ConsumerState<PersonBody>
   Future<void> _editHomework() async {
     if (!await _ready() || !mounted) return;
     final a = _latest;
-    final h = a.homework!;
-    final picked = await showBalanceDialog<_LimitChoice>(
-      context: context,
-      builder: (_) =>
-          _HoursDialog(account: a, note: _note(a), canAsk: false, homework: h),
+    await Navigator.of(context).push(
+      balanceRoute(
+        (_) => WeekHoursPage(
+          title: balanceL10n(context).homeworkTitle,
+          note: balanceL10n(context).homeworkNote,
+          host: host,
+          bar: widget.bar,
+          initial: WeekHours.of(a.homework!.windows),
+          max: widget.list.hoursMax ?? 20,
+          fresh: const HourSpan(17 * 60, 18 * 60),
+          homework: true,
+          extra: (_, _) => _HomeworkExtra(
+            host: host,
+            sid: a.sid,
+            onSkip: (on) => _change((api) => api.homeworkSkip(a.sid, on)),
+          ),
+          save: (hours) => _change((api) => api.homework(a.sid, hours.windows)),
+        ),
+      ),
     );
-    if (picked == null || !mounted) return;
-    if (picked is _SkipLimit) {
-      await _change((api) => api.homeworkSkip(a.sid, picked.on));
-    } else {
-      await _apply(picked, null, null);
-    }
   }
 
   Future<void> _apply(
@@ -472,10 +480,6 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           ),
         );
         if (saved && app == null && mounted) await _copyLimit();
-      case _SaveHours(:final windows, :final action):
-        await _change((api) => api.hours(a.sid, windows, action));
-      case _SaveHomework(:final windows):
-        await _change((api) => api.homework(a.sid, windows));
       case _AskMore():
         await _ask(rule!);
       case _SkipLimit(:final on):
@@ -811,7 +815,9 @@ class _PersonBodyState extends ConsumerState<PersonBody>
           NavRow(
             icon: Icons.nights_stay_outlined,
             title: l10n.balanceHoursTitle,
-            subtitle: h == null ? null : balanceHoursLines(l10n, h).join('\n'),
+            subtitle: h == null
+                ? null
+                : balanceHoursLines(l10n, h.windows, h.closed).join('\n'),
             value: h == null ? l10n.personNone : null,
             onTap: _when(_editHours),
           ),
@@ -1116,7 +1122,7 @@ class _PersonBodyState extends ConsumerState<PersonBody>
                 ActionRow(
                   title: l10n.balanceHoursTitle,
                   subtitle: [
-                    ...balanceHoursLines(l10n, r),
+                    ...balanceHoursLines(l10n, r.windows, r.closed),
                     '${balanceRuleState(l10n, r, a.day)} · ${balanceActionText(l10n, r.action)}',
                   ].join('\n'),
                   label: l10n.balanceChange,

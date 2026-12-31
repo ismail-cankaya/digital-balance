@@ -87,16 +87,13 @@
   "balanceOffDaysValue": "Not applied: {days}",
   "balanceHoursTitle": "Allowed hours",
   "balanceNoHours": "No allowed hours set",
-  "balanceHoursDialog": "{name}: allowed hours",
   "balanceHoursNote": "On the days you choose, the computer can be used only in these hours. The daily time still applies.",
   "balanceHoursActionLabel": "When the hours end",
-  "balanceHoursRemove": "Remove hours",
   "balanceHoursRemoveConfirm": "Remove allowed hours for {name}?",
   "balanceFrom": "Start",
   "balanceTo": "End",
   "balanceOvernight": "Ends the next day.",
   "balanceWindowSame": "Start and end can't be the same.",
-  "balanceWindowNoDay": "Choose at least one day.",
   "balanceWindowAdd": "Add time range",
   "balanceWindowRemove": "Delete time range",
   "balanceExemptAdd": "App that doesn't count toward the limit",
@@ -147,7 +144,6 @@
   "balanceDaysWeekend": "Weekend",
   "balanceDayFree": "No limit",
   "balanceDaysNone": "Give time to at least one day",
-  "balanceSchoolNight": "Fill in school night hours",
   "balanceSchoolNightHint": "Ends at 20:30 on school nights and 22:00 on Friday and Saturday",
   "balanceHolidays": "Holidays",
   "balanceHolidayAdd": "Add holiday",
@@ -286,9 +282,7 @@
   "categoryShared": "Shared time",
   "homeworkTitle": "Homework time",
   "homeworkHint": "Only study apps open during the hours you choose",
-  "homeworkDialog": "{name}: homework time",
   "homeworkNote": "Only apps in the Study category open in these hours. If the browser is needed too, set its category to Study.",
-  "homeworkRemove": "Remove homework time",
   "homeworkOn": "It's homework time, ends {when}",
   "childHomework": "Only study apps open during these hours",
   "balanceNowHomework": "Homework time: {app} is closed",
@@ -572,7 +566,13 @@
   "phoneChildWrong": "Wrong password",
   "phoneChildWait": "Too many attempts, try again later",
   "phoneLimitOutside": "Outside allowed hours, opens at {time}",
-  "@phoneLimitOutside": {"placeholders": {"time": {"type": "String"}}},
+  "@phoneLimitOutside": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sharedTitle": "Shared time",
   "sharedHint": "Time on both computers counts toward one daily limit",
   "sharedAdd": "Add another computer",
@@ -612,8 +612,13 @@
   "hoursTailNote": "The hours of the day before end at {time}.",
   "hoursTooMany": "You can save up to {n} different time ranges.",
   "hoursClosed": "Closed",
-  "hoursClosedNote": "The computer can't be used on this day.",
+  "hoursClosedNote": "No use at all on this day.",
   "hoursClosedNow": "Outside usage hours",
   "hoursAllClosed": "At least one day must be open.",
-  "hoursClosedDays": "{days} closed"
+  "hoursClosedDays": "{days} closed",
+  "homeworkNone": "No homework",
+  "homeworkNoneNote": "No homework time on this day.",
+  "homeworkRemoveAll": "Remove all",
+  "homeworkRemoved": "Homework times removed",
+  "phoneLimitHoursUpdate": "Update the app on the phone to change these."
 }

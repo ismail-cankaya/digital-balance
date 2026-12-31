@@ -14,6 +14,8 @@ class PhoneLimit {
     this.days = const [0, 0, 0, 0, 0, 0, 0],
     this.from = 0,
     this.to = 0,
+    this.windows,
+    this.closed = const [],
     this.apps = const {},
     this.today = 0,
     this.used = Duration.zero,
@@ -21,6 +23,8 @@ class PhoneLimit {
     this.over = false,
     this.outside = false,
     this.free = false,
+    this.opens,
+    this.date = '',
   });
 
   /// Telefonda "Süreyi başka cihazdan ayarla" açık.
@@ -32,8 +36,14 @@ class PhoneLimit {
   /// Pazartesiden başlayan günlük süreler, dakika; 0: sınır yok.
   final List<int> days;
 
-  /// Kullanım saatleri, gün başından dakika; ikisi aynıysa saat sınırı yok.
+  /// 1.7 ve öncesinin her gün aynı saati, gün başından dakika; ikisi aynıysa saat sınırı yok.
   final int from, to;
+
+  /// Günlerin kullanım saatleri; null: telefondaki uygulama 1.8'den eski.
+  final List<BalanceWindow>? windows;
+
+  /// Bütün gün kapalı günler.
+  final List<int> closed;
 
   /// Süre dolunca da açılan ve sayılmayan paketler.
   final Set<String> apps;
@@ -51,7 +61,12 @@ class PhoneLimit {
   /// Bugün sınır uygulanmıyor.
   final bool free;
 
-  bool get hasHours => from != to;
+  /// Kullanım saati dışındaysa yeniden açılacağı an, telefonun saatiyle; [date] onun günü.
+  final DateTime? opens;
+  final String date;
+
+  bool get hasHours =>
+      from != to || (windows?.isNotEmpty ?? false) || closed.isNotEmpty;
   bool get on => hasHours || days.any((m) => m > 0);
 
   factory PhoneLimit.fromJson(Map<String, Object?> m) {
@@ -70,6 +85,20 @@ class PhoneLimit {
       days: days,
       from: at('from'),
       to: at('to'),
+      windows: switch (at<List<Object?>?>('windows')) {
+        final l? => [
+          for (final w in l)
+            BalanceWindow.fromJson(w) ??
+                (throw const BalanceFormatError('windows')),
+        ],
+        null => null,
+      },
+      closed: [
+        for (final d in at<List<Object?>?>('closed') ?? const [])
+          if (d is int) d else throw const BalanceFormatError('closed'),
+      ],
+      opens: DateTime.tryParse(at<String?>('opens') ?? ''),
+      date: at<String?>('date') ?? '',
       apps: {
         for (final a in at<List<Object?>>('apps'))
           if (a is String) a,
@@ -85,17 +114,41 @@ class PhoneLimit {
       free: at('free'),
     );
   }
+
+  /// Aynı telefonun değişen kuralı.
+  PhoneLimit rule({
+    List<int>? days,
+    List<BalanceWindow>? windows,
+    List<int>? closed,
+    Set<String>? apps,
+  }) => PhoneLimit(
+    days: days ?? this.days,
+    from: from,
+    to: to,
+    windows: windows ?? this.windows,
+    closed: closed ?? this.closed,
+    apps: apps ?? this.apps,
+  );
+
+  /// `balance.phone.set`'in parametreleri. Eski telefon `from` ve `to`'ya, yenisi `windows`'a bakar.
+  Map<String, Object?> toJson() => {
+    'days': days,
+    'from': from,
+    'to': to,
+    if (windows case final l?) ...{
+      'windows': [for (final w in l) w.toJson()],
+      'closed': closed,
+    },
+    'apps': [...apps],
+  };
 }
 
 /// Telefona giden istekler; her değişiklik yeni durumu döner.
 abstract interface class PhoneLimitApi {
   Future<PhoneLimit> get();
-  Future<PhoneLimit> set({
-    required List<int> days,
-    required int from,
-    required int to,
-    required Set<String> apps,
-  });
+
+  /// [PhoneLimit.rule] ile değiştirilmiş kuralı koyar.
+  Future<PhoneLimit> set(PhoneLimit rule);
 
   /// Bugün için [minutes] dakika ekler.
   Future<PhoneLimit> give(int minutes);
