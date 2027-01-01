@@ -18,3 +18,4 @@ Dizin `index.sh` ile üretilir.
 | [0012](0012-browser-sites.md) | Tarayıcıdaki site adres çubuğundan okunur |
 | [0013](0013-closed-days.md) | Kapalı gün saatlerin içinde bir işarettir |
 | [0014](0014-phone-hours-per-day.md) | Telefonun kullanım saatleri de günlere göredir |
+| [0015](0015-password-for-shutdown.md) | Kapatma şifresi yalnız sorulan işe yarar |

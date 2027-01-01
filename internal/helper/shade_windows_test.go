@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"os"
 	"testing"
+	"time"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
@@ -118,6 +119,70 @@ func TestShadeDrawPassword(t *testing.T) {
 			}
 		}
 		save("pad" + string(rune('0'+i)))
+	}
+}
+
+// Kapatma şifresi: düğme önce parola sorar, iş yalnız hizmet izin verince yapılır.
+func TestShadePower(t *testing.T) {
+	var did []string
+	s := NewWindowsShade(slog.Default())
+	s.do = func(a string) { did = append(did, a) }
+	s.view = ShadeView{Minutes: 150, Power: "parent"} // ekranın kendisi parolayla açılmıyor
+	list := []monitorArea{{rect{0, 0, 1366, 768}, 96}}
+	draw := func(name string) []shadeHit {
+		t.Helper()
+		s.focus = 0
+		dc, save := testBitmap(t, 1366, 768)
+		hits := s.draw(dc, s.view, list)
+		for _, h := range hits {
+			if h.top < 0 || h.bottom > 768 {
+				t.Errorf("düğme taştı %v", h)
+			}
+		}
+		save(name)
+		return hits
+	}
+	for b, action := range map[int]string{shadeShutdown: "shutdown", shadeSwitch: "switch"} {
+		did = nil
+		if n := len(draw("power-once")); n != 3 {
+			t.Fatalf("düğme sayısı %d", n)
+		}
+		s.press(0, b)
+		if hits := draw("power-" + action); len(hits) != 3 || hits[0].button != shadeField {
+			t.Fatalf("parola sorulmadı: %v", hits)
+		}
+		typeText(s.pad, "gizli")
+		s.press(0, shadeOpen)
+		if in := s.Wait(context.Background(), ShadeReply{State: "keep"}); in.Password != "gizli" || in.Action != action || len(did) != 0 {
+			t.Fatalf("%+v %v", in, did)
+		}
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+		s.Wait(ctx, ShadeReply{State: "wrong", Left: 4})
+		if s.pad.view(time.Now()).power != action || len(did) != 0 {
+			t.Fatal("yanlış parolada iş yapılmamalı")
+		}
+		s.Wait(ctx, ShadeReply{State: "allow", Action: action})
+		if len(did) != 1 || did[0] != action || s.pad.view(time.Now()).power != "" {
+			t.Fatalf("%v", did)
+		}
+	}
+	s.press(0, shadeSwitch)
+	s.press(0, shadeBackOut)
+	if v := s.pad.view(time.Now()); v.power != "" || len(did) != 1 {
+		t.Errorf("vazgeçilemedi %+v %v", v, did)
+	}
+	s.press(0, shadeShutdown)
+	if v := s.pad.view(time.Now().Add(shadePowerFor)); v.power != "" {
+		t.Error("yazılmayınca düğmelere dönülmeli")
+	}
+	// Yalnız bir uygulama karartılmışsa sorulmaz.
+	s.pad.back()
+	s.view.App = "Oyun"
+	s.press(0, shadeShutdown)
+	s.press(0, shadeShutdown)
+	if did[len(did)-1] != "shutdown" || len(did) != 2 {
+		t.Error(did)
 	}
 }
 

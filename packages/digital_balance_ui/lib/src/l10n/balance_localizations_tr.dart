@@ -447,6 +447,33 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   String get balanceParentRemoteOn => 'Sıfırlamayı telefonla sınırla';
 
   @override
+  String get balanceShutdownLock => 'Kapatmadan önce şifre sor';
+
+  @override
+  String get balanceShutdownLockHint =>
+      'Ekran kararmışken kapatmak ve hesap değiştirmek şifre ister';
+
+  @override
+  String get balanceShutdownOnTitle => 'Kapatmadan önce şifre sorulsun';
+
+  @override
+  String get balanceShutdownOffTitle => 'Kapatmadan önce şifre sorulmasın';
+
+  @override
+  String get balanceShutdownOnParent =>
+      'Ekranda ebeveyn parolanız sorulacak. Doğru parola yalnız bilgisayarı kapatır, süre eklemez.';
+
+  @override
+  String get balanceShutdownOnWindows =>
+      'Ekranda bu hesabın Windows şifresi sorulacak. Doğru şifre yalnız bilgisayarı kapatır, süre eklemez.';
+
+  @override
+  String get balanceShutdownTurnOn => 'Aç';
+
+  @override
+  String get balanceShutdownTurnOff => 'Kapat';
+
+  @override
   String get balanceParentRemoteOff => 'Bilgisayardan sıfırlamaya izin ver';
 
   @override

@@ -39,7 +39,7 @@ func TestEnglishTexts(t *testing.T) {
 	for _, v := range []ShadeView{{Minutes: 90}, {Minutes: 60, App: "Chess", Ask: "denied"}, {Hours: true, Until: "tomorrow 09:00", Ask: "pending"}, {Paused: true},
 		{Break: true, Until: "10:00"}, {Homework: true, App: "Chess", Until: "10:00"}, {Blocked: true, App: "Chess"}, {Blocked: true, App: "Chess", Ask: "closed"},
 		{Minutes: 5, Password: "windows"}, {Minutes: 5, Password: "windows", Account: `PC\Ann`}, {Minutes: 5, Password: "parent"}} {
-		texts = append(texts, v.title(), v.body(), v.ask())
+		texts = append(texts, v.title(), v.body(), v.ask(v.Password))
 	}
 	p := newShadePad()
 	for _, s := range []string{"wrong", "wait", "blank", "error"} {

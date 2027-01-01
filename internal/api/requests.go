@@ -57,7 +57,7 @@ var (
 	// localOnly: yalnız bilgisayarın başındaki; kimin istediği ekrandaki hesaptır.
 	localOnly = set("balance.ask", "balance.taskDone")
 	// proven: her işlem kendi kanıtını ister.
-	proven = set(contract.MethodPause, contract.MethodGive)
+	proven = set(contract.MethodPause, contract.MethodGive, contract.MethodShutdownLock)
 )
 
 // methods Yönetici Modu isteyenler dahil bütün isteklerdir.
@@ -218,6 +218,11 @@ func (s *Service) request(ctx context.Context, from contract.From, method string
 			return nil, newErr(contract.CodeInvalid, "on gerekli")
 		}
 		err = b.Pause(p.SID, *p.On)
+	case contract.MethodShutdownLock:
+		if p.On == nil {
+			return nil, newErr(contract.CodeInvalid, "on gerekli")
+		}
+		err = b.SetShutdownLock(*p.On)
 	case contract.MethodGive:
 		err = b.Give(p.SID, p.ID, p.Minutes)
 	default:
@@ -258,6 +263,7 @@ func (s *Service) state(from contract.From) (any, *contract.Error) {
 		categories = append(categories, map[string]any{"id": x.Keys[0], "name": x.Name, "category": x.Category})
 	}
 	out["categories"], out["week"], out["giveMax"], out["adopt"] = categories, true, balance.MaxExtra, true
+	out["shutdownLock"] = b.ShutdownLock()
 	out["sites"], out["hoursMax"] = true, balance.MaxWindows
 	holidays := []holiday{}
 	for _, h := range b.Holidays() {

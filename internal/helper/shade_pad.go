@@ -17,17 +17,21 @@ const (
 	// süreden (balance.chooseTime) uzun olamaz.
 	shadeChooseFor = 55 * time.Second
 	shadeMaxTyped  = 512
+	// shadePowerFor: kapatma şifresi sorulurken bir şey yazılmazsa düğmelere dönülür.
+	shadePowerFor = time.Minute
 )
 
 // ShadeInput, kararan ekranda yazılan parola ya da seçimdir.
 type ShadeInput struct {
 	Password string `json:"password,omitempty"`
 	Choice   string `json:"choice,omitempty"`
+	Action   string `json:"action,omitempty"` // Password yalnız bu iş için: shutdown, switch
 }
 
 // ShadeReply, hizmetin önceki girdiye yanıtıdır.
 type ShadeReply struct {
-	State   string `json:"state"` // "", keep, choose, done, wrong, wait, blank, error
+	State   string `json:"state"`  // "", keep, choose, done, allow, wrong, wait, blank, error
+	Action  string `json:"action"` // allow
 	Left    int    `json:"left"`
 	Seconds int    `json:"seconds"`
 }
@@ -41,6 +45,9 @@ type shadePad struct {
 	left  int
 	until time.Time // choose ve wait'in sonu
 	busy  bool      // gönderildi, yanıt bekleniyor
+	// power: parola ekranı açmak için değil bu iş için yazılıyor; idle'da vazgeçilir.
+	power string
+	idle  time.Time
 	out   chan ShadeInput
 }
 
@@ -55,6 +62,7 @@ type padView struct {
 	hint   string
 	locked bool // yanlış denemelerden sonra bekleniyor
 	busy   bool
+	power  string // parola bu iş için soruluyor
 }
 
 func (p *shadePad) clear() {
@@ -68,13 +76,46 @@ func (p *shadePad) expire(now time.Time) {
 		p.state = ""
 		p.clear()
 	}
+	if p.power != "" && !p.busy && !now.Before(p.idle) {
+		p.leavePower()
+	}
+}
+
+// leavePower kapatma şifresinden çıkar; kilit süresi görünmeye devam eder. p.mu altında.
+func (p *shadePad) leavePower() {
+	p.power = ""
+	p.clear()
+	if p.state != "wait" {
+		p.state = ""
+	}
+}
+
+// askPower parolayı ekranı açmak için değil, action için sorar.
+func (p *shadePad) askPower(action string) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.expire(time.Now())
+	if p.busy || p.state == "choose" {
+		return
+	}
+	p.leavePower()
+	p.power, p.idle = action, time.Now().Add(shadePowerFor)
+}
+
+// back kapatma şifresinden vazgeçer.
+func (p *shadePad) back() {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if !p.busy {
+		p.leavePower()
+	}
 }
 
 func (p *shadePad) view(now time.Time) padView {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.expire(now)
-	v := padView{typed: len(p.typed), choose: p.state == "choose", locked: p.state == "wait", busy: p.busy}
+	v := padView{typed: len(p.typed), choose: p.state == "choose", locked: p.state == "wait", busy: p.busy, power: p.power}
 	switch p.state {
 	case "wrong":
 		v.hint = fmt.Sprintf(lang.T("Şifre yanlış. %d deneme kaldı.", "Wrong password. %d attempts left."), p.left)
@@ -97,6 +138,7 @@ func (p *shadePad) key(c uint16) {
 	if p.busy || p.state == "choose" || p.state == "wait" {
 		return
 	}
+	p.idle = time.Now().Add(shadePowerFor)
 	switch {
 	case c == 8: // geri sil; vekil çift tek harftir
 		n := len(p.typed)
@@ -134,7 +176,7 @@ func (p *shadePad) submit() {
 	if p.busy || len(p.typed) == 0 || p.state == "choose" || p.state == "wait" {
 		return
 	}
-	p.send(ShadeInput{Password: string(utf16.Decode(p.typed))})
+	p.send(ShadeInput{Password: string(utf16.Decode(p.typed)), Action: p.power})
 	p.clear()
 }
 
@@ -158,7 +200,7 @@ func (p *shadePad) reset() {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.clear()
-	p.state, p.busy = "", false
+	p.state, p.busy, p.power = "", false, ""
 	select {
 	case <-p.out:
 	default:
@@ -170,8 +212,10 @@ func (p *shadePad) wait(ctx context.Context, r ShadeReply, limit time.Duration) 
 	p.mu.Lock()
 	if r.State != "keep" {
 		p.busy = false
-		p.state, p.left = r.State, r.Left
+		p.state, p.left, p.idle = r.State, r.Left, time.Now().Add(shadePowerFor)
 		switch r.State {
+		case "allow":
+			p.state, p.power = "", ""
 		case "choose":
 			p.until = time.Now().Add(shadeChooseFor)
 		case "wait":

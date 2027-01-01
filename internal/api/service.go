@@ -400,5 +400,5 @@ func (s *Service) accounts() (any, *contract.Error) {
 		out = append(out, contract.Account{SID: a.SID, Name: a.Name, Admin: a.Admin, Kid: a.Kid, Shared: a.Shared,
 			Limited: s.e.Limited(a.SID), Current: a.Current || a.Own})
 	}
-	return map[string]any{"accounts": out, "any": s.e.AnyLimits()}, nil
+	return map[string]any{"accounts": out, "any": s.e.AnyLimits(), "shutdownLock": s.e.ShutdownLock()}, nil
 }

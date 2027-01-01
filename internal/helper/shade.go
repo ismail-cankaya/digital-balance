@@ -24,6 +24,8 @@ type ShadeView struct {
 	// Account hesabının Windows parolası.
 	Password string `json:"password"`
 	Account  string `json:"account"`
+	// Power doluysa bilgisayarı kapatmak ve hesap değiştirmek de parola ister.
+	Power string `json:"power"`
 	// Paused: süre dolmadı, telefondan ara verildi.
 	Paused bool `json:"paused"`
 	// Blocked: süre dolmadı, App bu hesapta kapalı.
@@ -38,9 +40,9 @@ type ShadeView struct {
 	Lang string `json:"lang"`
 }
 
-// ask, parola kutusunun üstündeki yazıdır.
-func (v ShadeView) ask() string {
-	if v.Password == "windows" {
+// ask, parola kutusunun üstündeki yazıdır; kind: Password ya da Power.
+func (v ShadeView) ask(kind string) string {
+	if kind == "windows" {
 		if v.Account == "" {
 			return lang.T("Yönetici hesabının Windows şifresi", "Windows password of the administrator account")
 		}

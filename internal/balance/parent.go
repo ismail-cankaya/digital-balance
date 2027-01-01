@@ -38,6 +38,7 @@ const (
 const (
 	PadChoose = "choose" // parola doğru, seçim bekleniyor
 	PadDone   = "done"
+	PadAllow  = "allow" // parola doğru, Action yapılabilir; ekran kapalı kalır
 	PadWrong  = "wrong" // Left: kalan deneme
 	PadWait   = "wait"  // Seconds: kilidin kalanı
 	PadBlank  = "blank" // Windows hesabının parolası yok
@@ -81,11 +82,14 @@ func (e *Engine) SetHost(h Host) {
 type ShadeInput struct {
 	Password string `json:"password"`
 	Choice   string `json:"choice"`
+	// Action doluysa parola ekranı açmaz, yalnız bu işe izin verir (PowerShutdown, PowerSwitch).
+	Action string `json:"action"`
 }
 
 // ShadeReply, ekranda gösterilecek durumdur; State boşsa parola bekleniyor.
 type ShadeReply struct {
 	State   string `json:"state"`
+	Action  string `json:"action"` // PadAllow
 	Left    int    `json:"left"`
 	Seconds int    `json:"seconds"`
 }
@@ -242,7 +246,7 @@ func (e *Engine) padInput(session uint32, in ShadeInput) ShadeReply {
 		}
 		return ShadeReply{}
 	case in.Password != "":
-		return e.unlock(session, in.Password)
+		return e.unlock(session, in.Password, in.Action)
 	}
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -253,7 +257,11 @@ func (e *Engine) padInput(session uint32, in ShadeInput) ShadeReply {
 	return ShadeReply{State: PadKeep}
 }
 
-func (e *Engine) unlock(session uint32, password string) ShadeReply {
+// unlock parolayı doğrular. action boşsa ekranın seçimi açılır, doluysa yalnız o işe izin verilir.
+func (e *Engine) unlock(session uint32, password, action string) ShadeReply {
+	if action != "" && action != PowerShutdown && action != PowerSwitch {
+		return ShadeReply{State: PadError}
+	}
 	list, err := e.o.Accounts()
 	if err != nil {
 		e.o.Log.Warn("Windows hesapları okunamadı", "err", err)
@@ -269,7 +277,14 @@ func (e *Engine) unlock(session uint32, password string) ShadeReply {
 	if a := e.who(sid); a != nil && a.kid {
 		name = a.name
 	}
+	var v Shade
+	if a := e.accounts[sid]; a != nil {
+		e.padFor(a, &v)
+	}
 	e.mu.Unlock()
+	if action == "" && v.Password == "" { // bu ekran parolayla açılmaz
+		return ShadeReply{}
+	}
 	if e.o.Verify == nil {
 		err = authz.ErrUnavailable
 	} else {
@@ -278,6 +293,9 @@ func (e *Engine) unlock(session uint32, password string) ShadeReply {
 	var bad *authz.BadPasswordError
 	var locked *authz.LockedOutError
 	switch {
+	case err == nil && action != "":
+		e.event(Event{Kind: EventPower, Account: name, Action: action})
+		return ShadeReply{State: PadAllow, Action: action}
 	case err == nil:
 		e.mu.Lock()
 		l.openUntil = e.o.Awake() + chooseTime

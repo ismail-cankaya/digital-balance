@@ -35,6 +35,8 @@ const (
 	MethodShare    = "balance.share"
 	MethodPause    = "balance.pause"
 	MethodGive     = "balance.give"
+	// MethodShutdownLock kapatma şifresini açar ya da kapatır (1.9); parolayı köprü doğrular.
+	MethodShutdownLock = "balance.shutdownLock"
 
 	// MethodVerify motorun köprüye tek isteğidir: karartılan ekranda yazılan parola doğru mu.
 	MethodVerify = "balance.verify"

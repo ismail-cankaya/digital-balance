@@ -114,6 +114,7 @@ var schema = []string{
 	CREATE TABLE balance_imported (id INTEGER PRIMARY KEY CHECK (id = 1), at INTEGER NOT NULL); -- import.go
 	-- Üç istek türünün numaraları karışmasın.
 	INSERT INTO sqlite_sequence (name, seq) VALUES ('balance_app_asks', %d), ('balance_tasks', %d);`, firstWant, firstTask),
+	`CREATE TABLE balance_options (name TEXT PRIMARY KEY, value INTEGER NOT NULL) WITHOUT ROWID;`, // 1.9
 }
 
 // account, bir Windows hesabının bellekteki durumudur.

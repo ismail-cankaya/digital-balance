@@ -46,7 +46,7 @@ func TestShadeHandler(t *testing.T) {
 	if r, _ := call("shade.wait", `{"state":"wrong","left":2}`); r.(ShadeInput).Password != "wrong" {
 		t.Error("bekleyiş", r)
 	}
-	if s := (ShadeView{Password: "windows", Account: `PC\ismail`}).ask(); s != "ismail hesabının Windows şifresi" {
+	if s := (ShadeView{Password: "windows", Account: `PC\ismail`}).ask("windows"); s != "ismail hesabının Windows şifresi" {
 		t.Errorf("parola yazısı %q", s)
 	}
 	if _, err := call("shade.hide", `{}`); err != nil || f.view != nil {

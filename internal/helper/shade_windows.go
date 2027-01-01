@@ -101,6 +101,8 @@ type WindowsShade struct {
 	Log *slog.Logger
 	// desktop yalnız testlerdedir: pencere görünmeyen bir masaüstünde açılır.
 	desktop windows.Handle
+	// do yalnız testlerdedir: bilgisayar kapanmasın.
+	do func(action string)
 
 	info func(string) winlist.FileInfo
 	pad  *shadePad
@@ -166,8 +168,11 @@ func className(h uintptr) string {
 	return windows.UTF16ToString(class[:max(n, 0)])
 }
 
-// Wait yanıtı kutuya verir ve yazılanı bekler.
+// Wait yanıtı kutuya verir ve yazılanı bekler. Kapatma şifresi doğruysa işi yapar.
 func (s *WindowsShade) Wait(ctx context.Context, r ShadeReply) ShadeInput {
+	if r.State == "allow" {
+		s.act(r.Action)
+	}
 	return s.pad.wait(ctx, r, shadeWaitFor)
 }
 
@@ -390,6 +395,9 @@ func virtualArea(list []monitorArea) (a rect) {
 }
 
 func (s *WindowsShade) buttons(v ShadeView, p padView) (b []int) {
+	if p.power != "" {
+		return []int{shadeField, shadeOpen, shadeBackOut}
+	}
 	if p.choose {
 		return []int{shadeHalfHour, shadeHour, shadeFree, shadeParent, shadeBackOut}
 	}
@@ -408,7 +416,10 @@ func (s *WindowsShade) buttons(v ShadeView, p padView) (b []int) {
 	return append(b, shadeSwitch, shadeShutdown)
 }
 
-func (s *WindowsShade) label(b int, v ShadeView) string {
+func (s *WindowsShade) label(b int, v ShadeView, p padView) string {
+	if b == shadeOpen && p.power != "" {
+		b = map[string]int{"shutdown": shadeShutdown, "switch": shadeSwitch}[p.power]
+	}
 	switch b {
 	case shadeMinimize:
 		return lang.T("Uygulamayı küçült", "Minimize the app")
@@ -448,6 +459,13 @@ func (s *WindowsShade) draw(hdc uintptr, v ShadeView, list []monitorArea) (hits 
 	if p.choose {
 		title, body = lang.T("Ne kadar açılsın?", "How long should it stay open?"), lang.T("“Ben kullanıyorum” süreyi saymaz; ekran kilitlenince, bilgisayar uyuyunca ya da yarım saat dokunulmayınca biter.", "“I'm using it” doesn't count time; it ends when the screen locks, the computer sleeps or after half an hour without input.")
 	}
+	kind := v.Password
+	if p.power != "" {
+		title, body, kind = lang.T("Kapatmak için şifre gerekiyor", "A password is needed to shut down"), lang.T("Şifre yalnız bilgisayarı kapatır. Süre eklenmez, ekran açılmaz.", "The password only shuts down the computer. It doesn't add time or open the screen."), v.Power
+		if p.power == "switch" {
+			title, body = lang.T("Hesap değiştirmek için şifre gerekiyor", "A password is needed to switch accounts"), lang.T("Açık programlar kapanmaz. Süre eklenmez, ekran açılmaz.", "Open programs aren't closed. It doesn't add time or open the screen.")
+		}
+	}
 	brush, _, _ := procCreateSolidBrush.Call(shadeBack)
 	full := rect{0, 0, all.right - all.left, all.bottom - all.top}
 	procFillRect.Call(hdc, uintptr(unsafe.Pointer(&full)), brush)
@@ -460,7 +478,7 @@ func (s *WindowsShade) draw(hdc uintptr, v ShadeView, list []monitorArea) (hits 
 		w := min(scale(620), width-scale(32))
 		x := left + (width-w)/2
 		y := top + height/2 - scale(130)
-		if v.Password != "" {
+		if kind != "" {
 			y = max(top+height/2-scale(270), top+scale(16))
 		}
 		text := func(t string, size, weight int, color, flags uintptr, rc rect) rect {
@@ -482,7 +500,7 @@ func (s *WindowsShade) draw(hdc uintptr, v ShadeView, list []monitorArea) (hits 
 		for i, b := range s.buttons(v, p) {
 			bw := min(scale(300), w)
 			if b == shadeField {
-				rc = text(v.ask(), 15, 600, shadeText, dtCenter|dtWordBreak|dtNoPrefix, rect{x, y, x + w, y})
+				rc = text(v.ask(kind), 15, 600, shadeText, dtCenter|dtWordBreak|dtNoPrefix, rect{x, y, x + w, y})
 				y = rc.bottom + scale(8)
 			}
 			r := rect{left + (width-bw)/2, y, left + (width+bw)/2, y + scale(48)}
@@ -493,7 +511,7 @@ func (s *WindowsShade) draw(hdc uintptr, v ShadeView, list []monitorArea) (hits 
 			if b == shadeField {
 				drawField(hdc, r, p, i == s.focus, scale, color)
 			} else {
-				drawButton(hdc, r, s.label(b, v), int(scale(17)), int(scale(16)), int(scale(2)), color)
+				drawButton(hdc, r, s.label(b, v, p), int(scale(17)), int(scale(16)), int(scale(2)), color)
 			}
 			hits = append(hits, shadeHit{r, b})
 			y = r.bottom + scale(12)
@@ -618,25 +636,58 @@ func (s *WindowsShade) press(hwnd uintptr, b int) {
 		s.pad.submit()
 		s.focus = 0
 	case shadeHalfHour, shadeHour, shadeFree, shadeParent, shadeBackOut:
+		if b == shadeBackOut && s.pad.view(time.Now()).power != "" {
+			s.pad.back()
+			break
+		}
 		s.pad.choose(shadeChoices[b])
 	case shadeSwitch:
-		// Oturum açma ekranı gelir; programlar açık kalır.
-		if r, _, err := procWTSDisconnectSession.Call(0, uintptr(0xFFFFFFFF), 0); r == 0 {
-			s.Log.Warn("oturum ayrılamadı", "err", err)
-			procLockWorkStation.Call()
+		if s.locked() {
+			s.pad.askPower("switch")
+			break
 		}
+		s.act("switch")
 	case shadeShutdown:
+		if s.locked() {
+			s.pad.askPower("shutdown")
+			break
+		}
 		if s.asked.IsZero() {
 			s.asked = time.Now()
 			break
 		}
 		s.asked = time.Time{}
+		s.act("shutdown")
+	}
+	procInvalidateRect.Call(hwnd, 0, 1)
+}
+
+// locked: kapatma ve hesap değiştirme parola istiyor.
+func (s *WindowsShade) locked() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.view.Power != "" && s.view.App == ""
+}
+
+// act bilgisayarı kapatır ya da oturumu ayırır.
+func (s *WindowsShade) act(action string) {
+	if s.do != nil {
+		s.do(action)
+		return
+	}
+	switch action {
+	case "switch":
+		// Oturum açma ekranı gelir; programlar açık kalır.
+		if r, _, err := procWTSDisconnectSession.Call(0, uintptr(0xFFFFFFFF), 0); r == 0 {
+			s.Log.Warn("oturum ayrılamadı", "err", err)
+			procLockWorkStation.Call()
+		}
+	case "shutdown":
 		// Zorlanmaz: kaydedilmemiş iş varsa Windows sorar.
 		if err := (power.WindowsOS{}).Shutdown(false, 0, false, "Süre sınırı ekranından kapatıldı"); err != nil {
 			s.Log.Warn("bilgisayar kapatılamadı", "err", err)
 		}
 	}
-	procInvalidateRect.Call(hwnd, 0, 1)
 }
 
 func shadeWndProc(hwnd, m, wp, lp uintptr) uintptr {
@@ -645,9 +696,9 @@ func shadeWndProc(hwnd, m, wp, lp uintptr) uintptr {
 	v := s.view
 	s.mu.Unlock()
 	pad := s.pad.view(time.Now())
-	if pad.choose != s.drawn.choose { // parola doğru ya da seçim bitti: sıra baştan
+	if pad.choose != s.drawn.choose || pad.power != s.drawn.power { // başka soru: sıra baştan
 		s.focus = -1
-		if !pad.choose {
+		if pad.power != "" || !pad.choose && v.Password != "" {
 			s.focus = 0
 		}
 	}

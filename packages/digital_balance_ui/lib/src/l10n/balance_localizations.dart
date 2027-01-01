@@ -830,6 +830,54 @@ abstract class BalanceLocalizations {
   /// **'Sıfırlamayı telefonla sınırla'**
   String get balanceParentRemoteOn;
 
+  /// Ayar: karartılmış ekranda kapatma ve hesap değiştirme şifre ister
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatmadan önce şifre sor'**
+  String get balanceShutdownLock;
+
+  /// Ayarın açıklaması
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran kararmışken kapatmak ve hesap değiştirmek şifre ister'**
+  String get balanceShutdownLockHint;
+
+  /// Ayarı açan pencerenin başlığı
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatmadan önce şifre sorulsun'**
+  String get balanceShutdownOnTitle;
+
+  /// Ayarı kapatan pencerenin başlığı
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatmadan önce şifre sorulmasın'**
+  String get balanceShutdownOffTitle;
+
+  /// Ebeveyn parolası varken pencerenin yazısı
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekranda ebeveyn parolanız sorulacak. Doğru parola yalnız bilgisayarı kapatır, süre eklemez.'**
+  String get balanceShutdownOnParent;
+
+  /// Ebeveyn parolası yokken pencerenin yazısı
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekranda bu hesabın Windows şifresi sorulacak. Doğru şifre yalnız bilgisayarı kapatır, süre eklemez.'**
+  String get balanceShutdownOnWindows;
+
+  /// Ayarı açan düğme
+  ///
+  /// In tr, this message translates to:
+  /// **'Aç'**
+  String get balanceShutdownTurnOn;
+
+  /// Ayarı kapatan düğme
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get balanceShutdownTurnOff;
+
   /// No description provided for @balanceParentRemoteOff.
   ///
   /// In tr, this message translates to:

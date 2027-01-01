@@ -41,7 +41,7 @@ Motorun köprüye tek isteği `balance.verify` `{key, password}`: kararan ekrand
 
 ## Kumandaların metotları
 
-`balance.get`, `balance.week` ve `balance.childOn` herkese açıktır. `balance.ask` ve `balance.taskDone` yalnız `local` ister. `balance.pause` ve `balance.give` `proof`, ötekiler `admin` ister.
+`balance.get`, `balance.week` ve `balance.childOn` herkese açıktır. `balance.ask` ve `balance.taskDone` yalnız `local` ister. `balance.pause`, `balance.give` ve `balance.shutdownLock` `proof`, ötekiler `admin` ister.
 
 | Metot | `params` |
 |---|---|
@@ -75,6 +75,7 @@ Motorun köprüye tek isteği `balance.verify` `{key, password}`: kararan ekrand
 | `balance.taskDone` | `{id}` — ekrandaki hesap görevi bitirdiğini bildirir; yalnız `local` |
 | `balance.pause` | `{sid, on: bool}` — ekran kararır, süre durur; `false` devam ettirir |
 | `balance.give` | `{sid, id?, minutes: 1…1440}` — istek gelmeden süre verir; `id` yoksa bilgisayarın süresi |
+| `balance.shutdownLock` (1.9) | `{on: bool}` — karartılmış ekranda kapatma ve hesap değiştirme parola istesin. Parolayı köprü daha önce doğrular. Yalnız `balance.get` yanıtında `shutdownLock` varsa sorulabilir |
 
 `balance.week` dışında hepsi güncel listeyi döner: `{accounts: [{sid, name, admin, current, day, usedSeconds, zone?, clockBehind?, rules: [{id, minutes, action, skipped, over, remainingSeconds, app?: {id, name}, extraSeconds?, request?: {id, at, state, minutes}, offDays?, off?, exempt?, todayMinutes, dayMinutes?}], apps?: [{id, name, usedSeconds}], hours?, exempt?: [{id, name}], now?, shared?, child?}], holidays?: [{first, last}]}`.
 
@@ -89,6 +90,7 @@ Motorun köprüye tek isteği `balance.verify` `{key, password}`: kararan ekrand
 - `gate: {mode, apps: [{id, name, rule}]}`: izinli ve engelli uygulamalar; alan yoksa bilgisayar bilmez. Kapalı uygulama öndeyken `now` `{reason: "blocked", app}` olur ve ekran kararır. `requests: [{id, at, app: {id, name}}]`: bekleyen izin istekleri; alan yoksa bilgisayar `approve` bilmez.
 - Kategoriler: `balance.save` `app: "cat:game"` (`video`, `chat`, `study`) ile kategoriye ortak süre koyar; kural `category` taşır. Uygulama ve kategori kurallarında `usedSeconds` bugün sayılan süredir. `apps` öğelerinde `category` (yoksa kategorisiz). Yanıtın üst düzeyinde `categories: [{id, name, category}]` elle seçilenlerdir; alan yoksa bilgisayar kategori bilmez.
 - `homework: {windows, on, until, skipped}`: ödev saatleri; `on` ise şu an sürüyor ve `until` bitişi (bilgisayarın saatiyle). Alan yoksa bilgisayar bilmez. Ders olmayan uygulama öndeyken `now` `{reason: "homework", app}`.
+- `shutdownLock` (1.9): kapatma şifresi açık mı. Alan yoksa motor bilmez. `balance.accounts` yanıtında da vardır: açıkken doğrulanabilecek bir parola hep olmalıdır.
 - `giveMax` (1.1): `balance.give` ve `balance.answer` ile bir kerede verilebilecek en uzun süre, dakika. Alan yoksa yalnız 15, 30 ve 60 verilir. Ek süre yalnız o gün geçerlidir; ertesi güne kalmaz.
 - `hoursMax` (1.8): `balance.hours` ve `balance.homework` için en çok aralık. Alan yoksa 20'dir ve bilgisayar `closed` bilmez.
 - `sites: true` (1.7): tarayıcıdaki siteler de uygulama gibidir. Kimlik `site:<ad>` (`site:poki.com`), alt adları da kapsar; uygulama kimliği alan bütün isteklerde geçer ve `balance.apps` listesinde olması gerekmez. Bilinen ya da seçilen siteler `apps` listesinde ayrı gelir, ötekiler tarayıcının süresindedir.

@@ -70,6 +70,16 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 7. Telefona güncellemeden önce 08:00–21:00 koyun, güncelleyin: yedi günde de aynı saat görünmeli.
 8. Telefonun bugününü **Kapalı** yapın: ekran kapanmalı ve ne zaman açılacağını yazmalı.
 
+## Kapatma şifresi (1.9)
+
+1. **Ebeveyn parolası** sayfasında **Kapatmadan önce şifre sor**'u açın: şifre istemeli.
+2. Süreyi doldurun, **Bilgisayarı kapat**'a iki kez basın: şifre sorulmalı. Yanlış yazın: kalan deneme yazmalı.
+3. **Vazgeç**'e basın: düğmeler geri gelmeli.
+4. Doğru şifreyle **Hesap değiştir**'i deneyin: oturum açma ekranı gelmeli. Geri dönünce ekran hâlâ karanlık olmalı.
+5. Doğru şifreyle **Bilgisayarı kapat**'ı deneyin: bilgisayar kapanmalı.
+6. Yalnız bir oyuna süre koyup doldurun: kapatma şifre istememeli.
+7. Ayarı kapatın: şifre istemeli, sonra kapatma yine serbest olmalı.
+
 ## Telefon: günlük süre
 
 1. Telefonda anahtarı açın, bilgisayardan 6 dakika koyun. 5 dakika ve 1 dakika kala haber gelmeli, sonra ekran kapanmalı.

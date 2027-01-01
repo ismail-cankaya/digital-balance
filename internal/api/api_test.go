@@ -247,6 +247,10 @@ func TestVectors(t *testing.T) {
 			if m["hoursMax"] != float64(balance.MaxWindows) { // 1.8
 				t.Errorf("%d %s hoursMax %v", i, x.Method, m["hoursMax"])
 			}
+			if m["shutdownLock"] != false { // 1.9
+				t.Errorf("%d %s shutdownLock %v", i, x.Method, m["shutdownLock"])
+			}
+			delete(m, "shutdownLock")
 			delete(m, "hoursMax")
 			delete(m, "sites")
 			delete(m, "giveMax")
@@ -291,7 +295,7 @@ func TestPermissions(t *testing.T) {
 			}
 		}
 	}
-	for _, m := range []string{contract.MethodPause, contract.MethodGive} {
+	for _, m := range []string{contract.MethodPause, contract.MethodGive, contract.MethodShutdownLock} {
 		if _, err := h.call(admin, m, map[string]any{"sid": kidSID, "on": true}); err == nil || err.Data["reason"] != contract.ReasonProof {
 			t.Errorf("%s kanıtsız: %v", m, err)
 		}
@@ -302,6 +306,20 @@ func TestPermissions(t *testing.T) {
 		}
 	}
 	h.write(contract.Message{V: 9, ID: 900, Method: "balance.get"})
+}
+
+func TestShutdownLock(t *testing.T) {
+	h := newRig(t, nil).dial().start()
+	proof := contract.From{Admin: true, Proof: true}
+	if _, err := h.call(proof, contract.MethodShutdownLock, map[string]any{}); err == nil || err.Code != contract.CodeInvalid {
+		t.Errorf("on olmadan: %v", err)
+	}
+	for _, on := range []bool{true, false} {
+		var got struct{ ShutdownLock bool }
+		if err := json.Unmarshal(h.must(proof, contract.MethodShutdownLock, map[string]any{"on": on}), &got); err != nil || got.ShutdownLock != on {
+			t.Errorf("%v: %+v %v", on, got, err)
+		}
+	}
 }
 
 func TestAccounts(t *testing.T) {

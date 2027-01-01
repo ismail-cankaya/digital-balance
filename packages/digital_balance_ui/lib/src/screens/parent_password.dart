@@ -74,14 +74,16 @@ Future<void> showProofDialog(
   required bool windows,
   required String admin,
   required Future<void> Function(String proof, String? account) submit,
+  String? body,
+  String? confirm,
 }) => showBalanceDialog<bool>(
   context: context,
   barrierDismissible: false,
   builder: (context) => _SecretDialog(
     host: host,
     title: title,
-    body: (_) => null,
-    confirm: balanceL10n(context).quickConfirm,
+    body: (_) => body,
+    confirm: confirm ?? balanceL10n(context).quickConfirm,
     windows: windows,
     admin: admin,
     submit: (_, v) => submit(v.proof, v.account),
@@ -98,9 +100,13 @@ class ParentPasswordGroup extends ConsumerWidget {
     required this.parent,
     required this.admin,
     this.titled = true,
+    this.shutdownLock,
   });
   final BalanceHost host;
   final BalanceParent parent;
+
+  /// Kapatmadan önce şifre sorulması; null: motor bilmiyor, satır görünmez.
+  final bool? shutdownLock;
   final bool titled;
 
   /// Hesap kutusuna önceden yazılan Windows yöneticisi; bilinmiyorsa boş.
@@ -164,6 +170,27 @@ class ParentPasswordGroup extends ConsumerWidget {
     );
   }
 
+  Future<void> _shutdown(BuildContext context, WidgetRef ref, bool on) {
+    final l10n = balanceL10n(context);
+    final n = ref.read(balanceProvider(host).notifier);
+    return showProofDialog(
+      context,
+      host: host,
+      title: on ? l10n.balanceShutdownOnTitle : l10n.balanceShutdownOffTitle,
+      body: on
+          ? (parent.set
+                ? l10n.balanceShutdownOnParent
+                : l10n.balanceShutdownOnWindows)
+          : null,
+      confirm: on ? l10n.balanceShutdownTurnOn : l10n.balanceShutdownTurnOff,
+      windows: !parent.set,
+      admin: admin,
+      submit: (proof, account) => n.change(
+        (api) => api.shutdownLock(on, account: account, password: proof),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = balanceL10n(context);
@@ -204,6 +231,13 @@ class ParentPasswordGroup extends ConsumerWidget {
             onPressed: () => open(_Task.remove),
           ),
         ],
+        if (shutdownLock case final on?)
+          SwitchRow(
+            title: l10n.balanceShutdownLock,
+            subtitle: l10n.balanceShutdownLockHint,
+            value: on,
+            onChanged: (v) => _shutdown(context, ref, v),
+          ),
       ],
     );
   }

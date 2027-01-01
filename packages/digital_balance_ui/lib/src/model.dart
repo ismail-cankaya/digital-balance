@@ -928,7 +928,11 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
     this.engine,
     this.links,
     this.sites = false,
+    this.shutdownLock,
   });
+
+  /// Karartılmış ekranda kapatmak şifre ister; null: 1.9 öncesi motor, ayar yok.
+  final bool? shutdownLock;
 
   /// Tarayıcıdaki sitelere de sınır konabiliyor (motor 1.7).
   final bool sites;
@@ -996,6 +1000,9 @@ class BalanceList extends UnmodifiableListView<BalanceAccount> {
         _ => null,
       },
       sites: m['sites'] == true,
+      shutdownLock: m['shutdownLock'] is bool
+          ? m['shutdownLock'] as bool
+          : null,
       hasWeek: m['week'] == true,
       canAdopt: m['adopt'] == true,
       giveMax: switch (m['giveMax']) {
@@ -1190,6 +1197,14 @@ abstract interface class BalanceApi {
 
   /// Kumandanın onay anahtarını (base64 SPKI) koyar; boş metin kaldırır. Yönetici Modu ister.
   Future<BalanceList> quickKey(String key);
+
+  /// Karartılmış ekranda kapatmanın şifre istemesi. Kanıt: ebeveyn parolası, konmamışsa
+  /// [account] Windows yöneticisininki.
+  Future<BalanceList> shutdownLock(
+    bool on, {
+    String? account,
+    required String password,
+  });
 
   /// Hızlı işlem; açık Yönetici Modu yetmez. Kanıt [signature] ya da [password]: ebeveyn
   /// parolası, konmamışsa [account] hesabının Windows parolası.
@@ -1424,6 +1439,16 @@ class BalanceClient implements BalanceApi {
     'account': ?account,
     'windowsPassword': ?windowsPassword,
     'resetRemote': ?resetRemote,
+  });
+  @override
+  Future<BalanceList> shutdownLock(
+    bool on, {
+    String? account,
+    required String password,
+  }) => _call('balance.shutdownLock', {
+    'on': on,
+    'account': ?account,
+    'password': password,
   });
   @override
   Future<String> quickNonce() async =>

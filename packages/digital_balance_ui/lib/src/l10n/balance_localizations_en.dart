@@ -451,6 +451,33 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   String get balanceParentRemoteOn => 'Limit resetting to the phone';
 
   @override
+  String get balanceShutdownLock => 'Ask for the password before shutdown';
+
+  @override
+  String get balanceShutdownLockHint =>
+      'On the black screen, shutting down and switching accounts need the password';
+
+  @override
+  String get balanceShutdownOnTitle => 'Ask before shutdown';
+
+  @override
+  String get balanceShutdownOffTitle => 'Don\'t ask before shutdown';
+
+  @override
+  String get balanceShutdownOnParent =>
+      'The screen will ask for your parent password. It only shuts down the computer and doesn\'t add time.';
+
+  @override
+  String get balanceShutdownOnWindows =>
+      'The screen will ask for this account\'s Windows password. It only shuts down the computer and doesn\'t add time.';
+
+  @override
+  String get balanceShutdownTurnOn => 'Turn on';
+
+  @override
+  String get balanceShutdownTurnOff => 'Turn off';
+
+  @override
   String get balanceParentRemoteOff => 'Allow resetting on the computer';
 
   @override

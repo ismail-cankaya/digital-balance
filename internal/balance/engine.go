@@ -111,6 +111,8 @@ type Shade struct {
 	// Account parolası sorulan Windows hesabıdır.
 	Password string `json:"password"`
 	Account  string `json:"account"`
+	// Power doluysa kapatma ve hesap değiştirme de parola ister; değerleri Password'ünkülerdir.
+	Power string `json:"power"`
 	// Paused: kural değil, telefondan ara verildi.
 	Paused bool `json:"paused"`
 	// Blocked: süre dolmadı, App bu hesapta kapalı; Ask izin isteğinindir, "closed": istenemez.
@@ -134,6 +136,7 @@ const (
 	EventAskDone = "askDone" // istek yanıtlandı ya da düştü
 	// Kararan ekran.
 	EventUnlock      = "unlock"      // parolayla açıldı; Action: seçim
+	EventPower       = "power"       // parolayla kapatma ya da hesap değiştirme; Action: PowerShutdown, PowerSwitch
 	EventBadPassword = "badPassword" // ekranda yanlış parola
 	EventChildOn     = "childOn"     // "Şimdi çocuk kullanıyor" açıldı
 	EventShadeClosed = "shadeClosed" // karartma penceresi dışarıdan kapatıldı; yeniden açıldı
@@ -257,6 +260,8 @@ type Engine struct {
 	gone        []int64                 // düşen istekler; tick duyurur
 	host        Host
 	elsewhere   map[string][]Elsewhere // Sync
+	// shutdownLock: karartılmış ekranda kapatmak parola ister.
+	shutdownLock bool
 
 	// yalnız tick
 	started                      bool
@@ -296,6 +301,9 @@ func (e *Engine) load() (err error) {
 		return err
 	}
 	if e.holidays, err = e.s.loadHolidays(); err != nil {
+		return err
+	}
+	if e.shutdownLock, err = e.s.loadOption(optionShutdownLock); err != nil {
 		return err
 	}
 	e.categorized, err = e.s.loadCategories()
@@ -768,9 +776,11 @@ func (e *Engine) lock(ctx context.Context, session uint32) {
 func (e *Engine) shade(ctx context.Context, session uint32, sid string, v *Shade) {
 	c, cancel := context.WithTimeout(ctx, shadeTime)
 	defer cancel()
-	if v != nil && v.Password == PasswordWindows {
+	if v != nil {
 		e.mu.Lock()
-		v.Account = e.host.Opener
+		if v.Power = e.powerPad(v); v.Password == PasswordWindows || v.Power == PasswordWindows {
+			v.Account = e.host.Opener
+		}
 		e.mu.Unlock()
 	}
 	asked, err := e.o.Shade(c, session, v)
@@ -808,7 +818,7 @@ func (e *Engine) shade(ctx context.Context, session uint32, sid string, v *Shade
 	default:
 		e.askFrom(sid, v.rule)
 	}
-	if v.Password != "" {
+	if v.Password != "" || v.Power != "" {
 		e.pad(ctx, session)
 	}
 }
