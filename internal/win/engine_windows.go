@@ -20,11 +20,15 @@ import (
 	"digitalbalance/internal/db"
 	"digitalbalance/internal/lang"
 	"digitalbalance/internal/power"
+	"digitalbalance/internal/seal"
 	"digitalbalance/internal/session"
 	"digitalbalance/internal/shade"
 )
 
 var errNoHelper = errors.New("oturum yardımcısı bağlı değil")
+
+// sealFile, geçici olarak değiştirilen Windows ayarlarının eski değerleridir (ADR-0016).
+const sealFile = "sealed.json"
 
 // Engine hizmetin çalıştırdığı motordur.
 type Engine struct {
@@ -58,12 +62,23 @@ func (r *Engine) Run(ctx context.Context) error {
 		return err
 	}
 	defer d.Close()
+	// Hizmet karartma sürerken durduysa Windows'un eski ayarları sayaç beklenmeden döner.
+	paths := seal.Open(filepath.Join(r.Dir, sealFile), seal.Windows{}, r.Log)
+	restore := func() {
+		if err := paths.Set(nil); err != nil {
+			r.Log.Error("Windows'un eski ayarları geri konamadı", "err", err)
+		}
+	}
+	restore()
+	defer restore()
 	helpers := session.NewManager(session.WindowsPlatform{}, self, r.Log, nil)
 	screens := shade.New(shade.WindowsLaunch(self), r.Log)
 	defer screens.Close()
 	var own dirs
 	var s *api.Service
-	e, err := balance.Open(options(d, helpers, screens, &own, func(key, password string) error { return s.Verify(key, password) }, r.Log))
+	opt := options(d, helpers, screens, &own, func(key, password string) error { return s.Verify(key, password) }, r.Log)
+	opt.Seal = paths.Set
+	e, err := balance.Open(opt)
 	if err != nil {
 		return fmt.Errorf("süre sayacı açılamadı: %w", err)
 	}

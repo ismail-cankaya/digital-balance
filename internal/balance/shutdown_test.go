@@ -4,6 +4,8 @@ import (
 	"context"
 	"testing"
 	"time"
+
+	"digitalbalance/internal/seal"
 )
 
 func TestShutdownLock(t *testing.T) {
@@ -81,6 +83,71 @@ func TestShutdownLockKeepsScreenClosed(t *testing.T) {
 	if r.shade == nil {
 		t.Fatal("ekran açıldı")
 	}
+}
+
+// Kapatma yolları ekran karartılmışken kapalıdır; parola, kilit ve durdurma geri açar (ADR-0016).
+func TestSeal(t *testing.T) {
+	r := newRig(t)
+	withPasswords(t, r)
+	var now *seal.State
+	r.o.Seal = func(s *seal.State) error { now = s; return nil }
+	check := func(step string, want *seal.State) {
+		t.Helper()
+		if (now == nil) != (want == nil) || now != nil && *now != *want {
+			t.Fatalf("%s: %+v, beklenen %+v", step, now, want)
+		}
+	}
+	full, locked := &seal.State{SID: kid}, &seal.State{SID: kid, Locked: true}
+	id := r.limit(5, ActionDim)
+	r.run(7 * time.Minute)
+	check("ayar kapalı", nil)
+	if err := r.SetShutdownLock(true); err != nil {
+		t.Fatal(err)
+	}
+	r.run(tickEvery)
+	check("karardı", full)
+	r.input(ShadeInput{Password: "yanlış", Action: PowerSwitch}, PadWrong)
+	check("yanlış parola", full)
+	r.input(ShadeInput{Password: winPassword, Action: PowerSwitch}, PadAllow)
+	check("izin", nil)
+	r.run(powerTime / 2)
+	check("izin sürüyor", nil)
+	r.run(powerTime)
+	check("kapatmaktan vazgeçildi", full)
+
+	r.setLocked(1, true)
+	r.run(tickEvery)
+	check("kilitli", locked)
+	r.run(time.Minute)
+	check("kilitli kaldı", locked)
+	if err := r.Skip(kid, id, true); err != nil {
+		t.Fatal(err)
+	}
+	r.run(tickEvery)
+	check("telefondan açıldı", nil)
+	r.setLocked(1, false)
+	if err := r.Skip(kid, id, false); err != nil {
+		t.Fatal(err)
+	}
+	r.run(2 * time.Minute)
+	check("yeniden karardı", full)
+
+	r.set("gizli")
+	r.run(tickEvery)
+	r.input(ShadeInput{Password: "gizli"}, PadChoose)
+	r.input(ShadeInput{Choice: ChoiceParent}, PadDone)
+	r.run(tickEvery)
+	check("ebeveyn kullanıyor", nil)
+	r.setLocked(1, true)
+	r.run(tickEvery)
+	r.setLocked(1, false)
+	r.run(2 * time.Minute)
+	check("ebeveyn bıraktı", full)
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	r.Run(ctx)
+	check("hizmet durdu", nil)
 }
 
 // Yalnız bir uygulama karartılmışken bilgisayar zaten kullanılabiliyordur.

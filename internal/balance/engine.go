@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"digitalbalance/internal/db"
+	"digitalbalance/internal/seal"
 )
 
 const (
@@ -205,6 +206,10 @@ type Options struct {
 	// LockWait: kilit bu sürede görünmezse oturum ekrandan ayrılır; 0 → 4 sn.
 	LockWait time.Duration
 
+	// Seal Windows'un kendi kapatma yollarını kapatır; nil geri açar (ADR-0016). Aynı durumla sık
+	// çağrılır. nil olabilir.
+	Seal func(*seal.State) error
+
 	// AsksPassword: Windows'un yönetici izni şifre soruyor; nil: bilinmiyor.
 	AsksPassword func() bool
 
@@ -233,6 +238,8 @@ type live struct {
 	parentSeen time.Duration // Awake; son dokunuş
 	onBreak    bool          // karartan zorunlu mola
 	lostTold   bool          // kapatma bu karartmada bildirildi
+	sealed     bool          // kapatma yolları bu karartma için kapalı
+	allowed    time.Duration // Awake; parola doğru, kapatma yolları bu ana dek açık
 }
 
 // stretch bir kuralın bu dönemdeki uyarısıdır. waited uyarıdan beri kuralın geçerli olduğu
@@ -269,6 +276,9 @@ type Engine struct {
 	lastUp, lastAwake, lastFlush time.Duration
 	lastBeat                     time.Duration
 	sessions                     []Session
+
+	sealMu  sync.Mutex // e.mu'dan önce alınır
+	sealErr string     // aynı hata günlüğü doldurmasın
 
 	kick chan struct{} // değişiklik hemen uygulansın
 }
@@ -318,6 +328,7 @@ func (e *Engine) Run(ctx context.Context) {
 	t := time.NewTicker(tickEvery)
 	defer t.Stop()
 	e.resend()
+	defer e.seal(nil)
 	for {
 		e.tick(ctx)
 		select {
@@ -409,6 +420,7 @@ func (e *Engine) tick(ctx context.Context) {
 	gone := e.gone
 	e.gone = nil
 	e.mu.Unlock()
+	e.seal(func() *seal.State { return e.sealing(wall, awake) }) // yardımcı, ekranı açıp kapatırken Windows'a haber verir: önce ayarlar
 	for _, id := range gone {
 		e.event(Event{Kind: EventAskDone, Ask: id})
 	}
@@ -640,6 +652,7 @@ func (e *Engine) count(wall time.Time, up, awake, step time.Duration, woke bool,
 		}
 		if dim != nil || l.dimmed {
 			l.dimmed = dim != nil
+			l.sealed = dim != nil && e.powerPad(dim) != ""
 			l.shaded = l.shaded && l.dimmed
 			if !l.dimmed {
 				l.openUntil, l.lostTold = 0, false
@@ -760,6 +773,7 @@ func (a *account) apply(r Rule, v Verdict, l *live, step time.Duration) (n *Noti
 
 // lock oturumu kilitler; kilit gelmezse (yardımcı kapalı, ilke) oturumu ekrandan ayırır.
 func (e *Engine) lock(ctx context.Context, session uint32) {
+	e.seal(nil) // kapatılan yollardan biri de kilitlemedir
 	c, cancel := context.WithTimeout(ctx, callTime)
 	err := e.o.Lock(c, session)
 	cancel()

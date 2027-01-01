@@ -48,14 +48,15 @@ const (
 	// shadeAskFor: "emin misiniz" sorusu bu kadar bekler.
 	shadeAskFor = 8 * time.Second
 
-	swHide        = 0
-	swMinimize    = 6
-	wmKeyDown     = 0x0100
-	wmChar        = 0x0102
-	wmEraseBkgnd  = 0x0014
-	wmShade       = 0x8003 // WM_APP + 3: içerik değişti
-	gaRoot        = 2
-	fullScreenD3D = 3 // QUNS_RUNNING_D3D_FULL_SCREEN
+	swHide          = 0
+	swMinimize      = 6
+	wmSettingChange = 0x001A
+	wmKeyDown       = 0x0100
+	wmChar          = 0x0102
+	wmEraseBkgnd    = 0x0014
+	wmShade         = 0x8003 // WM_APP + 3: içerik değişti
+	gaRoot          = 2
+	fullScreenD3D   = 3 // QUNS_RUNNING_D3D_FULL_SCREEN
 
 	shadeBack   = 0x001A1512 // BGR
 	shadeText   = 0x00F5F1EE
@@ -110,6 +111,7 @@ type WindowsShade struct {
 	mu   sync.Mutex
 	hwnd uintptr
 	view ShadeView
+	told bool // kapatma yolları kapalı diye bildirildi
 
 	// yalnız pencerenin iş parçacığı
 	area   rect
@@ -201,6 +203,7 @@ func (s *WindowsShade) Show(v ShadeView) (asked bool, err error) {
 	changed := s.view != v
 	s.view = v
 	s.mu.Unlock()
+	s.sealed(v.Power != "")
 	if hwnd != 0 {
 		if same {
 			if !sendWindow(hwnd, wmShade) {
@@ -224,11 +227,31 @@ func (s *WindowsShade) Hide() {
 	hwnd := s.hwnd
 	s.hwnd = 0
 	s.mu.Unlock()
+	s.sealed(false)
 	if hwnd != 0 {
 		// WM_CLOSE'u pencere kendi kabul etmez; kapatma özel iletiyledir.
 		var res uintptr
 		procSendMessageTimeoutW.Call(hwnd, wmShade, 1, 0, smtoAbortIfHung, 2000, uintptr(unsafe.Pointer(&res)))
 	}
+}
+
+// sealed: hizmet Windows'un kapatma yollarını kapattı ya da geri açtı.
+func (s *WindowsShade) sealed(on bool) {
+	s.mu.Lock()
+	same := s.told == on
+	s.told = on
+	s.mu.Unlock()
+	if !same && s.desktop == 0 {
+		go policyChanged()
+	}
+}
+
+// policyChanged oturumdaki programlara kapatma yollarının değiştiğini bildirir: Başlat menüsü ilkeleri
+// yeniden okusun. Yanıt beklenmez.
+func policyChanged() {
+	what, _ := windows.UTF16PtrFromString("Policy")
+	var res uintptr
+	procSendMessageTimeoutW.Call(0xFFFF, wmSettingChange, 0, uintptr(unsafe.Pointer(what)), smtoAbortIfHung, 100, uintptr(unsafe.Pointer(&res)))
 }
 
 func (s *WindowsShade) window(ready chan<- error) {
@@ -338,7 +361,7 @@ func (s *WindowsShade) check(hwnd uintptr) {
 		s.shown = true
 		procShowWindow.Call(hwnd, swShowNoActivate)
 	}
-	if v.App == "" && fg != hwnd && (first || fg != s.seen) && !shellInFront(fg) {
+	if shell := shellInFront(fg); v.App == "" && fg != hwnd && (first || fg != s.seen || shell) && (!shell || v.Power != "") {
 		shellcom.AllowForeground()
 		procSetForegroundWindow.Call(hwnd)
 	}
@@ -355,8 +378,8 @@ func sameFront(a, b winlist.Front) bool {
 	return a.Exe == b.Exe && a.Package == b.Package && (a.Exe != "" || a.Package != "" || a.AUMID == b.AUMID)
 }
 
-// shellInFront: Başlat menüsü ya da görev çubuğu açık; odak geri alınmaz ki bilgisayar oradan da
-// kapatılabilsin.
+// shellInFront: Başlat menüsü ya da görev çubuğu açık; kapatma şifresi yoksa odak geri alınmaz ki
+// bilgisayar oradan da kapatılabilsin.
 func shellInFront(h uintptr) bool {
 	return slices.Contains([]string{"Windows.UI.Core.CoreWindow", "Shell_TrayWnd", "Shell_SecondaryTrayWnd", "XamlExplorerHostIslandWindow"}, className(h))
 }

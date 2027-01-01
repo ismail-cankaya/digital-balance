@@ -1379,7 +1379,7 @@ abstract class BalanceLocalizations {
   /// No description provided for @protectHint.
   ///
   /// In tr, this message translates to:
-  /// **'Bu adımları siz yapın, uygulama Windows ayarlarını değiştirmez. Hiçbir sınır yüzde yüz aşılmaz değildir.'**
+  /// **'Bu adımları siz yapın. Hiçbir sınır yüzde yüz aşılmaz değildir.'**
   String get protectHint;
 
   /// No description provided for @protectDoors.
@@ -1435,6 +1435,48 @@ abstract class BalanceLocalizations {
   /// In tr, this message translates to:
   /// **'Bu hesapta sınır yok. Sınır koyun ya da parolasını kimseyle paylaşmayın.'**
   String get protectDoorUnlimitedHint;
+
+  /// Koruma sayfasında başlık
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekran kararmışken kapatma'**
+  String get protectShutdown;
+
+  /// Kapatma şifresi açık
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatmak şifre istiyor'**
+  String get protectShutdownOn;
+
+  /// Kapatma şifresi açıkken açıklama
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlat menüsündeki ve Ctrl+Alt+Del ekranındaki kapatma seçenekleri de kalkar. Süre gelince geri döner.'**
+  String get protectShutdownOnHint;
+
+  /// Kapatma şifresi kapalı
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatmak şifre istemiyor'**
+  String get protectShutdownOff;
+
+  /// Kapatma şifresi kapalıyken açıklama
+  ///
+  /// In tr, this message translates to:
+  /// **'Ebeveyn parolası sayfasından açabilirsiniz'**
+  String get protectShutdownOffHint;
+
+  /// Kalan yolların başlığı
+  ///
+  /// In tr, this message translates to:
+  /// **'Engellenemeyenler'**
+  String get protectShutdownLeft;
+
+  /// Kalan yollar
+  ///
+  /// In tr, this message translates to:
+  /// **'Güç düğmesine basılı tutmak ve fişi çekmek bilgisayarı yine kapatır. Windows yöneticisi olan biri de engeli kaldırabilir.'**
+  String get protectShutdownLeftHint;
 
   /// No description provided for @protectSteps.
   ///

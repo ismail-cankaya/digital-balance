@@ -766,7 +766,7 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
 
   @override
   String get protectHint =>
-      'Bu adımları siz yapın, uygulama Windows ayarlarını değiştirmez. Hiçbir sınır yüzde yüz aşılmaz değildir.';
+      'Bu adımları siz yapın. Hiçbir sınır yüzde yüz aşılmaz değildir.';
 
   @override
   String get protectDoors => 'Açık kapılar';
@@ -801,6 +801,30 @@ class BalanceLocalizationsTr extends BalanceLocalizations {
   @override
   String get protectDoorUnlimitedHint =>
       'Bu hesapta sınır yok. Sınır koyun ya da parolasını kimseyle paylaşmayın.';
+
+  @override
+  String get protectShutdown => 'Ekran kararmışken kapatma';
+
+  @override
+  String get protectShutdownOn => 'Kapatmak şifre istiyor';
+
+  @override
+  String get protectShutdownOnHint =>
+      'Başlat menüsündeki ve Ctrl+Alt+Del ekranındaki kapatma seçenekleri de kalkar. Süre gelince geri döner.';
+
+  @override
+  String get protectShutdownOff => 'Kapatmak şifre istemiyor';
+
+  @override
+  String get protectShutdownOffHint =>
+      'Ebeveyn parolası sayfasından açabilirsiniz';
+
+  @override
+  String get protectShutdownLeft => 'Engellenemeyenler';
+
+  @override
+  String get protectShutdownLeftHint =>
+      'Güç düğmesine basılı tutmak ve fişi çekmek bilgisayarı yine kapatır. Windows yöneticisi olan biri de engeli kaldırabilir.';
 
   @override
   String get protectSteps => 'Daha sağlam yapmak için';

@@ -52,8 +52,14 @@ class BalanceGeneral extends ConsumerWidget {
           subtitle: doors.isEmpty
               ? l10n.protectNoDoors
               : l10n.protectCount(doors.length),
-          onTap: () =>
-              open((_) => ProtectionPage(host: host, bar: bar, doors: doors)),
+          onTap: () => open(
+            (_) => ProtectionPage(
+              host: host,
+              bar: bar,
+              doors: doors,
+              shutdownLock: list.shutdownLock,
+            ),
+          ),
         ),
       if (list.categorized != null &&
           list.any((a) => a.limited || (a.apps?.isNotEmpty ?? false)))

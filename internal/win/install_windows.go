@@ -17,6 +17,7 @@ import (
 	"golang.org/x/sys/windows/svc"
 	"golang.org/x/sys/windows/svc/mgr"
 
+	"digitalbalance/internal/seal"
 	"digitalbalance/internal/secdir"
 )
 
@@ -226,11 +227,13 @@ func remove(data bool) error {
 	} else if !errors.Is(err, windows.ERROR_SERVICE_DOES_NOT_EXIST) {
 		note("hizmet", err)
 	}
+	dir, err := DataDir()
+	if err != nil {
+		return err
+	}
+	// Hizmet dururken geri koyar; burada kalan, oturumu kapalı hesabın ayarlarıdır.
+	note("Windows ayarları geri konamadı", seal.Open(filepath.Join(dir, sealFile), seal.Windows{LoadHives: true}, slog.Default()).Set(nil))
 	if data {
-		dir, err := DataDir()
-		if err != nil {
-			return err
-		}
 		note("veri klasörü", os.RemoveAll(dir))
 	}
 	if err := registry.DeleteKey(registry.LOCAL_MACHINE, uninstallKey); err != nil && !errors.Is(err, registry.ErrNotExist) {

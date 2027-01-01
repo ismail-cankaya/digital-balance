@@ -3,6 +3,10 @@ package balance
 import (
 	"database/sql"
 	"errors"
+	"slices"
+	"time"
+
+	"digitalbalance/internal/seal"
 )
 
 // Kapatma şifresi (ADR-0015): bilgisayarın tamamı karartılmışken ekrandaki kapatma ve hesap değiştirme
@@ -15,6 +19,10 @@ const (
 )
 
 const optionShutdownLock = "shutdownLock"
+
+// powerTime: doğru paroladan sonra Windows'un kapatma yolları bu kadar açık kalır. Kaydedilmemiş iş
+// yüzünden kapanmayan bilgisayarda sonra yeniden kapanır.
+const powerTime = time.Minute
 
 // ShutdownLock: kapatmadan önce parola sorulur.
 func (e *Engine) ShutdownLock() bool {
@@ -49,6 +57,62 @@ func (e *Engine) powerPad(v *Shade) string {
 		return ""
 	}
 	return PasswordWindows
+}
+
+// sealing kapatılacak Windows yollarıdır; nil: hiçbiri. Oturum kilitlenince karartma kalkar ama süre
+// dolu kaldıkça kapatma gizli kalır. e.mu altında çağrılır.
+func (e *Engine) sealing(wall time.Time, awake time.Duration) *seal.State {
+	for _, s := range e.sessions {
+		l := e.live[s.ID]
+		if l == nil || !l.sealed || awake < l.allowed {
+			continue
+		}
+		if !l.locked {
+			if l.sealed = l.dimmed; !l.sealed { // ekran açıldı, ör. ebeveyn kullanıyor
+				continue
+			}
+			return &seal.State{SID: l.sid}
+		}
+		if l.sealed = e.shutdownLock && e.stillOver(e.who(l.sid), wall); l.sealed {
+			return &seal.State{SID: l.sid, Locked: true}
+		}
+	}
+	return nil
+}
+
+// stillOver: kilit açılsa ekran yine kararırdı.
+func (e *Engine) stillOver(a *account, wall time.Time) bool {
+	return a != nil && (a.paused || slices.ContainsFunc(a.rules, func(r Rule) bool {
+		v := e.judge(a, r, wall)
+		return r.whole() && r.Action == ActionDim && v.Over && !v.Skipped && !v.Off
+	}))
+}
+
+// seal yolları want'a göre kapatır; want nil ise geri açar. want sırası gelince e.mu altında
+// sorulur: o arada verilen izin ezilmesin.
+func (e *Engine) seal(want func() *seal.State) {
+	if e.o.Seal == nil {
+		return
+	}
+	e.sealMu.Lock()
+	defer e.sealMu.Unlock()
+	var s *seal.State
+	if want != nil {
+		e.mu.Lock()
+		s = want()
+		e.mu.Unlock()
+	}
+	err := e.o.Seal(s)
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	now := ""
+	if err != nil {
+		now = err.Error()
+	}
+	if now != e.sealErr && err != nil {
+		e.o.Log.Warn("Windows'un kapatma yolları değiştirilemedi", "err", err)
+	}
+	e.sealErr = now
 }
 
 func (s store) saveOption(name string, on bool) error {

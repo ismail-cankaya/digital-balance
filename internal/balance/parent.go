@@ -294,6 +294,10 @@ func (e *Engine) unlock(session uint32, password, action string) ShadeReply {
 	var locked *authz.LockedOutError
 	switch {
 	case err == nil && action != "":
+		e.mu.Lock()
+		l.allowed = e.o.Awake() + powerTime
+		e.mu.Unlock()
+		e.seal(nil) // başka hesap oturum açma ekranında görünsün
 		e.event(Event{Kind: EventPower, Account: name, Action: action})
 		return ShadeReply{State: PadAllow, Action: action}
 	case err == nil:

@@ -19,3 +19,4 @@ Dizin `index.sh` ile üretilir.
 | [0013](0013-closed-days.md) | Kapalı gün saatlerin içinde bir işarettir |
 | [0014](0014-phone-hours-per-day.md) | Telefonun kullanım saatleri de günlere göredir |
 | [0015](0015-password-for-shutdown.md) | Kapatma şifresi yalnız sorulan işe yarar |
+| [0016](0016-windows-shutdown-paths.md) | Windows'un kapatma yolları geçici olarak kapatılır, eski değerler önce dosyaya yazılır |

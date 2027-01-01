@@ -1,5 +1,6 @@
 import 'package:digital_balance_ui/digital_balance_ui.dart';
 import 'package:digital_balance_ui/src/screens/general_page.dart';
+import 'package:digital_balance_ui/src/screens/protection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,6 +59,35 @@ class _Host extends BalanceHost {
 }
 
 void main() {
+  for (final (on, seen) in [
+    (true, 'Engellenemeyenler'),
+    (false, 'Kapatmak şifre istemiyor'),
+    (null, null),
+  ]) {
+    testWidgets('koruma sayfası: $on', (t) async {
+      await t.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            locale: const Locale('tr'),
+            localizationsDelegates: BalanceLocalizations.localizationsDelegates,
+            supportedLocales: BalanceLocalizations.supportedLocales,
+            home: ProtectionPage(
+              host: _Host(_Link()),
+              doors: const [],
+              shutdownLock: on,
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(
+        find.text('Ekran kararmışken kapatma'),
+        seen == null ? findsNothing : findsOneWidget,
+      );
+      if (seen != null) expect(find.text(seen), findsOneWidget);
+    });
+  }
+
   Future<void> open(WidgetTester t, _Link link) async {
     final host = _Host(link);
     await t.pumpWidget(

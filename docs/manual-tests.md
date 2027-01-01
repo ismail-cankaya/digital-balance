@@ -80,6 +80,18 @@ Otomatik testler süre motorunu, sözleşmeyi, taşımayı ve ekranları kapsar.
 6. Yalnız bir oyuna süre koyup doldurun: kapatma şifre istememeli.
 7. Ayarı kapatın: şifre istemeli, sonra kapatma yine serbest olmalı.
 
+## Öteki kapatma yolları (1.9)
+
+Önce bilgisayarın güç düğmesi ayarına bakın ve not edin: **Denetim Masası → Güç Seçenekleri → Güç düğmelerinin yapacaklarını seçin**.
+
+1. **Kapatmadan önce şifre sor** açıkken süreyi doldurun. Windows tuşuna basın: Başlat açılsa da hemen kapanmalı, güç düğmesi kapatmamalı.
+2. Ctrl+Alt+Del: **Kilitle**, **Kullanıcı değiştir** ve kapatma görünmemeli.
+3. Kasadaki düğmeye kısa basın: bir şey olmamalı.
+4. Telefondan süre verin: üçü de eski hâline dönmeli. Güç düğmesi ayarı not ettiğinizle aynı olmalı.
+5. Yeniden karartın, doğru şifreyle **Hesap değiştir**'i seçin: kendi hesabınız görünmeli.
+6. Karartılmışken telefondan yeniden başlatın: açılınca ayarlar eski hâlinde olmalı.
+7. Karartılmışken Dijital dengeyi kaldırın: ayarlar eski hâline dönmeli.
+
 ## Telefon: günlük süre
 
 1. Telefonda anahtarı açın, bilgisayardan 6 dakika koyun. 5 dakika ve 1 dakika kala haber gelmeli, sonra ekran kapanmalı.

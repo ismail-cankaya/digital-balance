@@ -776,7 +776,7 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
 
   @override
   String get protectHint =>
-      'Do these steps yourself, the app doesn\'t change Windows settings. No limit is impossible to get around.';
+      'Do these steps yourself. No limit is impossible to get around.';
 
   @override
   String get protectDoors => 'Open gaps';
@@ -813,6 +813,30 @@ class BalanceLocalizationsEn extends BalanceLocalizations {
   @override
   String get protectDoorUnlimitedHint =>
       'This account has no limit. Set one or don\'t share its password.';
+
+  @override
+  String get protectShutdown => 'Shutting down from the black screen';
+
+  @override
+  String get protectShutdownOn => 'Shutting down needs the password';
+
+  @override
+  String get protectShutdownOnHint =>
+      'The shutdown options in Start and on the Ctrl+Alt+Del screen are removed too. They come back when there is time again.';
+
+  @override
+  String get protectShutdownOff => 'Shutting down doesn\'t need a password';
+
+  @override
+  String get protectShutdownOffHint =>
+      'You can turn it on under Parent password';
+
+  @override
+  String get protectShutdownLeft => 'What can\'t be blocked';
+
+  @override
+  String get protectShutdownLeftHint =>
+      'Holding the power button or pulling the plug still turns the computer off. A Windows administrator can also undo this.';
 
   @override
   String get protectSteps => 'To make it stronger';

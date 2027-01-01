@@ -7,14 +7,18 @@ import '../widgets.dart';
 import 'frame.dart';
 
 /// Koruma rehberi: sınırın aşılabileceği açık kapılar ve kapatma adımları.
-/// Adımları ebeveyn uygular; uygulama Windows ayarı değiştirmez.
+/// Adımları ebeveyn uygular; uygulamanın değiştirdiği tek Windows ayarı kapatma yollarıdır.
 class ProtectionPage extends StatelessWidget {
   const ProtectionPage({
     super.key,
     required this.host,
     required this.doors,
     this.bar,
+    this.shutdownLock,
   });
+
+  /// Kapatma şifresi; null: motor bilmiyor.
+  final bool? shutdownLock;
   final BalanceHost host;
   final BalanceBar? bar;
   final List<BalanceDoor> doors;
@@ -54,6 +58,27 @@ class ProtectionPage extends StatelessWidget {
                   ),
             ],
           ),
+          if (shutdownLock case final on?)
+            SettingsGroup(
+              title: l10n.protectShutdown,
+              children: [
+                SettingRow(
+                  leading: Icon(
+                    on ? Icons.check_circle_outline : Icons.power_settings_new,
+                  ),
+                  title: on ? l10n.protectShutdownOn : l10n.protectShutdownOff,
+                  subtitle: on
+                      ? l10n.protectShutdownOnHint
+                      : l10n.protectShutdownOffHint,
+                ),
+                if (on)
+                  SettingRow(
+                    leading: const Icon(Icons.info_outline),
+                    title: l10n.protectShutdownLeft,
+                    subtitle: l10n.protectShutdownLeftHint,
+                  ),
+              ],
+            ),
           SettingsGroup(
             title: l10n.protectSteps,
             children: [
